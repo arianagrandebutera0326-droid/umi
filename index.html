@@ -62,18 +62,39 @@ textarea,input[type=number],select{font:inherit;font-size:16px;width:100%;border
 details summary{cursor:pointer;font-weight:700}
 svg text{fill:var(--sub);font-size:11px}
 .leaflet-container{font:inherit}
+header{padding:12px 14px 10px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+h1{font-size:20px}
+#clock{font-size:40px;font-weight:900;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.days{margin-top:8px;gap:6px}.days button{padding:6px 14px;min-height:38px}
+main{padding:10px 10px 60px;gap:12px}
+#sec-now{padding:12px}
+.nowlbl{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bx{border-radius:14px;padding:10px 8px;background:light-dark(#eef6fb,#0f2a3e);text-align:center}
+.bx .k{font-size:14px;font-weight:900;color:var(--sea2)}
+.bx .v{font-size:34px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.bx .v small{font-size:14px}
+.bx .s{font-size:13px;font-weight:700;line-height:1.3}
+.bx.w-mid{background:light-dark(#fff1e2,#3a2611)}.bx.w-hi{background:light-dark(#ffe3e1,#3d1513)}
+.bx.w-mid .v{color:var(--warn)}.bx.w-hi .v{color:var(--bad)}
+.bigarr{display:inline-block;font-size:30px;color:var(--sea2);margin-right:2px}
+.wstrip{margin-top:8px;border-radius:12px;padding:8px 12px;font-weight:900;color:#fff;font-size:15px}
+.wstrip.ok{background:var(--ok)}.wstrip.warn{background:var(--warn)}.wstrip.bad{background:var(--bad)}
+.tidehd{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:6px;flex-wrap:wrap}
+.tidehd b{font-size:16px}.tidenow{font-size:15px;font-weight:900;color:var(--bad)}
 </style>
 </head>
 <body>
 <header><div class="in">
-  <h1 id="ttl">今日の海</h1>
-  <div class="upd" id="upd">読みこみ中…</div>
+  <div class="hrow"><div><h1 id="ttl">今日の海</h1><div class="upd" id="upd">読みこみ中…</div></div><div id="clock">--:--</div></div>
   <div class="days" id="days"></div>
 </div></header>
 <main>
-  <section id="sec-verdict"><h2>まず結論</h2><div id="verdict" class="small">読みこみ中…</div><div class="tiles" id="tiles"></div></section>
+  <section id="sec-now"><div class="nowlbl" id="nowLbl"></div><div class="big3" id="big3"></div><div id="wstrip"></div>
+    <div class="tidehd"><b>潮（<span id="tideName"></span>）</b><span class="tidenow" id="tideNow"></span></div><div id="tide"></div></section>
+  <section id="sec-verdict"><h2>くわしく</h2><div id="verdict" class="small">読みこみ中…</div><div class="tiles" id="tiles"></div></section>
   <section><h2>時間ごと</h2><div class="small" id="hourNote"></div><div class="scroll"><table id="hours"></table></div></section>
-  <section><h2>潮（<span id="tideName"></span>）</h2><div id="tide"></div></section>
   <section><h2>雨雲レーダー</h2><div class="small" id="rainSoon"></div><div id="map"></div>
     <div class="rctl"><button class="btn" id="play">▶ 動かす</button><input type="range" id="rslider" min="0" max="0" value="0"><span id="rtime" class="small"></span></div>
     <div class="small">気象庁の「雨雲の動き」。線より右は予想。</div></section>
@@ -81,7 +102,6 @@ svg text{fill:var(--sub);font-size:11px}
   <section id="sec-check"><h2>答え合わせ（現場の肌感）</h2><div id="check"></div></section>
   <section><h2>設定</h2><div id="settings"></div></section>
 </main>
-<script>window.addEventListener("error",function(e){document.body.insertAdjacentHTML("afterbegin","<pre style=\"color:red\">ERR "+e.message+" L"+e.lineno+"</pre>")});window.addEventListener("unhandledrejection",function(e){document.body.insertAdjacentHTML("afterbegin","<pre style=\"color:red\">REJ "+(e.reason&&e.reason.message||e.reason)+"</pre>")});</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 {
@@ -247,9 +267,29 @@ function render(){
   $('#upd').textContent=`${dk.slice(5).replace('-','/')} ・ ${st.at.getHours()}:${p2(st.at.getMinutes())} 更新`+(errs.length?` ・ 取れへんかった：${errs.length}こ`:'');
   $('#days').innerHTML=['今日','明日','あさって'].map((n,i)=>`<button data-day="${i}" class="${i===st.day?'on':''}">${n}</button>`).join('')+`<button id="reload">↻ 更新</button>`;
   $('#tourTxt').textContent=`${st.tour[0]}〜${st.tour[1]}時`;
-  renderVerdict(dk,H,T);renderHours(dk,H);renderTide(dk);renderCompare(dk,T);renderCheck(dk,T);renderSettings();
+  renderNow(dk,H,T);renderVerdict(dk,H,T);renderHours(dk,H);renderTide(dk);renderCompare(dk,T);renderCheck(dk,T);renderSettings();
 }
 
+function renderNow(dk,H,T){
+  let r,lbl;
+  if(st.day===0){const h=nowH();r=H[h]||{};lbl=`今（${h}時台）の海`;}
+  else{const a=k=>avg(T.map(x=>x[k])),d=k=>wdir(Object.fromEntries(T.map((x,i)=>[i,x[k]])),Object.fromEntries(T.map((x,i)=>[i,1])));
+    r={windA:a('windA'),dirA:d('dirA'),gustA:Math.max(...T.map(x=>x.gustA||0)),waveA:a('waveA'),perA:a('perA'),swellA:a('swellA'),swellDirA:d('swellDirA'),swellPerA:a('swellPerA')};
+    lbl=['','明日','あさって'][st.day]+`のツアー中（${st.tour[0]}〜${st.tour[1]}時）の平均`;}
+  $('#nowLbl').textContent=lbl;
+  const bigArr=d=>d==null?'':`<span class="bigarr" style="transform:rotate(${Math.round(d+180)}deg)">↑</span>`;
+  $('#big3').innerHTML=
+   `<div class="bx ${lvlWind(r.windA)}"><div class="k">風</div><div class="v">${bigArr(r.dirA)}${f1(r.windA)}</div><div class="s">${dirName(r.dirA)}から<br>突風 ${f1(r.gustA)}</div></div>`+
+   `<div class="bx ${lvlWave(r.waveA)}"><div class="k">波</div><div class="v">${f1(r.waveA)}<small>m</small></div><div class="s">沖の高さ<br>${r.perA?Math.round(r.perA)+'秒ごと':''}</div></div>`+
+   `<div class="bx ${lvlWave(r.swellA)}"><div class="k">うねり</div><div class="v">${f1(r.swellA)}<small>m</small></div><div class="s">${dirName(r.swellDirA)}から<br>${r.swellPerA?Math.round(r.swellPerA)+'秒ごと':''}</div></div>`;
+  const w=warnings();let c='ok',t='';
+  if(st.day!==0){c='warn';t='注意報は当日の朝に決まる';}
+  else if(!w){c='warn';t='注意報が取れへんかった';}
+  else if(!w.on.length)t='✓ 警報・注意報なし';
+  else{c=w.on.some(n=>/波浪|暴風|高潮|警報/.test(n)&&!/^(雷|大雨|洪水|乾燥|濃霧)注意報$/.test(n))?'bad':'warn';t='⚠ '+w.on.join('・');}
+  $('#wstrip').innerHTML=`<div class="wstrip ${c}">${esc(t)}</div>`;
+}
+function tickClock(){const n=jst();$('#clock').textContent=p2(n.getUTCHours())+':'+p2(n.getUTCMinutes());}
 function lvlWind(v){return v==null?'':v>=10?'w-hi':v>=7?'w-mid':''}
 function lvlWave(v){return v==null?'':v>=2.5?'w-hi':v>=1.5?'w-mid':''}
 
@@ -318,7 +358,7 @@ function renderTide(dk){
   $('#tideName').textContent=L().tideName;
   const t=tideDay(dk);
   if(!t){$('#tide').innerHTML='<div class="err">潮位表が取れへんかった</div>';return}
-  const W=Math.max(320,$('#tide').clientWidth||600),Hh=170,pl=28,pb=22,mx=Math.max(...t.hourly)+20,mn=Math.min(...t.hourly)-20;
+  const W=Math.max(320,$('#tide').clientWidth||600),Hh=150,pl=6,pb=22,mx=Math.max(...t.hourly)+20,mn=Math.min(...t.hourly)-20;
   const X=m=>pl+(W-pl-6)*m/1440, Y=cm=>8+(Hh-pb-8)*(1-(cm-mn)/(mx-mn));
   const pts=t.hourly.map((cm,h)=>`${X(h*60)},${Y(cm)}`).join(' ')+` ${X(1440)},${Y(t.hourly[23])}`;
   const nowM=st.day===0?nowH()*60+jst().getUTCMinutes():null;
@@ -327,7 +367,11 @@ function renderTide(dk){
   for(let h=0;h<=24;h+=3)s+=`<text x="${X(h*60)}" y="${Hh-6}" text-anchor="middle">${h}</text>`;
   s+=`<polyline points="${pts}" fill="none" stroke="#0e7fb8" stroke-width="3"/>`;
   t.ev.forEach(e=>{s+=`<circle cx="${X(e.min)}" cy="${Y(e.cm)}" r="4" fill="${e.k==='満'?'#0b5c8a':'#e8913a'}"/><text x="${X(e.min)}" y="${e.k==='満'?Y(e.cm)-8:Y(e.cm)+16}" text-anchor="middle" style="font-weight:700">${e.k} ${hm(e.min)}</text>`});
-  if(nowM!=null)s+=`<line x1="${X(nowM)}" x2="${X(nowM)}" y1="0" y2="${Hh-pb}" stroke="#e0413a" stroke-width="2"/><text x="${X(nowM)+4}" y="12" style="fill:#e0413a">今</text>`;
+  let nowTxt='';
+  if(nowM!=null){const h0=Math.floor(nowM/60),f=(nowM%60)/60,c0=t.hourly[h0],c1=h0<23?t.hourly[h0+1]:c0,cm=Math.round(c0+(c1-c0)*f);
+    const nx=t.ev.find(e=>e.min>nowM);nowTxt=`今 ${cm}cm・${c1>=c0?'上げ潮 ↗':'下げ潮 ↘'}`+(nx?`（次の${nx.k}潮 ${hm(nx.min)}）`:'');
+    s+=`<line x1="${X(nowM)}" x2="${X(nowM)}" y1="0" y2="${Hh-pb}" stroke="#e0413a" stroke-width="3"/><circle cx="${X(nowM)}" cy="${Y(cm)}" r="7" fill="#e0413a" stroke="#fff" stroke-width="2"/><text x="${X(nowM)+6}" y="13" style="fill:#e0413a;font-weight:900;font-size:13px">今</text>`;}
+  $('#tideNow').textContent=nowTxt;
   s+='</svg>';
   const fall=[];for(let i=1;i<t.ev.length;i++){const a=t.ev[i-1],b=t.ev[i];if(a.k==='満'&&b.k==='干'&&b.min>360&&a.min<1080)fall.push(`↘ 引いていく ${hm(a.min)}〜${hm(b.min)}（${a.cm-b.cm}cm）リーフの切れ目に注意`)}
   $('#tide').innerHTML=s+`<div class="small">${t.ev.map(e=>`${e.k}潮 ${hm(e.min)}（${e.cm}cm）`).join('　')}</div>`+fall.map(x=>`<div style="font-weight:700;margin-top:4px">${esc(x)}</div>`).join('')+`<div class="small">気象庁の潮位表（${esc(L().tideName)}）。青い帯がツアーの時間。</div>`;
@@ -470,6 +514,7 @@ let tideW=0;
 const tideRO=new ResizeObserver(()=>{const w=$('#tide').clientWidth;if(st.at&&Math.abs(w-tideW)>20){tideW=w;renderTide(dkey(st.day))}});
 tideRO.observe($('#tide'));
 
+tickClock();setInterval(()=>{tickClock();if(st.at&&st.day===0){const dk=dkey(0),H=hours(dk);renderNow(dk,H,tourHours(H));renderTide(dk)}},60e3);
 load().then(radar).then(rainSoon);
 setInterval(()=>{if(document.visibilityState==='visible')load().then(radar).then(rainSoon)},15*60e3);
 }

@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <title>今日の海</title>
-<meta name="claude:search" content="海況を1画面で見る自分用アプリ。場所を選べる（最初は宮古島・地名検索・今いる場所・地図）。時刻・気温・日の出日の入・月と潮名、風・波・うねりの大きな数字、赤い線を指で動かせる潮位グラフ、注意報、風裏の海岸を緑の線で出す地図。数字を押すと1時間ごとの表と矢印の地図。雨雲・雷・台風のレーダー、湿度、月と星座と天の川、インスタのストーリー文のコピー。">
+<meta name="claude:search" content="海に入る人向けの海況アプリ。全国の場所を選べる（都道府県のリスト・地名検索・今いる場所・地図）。気温・日の出日の入・月と潮名、風・波・うねりの大きな数字（押すと矢印の地図と1日のグラフ）、赤い線を指で動かせる潮位グラフ、注意報、風裏の海岸を緑の線で出す地図。雨雲・雷・台風のレーダー、湿度、月と星座と天の川。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -48,7 +48,6 @@ header{position:relative;color:#fff;overflow:hidden;text-shadow:0 1px 8px rgba(0
 .moonb b{font-size:14px;font-weight:900}
 .moonb small{font-size:11.5px;font-weight:700;white-space:nowrap}
 .hmain{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:2px}
-#clock{font:600 clamp(44px,13.5vw,60px)/1 var(--num);letter-spacing:-.02em}
 .sunb{border:0;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px 3px 6px;margin-top:5px;display:inline-flex;align-items:center;gap:3px;cursor:pointer;color:#fff;font:600 14px var(--num);text-shadow:none;min-height:30px}
 .sunb svg{width:20px;height:20px}
 .sunb .sp{width:8px}
@@ -64,8 +63,6 @@ header{position:relative;color:#fff;overflow:hidden;text-shadow:0 1px 8px rgba(0
 .seg{display:flex;background:rgba(0,70,100,.18);border-radius:999px;padding:4px;flex:1 1 auto}
 .seg button{flex:1;border:0;background:transparent;border-radius:999px;min-height:38px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;padding:0 2px;white-space:nowrap}
 .seg button.on{background:#fff;color:var(--sea2);text-shadow:none;box-shadow:0 2px 8px rgba(0,60,90,.15)}
-.story{flex:none;border:0;background:var(--coral);color:#fff;border-radius:999px;min-height:46px;padding:0 13px;font-size:15px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;box-shadow:0 6px 16px rgba(200,60,30,.3);text-shadow:none}
-.story svg{width:18px;height:18px}
 
 /* ===== カード ===== */
 main{padding:4px max(14px,env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:grid;gap:12px}
@@ -218,10 +215,6 @@ footer{text-align:center;padding:4px 0 calc(24px + env(safe-area-inset-bottom,0p
 .jrow div{flex:none;background:var(--tile);border-radius:12px;padding:5px 10px;font-size:12px;color:var(--sub);font-weight:700;line-height:1.35;text-align:center}
 .jrow div b{display:block;font:600 17px var(--num);color:var(--ink)}
 .jrow div.now{box-shadow:inset 0 0 0 2px var(--coral)}
-.storytxt{white-space:pre-wrap;background:var(--tile);border-radius:16px;padding:14px;font-size:15px;line-height:1.6;margin:0;font-family:"Zen Maru Gothic","Hiragino Sans",sans-serif;user-select:all;-webkit-user-select:all}
-.bigbtn{width:100%;border:0;border-radius:16px;min-height:56px;margin-top:12px;background:var(--coral);color:#fff;font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-.bigbtn svg{width:22px;height:22px}
-.bigbtn.done{background:var(--ok)}
 /* 地図（板の中） */
 #smap{height:min(52vh,440px);border-radius:16px;z-index:0;background:#0d4d6e}
 .mhead{font-weight:900;font-size:15px;margin:2px 0 8px;line-height:1.45}
@@ -315,23 +308,113 @@ main>section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 54px)}
 .psearch{display:flex;gap:8px;margin-top:6px}
 .psearch input{flex:1;min-width:0;min-height:44px;border-radius:12px;border:2px solid #cfe6ee;padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .pres button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e3eef2;background:none;min-height:44px;padding:8px 4px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
+
+/* ===== 見た目2（2026-12-13 夜・かわいく見やすく） ===== */
+:root{--wind:#12b391;--wave:#1d9ad6;--swell:#6a78ec;--sh:0 8px 26px rgba(11,80,110,.08)}
+body{background:linear-gradient(180deg,#e8f7fa 0,#f5fbfc 460px,#eef8fa 100%)}
+header{padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px));
+  background:radial-gradient(110% 80% at 100% -15%,rgba(255,255,255,.6),rgba(255,255,255,0) 52%),radial-gradient(60% 50% at 0% 110%,rgba(0,90,140,.18),rgba(0,90,140,0) 70%),linear-gradient(168deg,#86e3ef 0%,#3cc4dd 38%,#1ba8d5 78%,#1494c8 100%)}
+.htop{justify-content:flex-start}
+.place{background:#fff;color:var(--ink);text-shadow:none;font-size:18px;font-weight:900;padding:6px 14px 6px 10px;min-height:44px;gap:5px;box-shadow:0 6px 18px rgba(0,70,110,.2);opacity:1}
+.place svg{width:20px;height:20px;color:var(--coral)}
+.place .pch{font-size:12px;color:var(--sea2);opacity:1;margin-left:6px;font-weight:900;white-space:nowrap}
+.hmain{align-items:center;margin-top:14px}
+.hl{min-width:0}
+.date{font-size:clamp(23px,7vw,29px);letter-spacing:.01em}
+.hchips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sunb,.moonb{margin:0;min-height:34px;border-radius:999px;padding:3px 11px 3px 6px;background:rgba(255,255,255,.26);font:700 13.5px var(--num);gap:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.moonb svg{width:22px;height:22px}
+.moonb span{display:flex;gap:5px;align-items:baseline}
+.moonb b{font:900 13.5px "Zen Maru Gothic",sans-serif}
+.moonb small{font-size:11.5px;opacity:.92}
+.temp{flex:none}
+.tnow{font-size:42px}
+.tnow svg{width:44px;height:44px}
+.thl{font-size:14.5px}
+.seg{margin-top:16px;background:rgba(0,70,100,.17)}
+.seg button{min-height:40px;font-size:15.5px}
+.toc button{border:0;box-shadow:0 2px 8px rgba(11,80,110,.1);min-height:36px}
+.toc .c-wind svg{color:var(--wind)}.toc .c-wave svg{color:var(--wave)}.toc .c-swell svg{color:var(--swell)}
+main{gap:14px}
+.card{border-radius:26px;padding:16px 16px 18px;box-shadow:var(--sh)}
+h2{font-size:19px;gap:8px}
+.hic{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff}
+.hic svg{width:19px;height:19px}
+.c-sea{background:linear-gradient(135deg,#38c6e0,#1597c9)}.c-tide{background:linear-gradient(135deg,#4cc3e6,#2a86d8)}.c-lee{background:linear-gradient(135deg,#2fd3a5,#0ea57e)}
+.c-wx{background:linear-gradient(135deg,#ffc94d,#f29a1a)}.c-sky{background:linear-gradient(135deg,#8f9bff,#5d6be8)}.c-more{background:linear-gradient(135deg,#a8bcc6,#7c97a5)}
+.chd{margin-bottom:12px}
+/* 今の海の3つ */
+.big3{gap:9px}
+.bx{background:#fff;border-radius:22px;padding:11px 10px 11px;gap:3px;box-shadow:inset 0 0 0 1.5px #dcedf2,0 4px 14px rgba(11,80,110,.06)}
+.bx .k{font-size:15px;color:var(--ink);gap:5px;white-space:nowrap}
+.bx .k .ic{width:26px;height:26px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.bx .k .ic svg{width:18px;height:18px}
+.k-wind .ic{background:var(--wind)}.k-wave .ic{background:var(--wave)}.k-swell .ic{background:var(--swell)}
+.bx .chev{top:17px;right:9px}
+.bx .v{font-size:clamp(30px,9.4vw,40px);margin-top:5px;color:var(--ink)}
+.bx .v small{font-size:13px;color:var(--sub);font-weight:600}
+.bx .dr{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:900;color:var(--ink);white-space:nowrap}
+.bx .dr svg{width:15px;height:15px;color:var(--coral)}
+.gg{display:block;height:7px;border-radius:4px;background:#e6f2f5;overflow:hidden;margin:4px 0 2px}
+.gg i{display:block;height:100%;border-radius:4px}
+.k-wind .gg i{background:var(--wind)}.k-wave .gg i{background:var(--wave)}.k-swell .gg i{background:var(--swell)}
+.gg i.mid{background:#f6b92b!important}.gg i.hi{background:#ff6a4f!important}
+.bx .s{font-size:12px;line-height:1.4}
+.bx.mid{background:linear-gradient(180deg,#fffbf1,#fff2d2);box-shadow:inset 0 0 0 2px #f6c45a}.bx.mid .v{color:#b86e00}
+.bx.hi{background:linear-gradient(180deg,#fff5f2,#ffe3dc);box-shadow:inset 0 0 0 2px #ff8b74}.bx.hi .v{color:#d63d22}
+.tap{text-align:center;font-size:12.5px;color:var(--sub);font-weight:700;margin-top:8px}
+.tap::before{content:'👆 '}
+/* 地図とグラフの板 */
+#smap{height:min(36vh,320px)}
+.kt{margin-bottom:8px}
+.kt .k-wind.on{color:var(--wind)}.kt .k-wave.on{color:var(--wave)}.kt .k-swell.on{color:var(--swell)}
+.hcw{margin-top:10px;background:#f5fafc;border-radius:16px;padding:8px 6px 0;box-shadow:inset 0 0 0 1px #e0eef2}
+.hct{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:900;padding:0 6px;color:var(--ink)}
+.hct span+span{font-weight:700;color:var(--sub);font-size:12px}
+#hchart{display:block;width:100%;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+#hchart text{font-family:var(--num);fill:var(--sub)}
+.hr[data-h]{cursor:pointer}
+.hr.sel{box-shadow:inset 0 0 0 2.5px var(--sea);background:#eaf8fc}
+.shbody h3{margin-top:18px}
+/* もっとくわしく */
+.more>details{margin:0;border-top:1px solid var(--line)}
+.more>h2+details{margin-top:10px}
+.more>details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;font-weight:900;font-size:16px}
+.more>details>summary::-webkit-details-marker{display:none}
+.more>details>summary::after{content:'';width:9px;height:9px;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:rotate(45deg);margin:-5px 6px 0 0;transition:transform .2s;flex:none}
+.more>details[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
+.more>details[open]{padding-bottom:14px}
+/* 場所えらび */
+.ph{font-size:14px;color:var(--sub);margin:16px 0 6px}
+.preg{margin:4px 0 12px}
+.preg .rg{font-size:13px;font-weight:900;color:var(--sea2);margin:0 0 6px 2px;display:flex;align-items:center;gap:6px}
+.preg .rg::after{content:'';flex:1;height:1px;background:var(--line)}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchips button{border:0;background:var(--tile);border-radius:14px;min-height:46px;padding:4px 12px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15}
+.pchips button small{font-size:11.5px;color:var(--sub);font-weight:700}
+.pchips button.on{background:var(--sea);color:#fff}.pchips button.on small{color:#e3fbff}
+.pchips button:disabled{opacity:.6}
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:2000;background:#0b3a55;color:#fff;border-radius:18px;padding:10px 18px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:90vw;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.evrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}
+.evc{display:grid;justify-items:center;gap:0;padding:6px 4px;text-align:center;font-size:12px;font-weight:700}
+.evc b{font-size:17px}
+.leaflet-control-attribution{font-size:9.5px!important;line-height:1.35!important;padding:0 5px!important}
+.legend i{border-color:rgba(8,54,80,.25)}
+@media (max-width:400px){.bx .chev{display:none}}
+@media (min-width:700px){.bx{padding:14px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <div class="htop">
-    <div class="hl"><button class="place" id="placeBtn" aria-label="場所を変える"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="place">今日の海</span><i class="pch">▼</i></button>
-      <div class="date" id="date">読みこみ中…</div></div>
-    <button class="moonb" id="moonBtn" aria-label="月と星を見る"></button>
+    <button class="place" id="placeBtn" aria-label="場所を変える"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="place">今日の海</span><i class="pch">かえる ▼</i></button>
   </div>
   <div class="hmain">
-    <div><div id="clock" class="num">--:--</div><button class="sunb" id="sunBtn" aria-label="日の出・日の入の向きを見る"></button></div>
+    <div class="hl"><div class="date" id="date">読みこみ中…</div><div class="hchips"><button class="sunb" id="sunBtn" aria-label="日の出・日の入の向きを見る"></button><button class="moonb" id="moonBtn" aria-label="月と星を見る"></button></div></div>
     <div class="temp"><div class="tnow" id="tNow"></div><div class="thl" id="tHL"></div><div class="tsky" id="tSky"></div></div>
   </div>
-  <div class="hbar">
-    <div class="seg" id="days" role="tablist"></div>
-    <button class="story" id="storyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>ストーリー文</button>
-  </div>
+  <div class="seg" id="days" role="tablist"></div>
 </div>
 <svg class="hwave" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M-60 14 C90 2 240 2 390 14 S690 26 840 14 S1140 2 1290 14 V30 H-60Z" fill="rgba(255,255,255,.35)"/><path d="M0 20 C200 8 400 8 600 20 S1000 32 1200 20 V30 H0Z" fill="#eaf8fb"/></svg>
 </header>
@@ -340,34 +423,35 @@ main>section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 54px)}
 
 <main class="wrap">
   <section class="card" id="sec-now">
-    <div class="chd"><h2 id="nowLbl">今の海</h2><button class="upd" id="reload" aria-label="新しくする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span id="upd">読みこみ中…</span></button></div>
+    <div class="chd"><h2><span class="hic c-sea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 20c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3" opacity=".5"/><path d="M7 9c0-3 2-5 5-5"/></svg></span><span id="nowLbl">今の海</span></h2><button class="upd" id="reload" aria-label="新しくする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span id="upd">読みこみ中…</span></button></div>
     <div class="big3" id="big3"></div>
+    <div class="tap">押すと、地図と1日のグラフが出る</div>
     <div id="wstrip"></div>
   </section>
 
   <section class="card" id="sec-tide">
-    <div class="chd" style="margin-bottom:2px"><h2>潮 <small id="tideName">平良</small></h2><button class="shiop" id="shioBtn" aria-label="月と潮を見る"></button></div>
+    <div class="chd" style="margin-bottom:2px"><h2><span class="hic c-tide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/><path d="M2 17c2.5 0 2.5-2.5 5-2.5s2.5 2.5 5 2.5 2.5-2.5 5-2.5 2.5 2.5 5 2.5"/></svg></span>潮 <small id="tideName">平良</small></h2><button class="shiop" id="shioBtn" aria-label="月と潮を見る"></button></div>
     <div class="tnowtxt" id="tideNow"></div>
     <div id="tbox"><svg id="tsvg" height="188" aria-label="潮の高さのグラフ。指で左右になぞると、その時間の高さが出る"></svg></div>
     <div class="evrow" id="tideEv"></div>
     <div id="tideFall"></div>
-    <div class="note">赤い線を指で左右に動かすと、その時間の潮の高さ（cm）が出る。気象庁の潮位表（<span id="tideSrc">平良</span>）から計算。黄色い帯がツアーの時間、うすい灰色は夜。</div>
+    <div class="note">赤い線を指で左右に動かすと、その時間の高さ（cm）。黄色い帯＝海に入る時間（下の「設定」で変えられる）・灰色＝夜。気象庁の潮位表（<span id="tideSrc">平良</span>）から計算。</div>
   </section>
 
   <section class="card lee" id="sec-lee">
-    <div class="chd"><h2>風裏のおすすめ</h2><span class="hint" id="leeHint"></span></div>
+    <div class="chd"><h2><span class="hic c-lee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>風裏のおすすめ</h2><span class="hint" id="leeHint"></span></div>
     <div class="best" id="leeBest">—</div>
     <div class="small" id="leeTxt"></div>
     <div class="small leewarn" id="leeWarn"></div>
     <div class="leemw"><div id="leeMap" aria-label="風裏の海岸の地図。押すと大きい地図"></div><div class="leear" id="leeAr"></div><div class="leemsg" id="leeMsg"></div></div>
-    <div class="rctl"><button class="btn ghost" data-sheet="wind" data-view="map">大きい地図で見る（時間ごと）</button></div>
-    <p class="note">緑の線＝ツアーの時間の風で、陸から沖へ風が吹く海岸（風裏）。海岸の向きと風の向きだけで計算してる（岬やリーフのかげ、となりの島のかげ、うねりは入ってない）。海岸の形：© OpenStreetMap の協力者。</p>
+    <div class="rctl"><button class="btn ghost" data-sheet="wind" data-view="map">大きい地図とグラフで見る</button></div>
+    <p class="note">緑の線＝陸から沖へ風が吹く海岸（風裏）。海岸の向きと風の向きだけで計算してる（岬・リーフ・島のかげ、うねりは入ってない）。海岸の形：© OpenStreetMap の協力者。</p>
   </section>
 
   <section class="card" id="sec-wx"></section>
 
   <section class="card" id="sec-radar">
-    <h2>空のレーダー</h2>
+    <h2><span class="hic c-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 15a5 5 0 1 1 1.6-9.7A6 6 0 0 1 20 9a4 4 0 0 1-1 6z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg></span>空のレーダー</h2>
     <div class="rtabs" id="rtabs" role="tablist"></div>
     <div class="rsum" id="rsum"></div>
     <div id="map"></div>
@@ -375,18 +459,17 @@ main>section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 54px)}
     <div class="small" id="rnote"></div>
   </section>
 
-  <section class="card" id="sec-hours">
-    <h2>時間ごと（ぜんぶ）</h2>
-    <div class="small" id="hourNote" style="margin:4px 0 8px"></div>
-    <div class="scroll"><table id="hours"></table></div>
+  <section class="card more" id="sec-more">
+    <h2><span class="hic c-more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></span>もっとくわしく</h2>
+    <details><summary>時間ごとの表（ぜんぶ）</summary><div class="small" id="hourNote" style="margin:4px 0 8px"></div><div class="scroll"><table id="hours"></table></div></details>
+    <details><summary>予報の見くらべ</summary><div class="small" style="margin-top:4px">海に入る時間（<span id="tourTxt"></span>）の平均。緑＝今いちばん当たってる予報（答え合わせで変わる）。</div><div id="compare"></div></details>
+    <details><summary>答え合わせ（海で感じた風・波）</summary><div id="check"></div></details>
+    <details><summary>設定（場所・海に入る時間）</summary><div id="settings"></div></details>
   </section>
-
-  <section class="card"><h2>予報の見くらべ</h2><div class="small" style="margin-top:4px">ツアーの時間（<span id="tourTxt"></span>）の平均。緑＝今いちばん当たってる予報（答え合わせで変わる）。</div><div id="compare"></div></section>
-  <section class="card" id="sec-check"><h2>答え合わせ（現場の肌感）</h2><div id="check"></div></section>
-  <section class="card"><h2>設定</h2><div id="settings"></div></section>
 </main>
 <footer>今日も安全に！海亀兄弟</footer>
 
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="scrim" data-close></div>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
@@ -407,6 +490,8 @@ const LOCS={
 };
 function findPlace(id){return LOCS[id]||(LS.get('places',[])).find(p=>p.id===id)||LOCS.miyako}
 const placeList=()=>[LOCS.miyako].concat(LS.get('places',[]));
+// 全国から選ぶ（海のある都道府県。位置は国土地理院の住所検索で、その市区町村の代表の点）
+const PREF=[["北海道",[["北海道（小樽）","小樽",43.1907,140.9945],["北海道（函館）","函館",41.7687,140.7289],["北海道（釧路）","釧路",42.9849,144.3818],["北海道（稚内）","稚内",45.4169,141.6735]]],["東北",[["青森","青森",40.8226,140.747],["岩手（宮古）","岩手の宮古",39.6396,141.9461],["宮城（仙台）","仙台",38.2662,140.91],["秋田","秋田",39.72,140.1035],["山形（酒田）","酒田",38.9146,139.8365],["福島（いわき）","いわき",37.0505,140.8877]]],["関東",[["茨城（大洗）","大洗",36.3133,140.5749],["千葉","千葉",35.6405,140.0631],["千葉（館山）","館山",34.9965,139.87],["東京","東京",35.6581,139.7517],["東京（八丈島）","八丈島",33.1128,139.7891],["東京（小笠原）","小笠原",27.0943,142.1919],["神奈川（横浜）","横浜",35.4447,139.6422],["神奈川（湘南）","湘南",35.3389,139.4912]]],["中部",[["新潟","新潟",37.9225,139.0432],["富山","富山",36.6959,137.2137],["石川（金沢）","金沢",36.5611,136.6565],["福井","福井",36.0641,136.2196],["静岡","静岡",35.0158,138.4897],["静岡（伊豆）","伊豆",34.9658,139.1019],["愛知（名古屋）","名古屋",35.1078,136.8856]]],["近畿",[["三重（津）","津",34.7186,136.5057],["三重（志摩）","志摩",34.3282,136.8297],["京都（舞鶴）","舞鶴",35.4747,135.3861],["大阪","大阪",34.6639,135.4608],["兵庫（神戸）","神戸",34.6897,135.1949],["和歌山","和歌山",34.2306,135.1708],["和歌山（白浜）","白浜",33.6782,135.3481]]],["中国",[["鳥取","鳥取",35.4945,134.2222],["島根（松江）","松江",35.4678,133.0485],["岡山","岡山",34.5997,133.9196],["広島","広島",34.3799,132.469],["山口（下関）","下関",33.9573,130.941]]],["四国",[["徳島","徳島",34.0701,134.5547],["香川（高松）","高松",34.3428,134.0465],["愛媛（松山）","松山",33.8392,132.7656],["高知","高知",33.5587,133.5311]]],["九州",[["福岡","福岡",33.5892,130.3928],["佐賀（唐津）","唐津",33.4498,129.9677],["長崎","長崎",32.7495,129.8798],["熊本（天草）","天草",32.4589,130.1935],["大分","大分",33.2394,131.6097],["宮崎","宮崎",31.9077,131.4203],["鹿児島","鹿児島",31.5969,130.557],["鹿児島（奄美大島）","奄美大島",28.3777,129.4938],["鹿児島（屋久島）","屋久島",30.3902,130.6511]]],["沖縄",[["沖縄（那覇）","那覇",26.2124,127.6791],["沖縄（恩納村）","恩納村",26.4974,127.8537],["沖縄（宮古島）","宮古島",null,null],["沖縄（石垣島）","石垣島",24.3444,124.1852],["沖縄（久米島）","久米島",26.3407,126.8049]]]];
 const pickA=(arr,code)=>(arr||[]).find(a=>a.area&&a.area.code===code)||(arr||[])[0];
 // 地図の矢印を出す点（宮古島以外は、場所のまわり約20km）
 function grids(l){
@@ -537,7 +622,9 @@ async function resolvePlace(lat,lon,name){
   let rv=await revGeo(lat,lon);if(!rv)rv=await revGeo(dm(amV.lat),dm(amV.lon));
   if(!rv)throw new Error('日本の市町村が分からへんかった');
   const mc=String(rv.muniCd).padStart(5,'0'), C20=area.class20s;
-  const c20=C20[mc+'00']?mc+'00':Object.keys(C20).find(k=>k.startsWith(mc));
+  let c20=C20[mc+'00']?mc+'00':Object.keys(C20).find(k=>k.startsWith(mc));
+  // 大きい市の「区」は、気象庁では市まとめ（大阪市など）や市の北部・南部のことがある → 市の番号までさかのぼる
+  if(!c20&&mc[2]==='1')for(let n=+mc-1;n>=+mc-40&&!c20;n--){const k=String(n).padStart(5,'0');c20=Object.keys(C20).find(x=>x.startsWith(k))}
   if(!c20)throw new Error('気象庁の地域が見つからへんかった');
   const c15=C20[c20].parent, c10=area.class15s[c15].parent, wo=area.class10s[c10].parent;
   let fo=null,fe=null;for(const [o,arr] of Object.entries(fa)){const e=arr.find(x=>x.class10===c10);if(e){fo=o;fe=e;break}}
@@ -550,17 +637,24 @@ async function resolvePlace(lat,lon,name){
 const shortName=t=>{const s=String(t||'').replace(/^(東京都|北海道|京都府|大阪府|.{2,3}県)/,'').replace(/^[^市]+?郡/,'');return s||String(t||'')};
 function openPlace(){
   const l=L();
+  const chip=([c,pn,la,lo])=>{const m=c.match(/^(.+?)（(.+)）$/), t=m?`${esc(m[1])}<small>${esc(m[2])}</small>`:esc(c);
+    if(la==null)return `<button data-place="miyako" class="${l.id==='miyako'?'on':''}">${t}</button>`;
+    return `<button data-pick="${la},${lo}" data-pname="${esc(pn)}" class="${km([l.lat,l.lon],[la,lo])<1?'on':''}">${t}</button>`};
   showSheet('場所をえらぶ',
+    `<h3 class="ph" style="margin-top:0">前に見た場所</h3>`+
     `<div class="plist">${placeList().map(p=>`<span class="pl ${p.id===l.id?'on':''}"><button data-place="${esc(p.id)}">${p.id===l.id?'✓ ':''}${esc(p.name)}</button>${p.fixed?'':`<button class="x" data-delplace="${esc(p.id)}" aria-label="${esc(p.name)}を消す">×</button>`}</span>`).join('')}</div>`+
-    `<h3>新しい場所を足す</h3>`+
+    `<h3 class="ph">地名で探す・地図で選ぶ</h3>`+
     `<form class="psearch" id="pform"><input id="pq" type="search" enterkeyhint="search" placeholder="地名・浜の名前（例：白浜）" aria-label="地名で探す"><button class="btn" type="submit">探す</button></form>`+
     `<div class="pres" id="pres"></div>`+
     `<div class="rctl"><button class="btn ghost" id="pGps">📍 今いる場所</button><button class="btn ghost" id="pMap">🗺 地図で選ぶ</button></div>`+
     `<div id="pmapw" hidden><div class="smapw" style="margin-top:10px"><div id="smap"></div></div><div class="small" style="margin-top:4px">地図の、見たい海の近くを押してな。</div></div>`+
     `<div class="small" id="pmsg" style="margin-top:8px"></div>`+
-    `<p class="note">選んだ場所にいちばん近い気象庁の地点（天気・注意報・潮位表・アメダス）を自動で使う。風裏は、そのまわりの海岸の向きから計算する。</p>`+
-    `<p class="note">いまの「${esc(l.name)}」：潮位表＝${esc(l.tideName)}${l.tideKm>10?`（約${l.tideKm}km先）`:''}・アメダス＝${esc(l.amedasName)}${l.amedasKm>10?`（約${l.amedasKm}km先）`:''}</p>`);
+    `<h3 class="ph">全国から選ぶ</h3>`+
+    PREF.map(([rg,items])=>`<div class="preg"><div class="rg">${esc(rg)}</div><div class="pchips">${items.map(chip).join('')}</div></div>`).join('')+
+    `<p class="note">海のない県（栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良）は入れてない。リストにない海は、地名か地図で選んでな。リストの場所は、その市や区の代表の点（役所のあたり）。</p>`+
+    `<p class="note">選んだ場所にいちばん近い気象庁の地点（天気・注意報・潮位表・アメダス）を自動で使う。風裏は、そのまわりの海岸の向きから計算する。いまの「${esc(l.name)}」：潮位表＝${esc(l.tideName)}${l.tideKm>10?`（約${l.tideKm}km先）`:''}・アメダス＝${esc(l.amedasName)}${l.amedasKm>10?`（約${l.amedasKm}km先）`:''}</p>`);
 }
+function toast(t,ms=3500){const el=$('#toast');if(!el)return;clearTimeout(st.toastT);if(!t){el.classList.remove('on');return}el.textContent=t;el.classList.add('on');if(ms)st.toastT=setTimeout(()=>el.classList.remove('on'),ms)}
 async function placeSearch(q){
   q=String(q||'').trim();const box=$('#pres');if(!q||!box)return;box.textContent='探してる…';
   try{const r=await j('https://msearch.gsi.go.jp/address-search/AddressSearch?q='+encodeURIComponent(q)), list=(r||[]).slice(0,12);
@@ -568,18 +662,19 @@ async function placeSearch(q){
   }catch(e){box.textContent='探されへんかった（'+(e.message||e)+'）'}
 }
 async function addPlace(lat,lon,name){
-  const m=$('#pmsg');if(m)m.textContent='準備中…（いちばん近い気象庁の地点を探してる）';
+  const m=$('#pmsg'), say=(t,ms)=>{if(m)m.textContent=t;toast(t,ms)};
+  say(`${name?name+'の':''}準備中…（いちばん近い気象庁の地点を探してる）`,0);
   try{
     const list=LS.get('places',[]), same=placeList().find(x=>km([x.lat,x.lon],[lat,lon])<1);
-    if(same){closeSheet();switchPlace(same.id);return}
+    if(same){toast('');closeSheet();switchPlace(same.id);return}
     const p=await resolvePlace(lat,lon,name);
-    list.push(p);LS.set('places',list);closeSheet();switchPlace(p.id);
-  }catch(e){if(m)m.textContent='この場所は使われへんかった（'+(e.message||e)+'）'}
+    list.push(p);LS.set('places',list);toast('');closeSheet();switchPlace(p.id);
+  }catch(e){say('この場所は使われへんかった（'+(e.message||e)+'）',5000);document.querySelectorAll('[data-pick]').forEach(x=>x.disabled=false)}
 }
 function switchPlace(id){
   st.place=findPlace(id);st.loc=st.place.id;LS.set('loc',st.loc);
   st.d={};st.err={};st.memo={};st.grid=null;st.hcache={};st.at=null;st.tideSel=null;st.tyData={};
-  $('#place').textContent=DAYN[st.day]+'の海・'+L().name;$('#upd').textContent='読みこみ中…';
+  $('#place').textContent=L().name;$('#upd').textContent='読みこみ中…';
   if(map)map.setView(L().map,9);
   scrollTo({top:0,behavior:'smooth'});
   load().then(radar);
@@ -923,7 +1018,7 @@ function render(){
 
 function renderHero(dk,H){
   const [,m,d]=dk.split('-').map(Number);
-  $('#place').textContent=DAYN[st.day]+'の海・'+L().name;
+  $('#place').textContent=L().name;
   $('#tideSrc').textContent=L().tideName+(L().tideKm>10?`・ここから約${L().tideKm}km`:'');
   $('#date').textContent=`${m}月${d}日（${wdayOf(dk)}）`;
   const errs=Object.keys(st.err).length;
@@ -945,23 +1040,24 @@ function renderHero(dk,H){
   $('#moonBtn').innerHTML=moonSvg(mo.el21,true)+`<span><b>${mo.shio}</b><small>${esc(sk.word)}</small></span>`;
   $('#shioBtn').innerHTML=moonSvg(mo.el21,false)+`${mo.shio}・月齢${f1(mo.age)}`;
 }
-function tickClock(){const n=jst();$('#clock').textContent=p2(n.getUTCHours())+':'+p2(n.getUTCMinutes());}
+function tickClock(){const c=$('#clock');if(c){const n=jst();c.textContent=p2(n.getUTCHours())+':'+p2(n.getUTCMinutes())}}
 
 function nowVals(H,T){
   if(st.day===0){const h=nowH();return {r:H[h]||{},lbl:`今の海（${h}時台）`}}
   const a=k=>avg(T.map(x=>x[k]));
   const g=T.map(x=>x.gustA).filter(x=>x!=null);
   return {r:{windA:a('windA'),dirA:meanDir(T,'dirA'),gustA:g.length?Math.max(...g):null,waveA:a('waveA'),perA:a('perA'),waveDirA:meanDir(T,'waveDirA'),swellA:a('swellA'),swellDirA:meanDir(T,'swellDirA'),swellPerA:a('swellPerA')},
-    lbl:DAYN[st.day]+`のツアー中（${st.tour[0]}〜${st.tour[1]}時）`};
+    lbl:DAYN[st.day]+`の海（${st.tour[0]}〜${st.tour[1]}時）`};
 }
 function renderNow(dk,H,T){
   const {r,lbl}=nowVals(H,T), o=st.day===0?obs():null;
   $('#nowLbl').textContent=lbl;
-  const ob=o&&o.wind!=null?`<span class="s">実測 <b class="num">${f1(o.wind)}</b></span>`:'';
+  const tile=(k,ic,nm,v,unit,max,lv,dir,sub)=>`<button class="bx k-${k} ${lv}" data-sheet="${k}" aria-label="${nm}の地図と1日のグラフを見る">${I.chev}<span class="k"><span class="ic">${ic}</span>${nm}</span><span class="v num">${f1(v)}<small>${unit}</small></span><span class="dr">${dir==null?'—':arrowSvg(dir)+dirName(dir)+'から'}</span><span class="gg"><i class="${lv}" style="width:${v==null?0:Math.max(5,Math.min(100,v/max*100))}%"></i></span><span class="s">${sub}</span></button>`;
+  const ob=o&&o.wind!=null?`<br>実測 <b class="num">${f1(o.wind)}</b>`:'';
   $('#big3').innerHTML=
-   `<button class="bx ${lvlWind(r.windA)}" data-sheet="wind" aria-label="風を1時間ごと・地図で見る">${I.chev}<span class="k">${I.wind}風</span><span class="v num">${arrowSvg(r.dirA)}${f1(r.windA)}<small>m</small></span><span class="s">${dirName(r.dirA)}から</span><span class="s">突風 <b class="num">${f1(r.gustA)}</b></span>${ob}</button>`+
-   `<button class="bx ${lvlWave(r.waveA)}" data-sheet="wave" aria-label="波を1時間ごと・地図で見る">${I.chev}<span class="k">${I.wave}波</span><span class="v num">${f1(r.waveA)}<small>m</small></span><span class="s">${dirName(r.waveDirA)}から</span><span class="s">${r.perA?`<b class="num">${Math.round(r.perA)}</b>秒ごと`:''}</span></button>`+
-   `<button class="bx ${lvlWave(r.swellA)}" data-sheet="swell" aria-label="うねりを1時間ごと・地図で見る">${I.chev}<span class="k">${I.swell}うねり</span><span class="v num">${f1(r.swellA)}<small>m</small></span><span class="s">${dirName(r.swellDirA)}から</span><span class="s">${r.swellPerA?`<b class="num">${Math.round(r.swellPerA)}</b>秒ごと`:''}</span></button>`;
+    tile('wind',I.wind,'風',r.windA,'m/s',15,lvlWind(r.windA),r.dirA,`突風 <b class="num">${f1(r.gustA)}</b>${ob}`)+
+    tile('wave',I.wave,'波',r.waveA,'m',3,lvlWave(r.waveA),r.waveDirA,r.perA?`<b class="num">${Math.round(r.perA)}</b>秒ごと`:'')+
+    tile('swell',I.swell,'うねり',r.swellA,'m',3,lvlWave(r.swellA),r.swellDirA,r.swellPerA?`<b class="num">${Math.round(r.swellPerA)}</b>秒ごと`:'');
   const w=warnings();let c='ok',t='',ic=I.okc;
   if(st.day!==0){c='warn';t='注意報は当日の朝に決まる';ic=I.warn}
   else if(!w){c='warn';t='注意報が取れへんかった。気象庁で見てな';ic=I.warn}
@@ -989,7 +1085,7 @@ function renderTide(dk){
   if(sn.riseMin!=null)s+=`<rect x="${X(0)}" y="${top-12}" width="${X(sn.riseMin)-X(0)}" height="${bot-top+12}" fill="#0b3a55" opacity=".06"/>`;
   if(sn.setMin!=null)s+=`<rect x="${X(sn.setMin)}" y="${top-12}" width="${X(1440)-X(sn.setMin)}" height="${bot-top+12}" fill="#0b3a55" opacity=".06"/>`;
   const t0=X(st.tour[0]*60), t1=X(st.tour[1]*60);
-  s+=`<rect x="${t0}" y="${top-12}" width="${t1-t0}" height="${bot-top+12}" fill="#ffd36b" opacity=".22"/><text x="${(t0+t1)/2}" y="${Hh-3}" text-anchor="middle" style="font:700 12px 'Zen Maru Gothic',sans-serif;fill:#b07a00">ツアー ${st.tour[0]}〜${st.tour[1]}時</text>`;
+  s+=`<rect x="${t0}" y="${top-12}" width="${t1-t0}" height="${bot-top+12}" fill="#ffd36b" opacity=".22"/><text x="${(t0+t1)/2}" y="${Hh-3}" text-anchor="middle" style="font:700 12px 'Zen Maru Gothic',sans-serif;fill:#b07a00">海の時間 ${st.tour[0]}〜${st.tour[1]}時</text>`;
   for(let h=0;h<=24;h++){const x=X(h*60);s+=`<line x1="${x}" x2="${x}" y1="${top-12}" y2="${bot}" stroke="#0b3a55" stroke-opacity="${h%3?.04:.1}"/>`;if(h%3===0&&h>0&&h<24)s+=`<text x="${x}" y="${bot+17}" text-anchor="middle" style="font-size:12.5px;font-weight:600">${h}時</text>`}
   s+=`<path d="${d} L${X(1440)},${bot} L${X(0)},${bot} Z" fill="url(#tg)"/><path d="${d}" fill="none" stroke="#0fa3c4" stroke-width="3" stroke-linecap="round"/>`;
   M.hv.forEach((cm,h)=>{if(h<=24)s+=`<circle cx="${X(h*60)}" cy="${Y(cm)}" r="1.8" fill="#0fa3c4"/>`});
@@ -1004,7 +1100,7 @@ function renderTide(dk){
      `<rect id="sck" x="-13" y="${bot-6}" width="26" height="12" rx="6" fill="#ff6a4f" stroke="#fff" stroke-width="2"/><path id="sca" d="" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.setAttribute('height',Hh);svg.innerHTML=s;
   st.tX=X;st.tY=Y;st.tW=W;
-  $('#tideEv').innerHTML=M.ev.map(e=>`<button class="evc ${e.k==='満'?'hi':'lo'}" data-tmin="${e.min}">${e.k}潮<br><b>${hm(e.min)}</b> ${e.cm}cm</button>`).join('');
+  $('#tideEv').innerHTML=M.ev.map(e=>`<button class="evc ${e.k==='満'?'hi':'lo'}" data-tmin="${e.min}"><span>${e.k}潮</span><b>${hm(e.min)}</b><span>${e.cm}cm</span></button>`).join('');
   const fall=[];for(let i=1;i<M.ev.length;i++){const a=M.ev[i-1],b=M.ev[i];if(a.k==='満'&&b.k==='干'&&b.min>360&&a.min<1080)fall.push(`↘ 引いていく ${hm(a.min)}〜${hm(b.min)}（${a.cm-b.cm}cm）リーフの切れ目に注意`)}
   $('#tideFall').innerHTML=fall.map(x=>`<div class="fall">${esc(x)}</div>`).join('');
   setScrub(st.tideSel);
@@ -1039,7 +1135,7 @@ function setScrub(sel){
 function renderLee(dk,H,T){
   const dir=meanDir(T,'dirA'), spd=avg(T.map(r=>r.windA)), sh=avg(T.map(r=>r.swellA)), sd=meanDir(T,'swellDirA');
   st.leeDir=dir;
-  $('#leeHint').textContent=dir==null?'':`ツアー中は${dirName(dir)}の風 ${f1(spd)}m/s`;
+  $('#leeHint').textContent=dir==null?'':`${st.tour[0]}〜${st.tour[1]}時は${dirName(dir)}の風 ${f1(spd)}m/s`;
   if(dir==null){$('#leeBest').textContent='—';$('#leeTxt').textContent='風の予報が取れへんかった';$('#leeWarn').textContent='';$('#leeAr').innerHTML=''}
   else{const side=dir8(dir+180);
     $('#leeBest').textContent=`${side}向きの海岸`;
@@ -1063,14 +1159,14 @@ function renderWx(dk,H,T){
   const J=jmaDay(dk)||{}, js=jmaSst(), sst=js?js.t:avg(T.map(r=>r.sstA));
   const rain=T.reduce((s,r)=>s+(r.rainA||0),0), wet=T.filter(r=>r.rainOf&&r.rainN/r.rainOf>=0.5).map(r=>r.h);
   const popMax=Math.max(0,...T.map(r=>r.pop||0));
-  const rainTxt=wet.length?`${wet.map(h=>h+'時').join('・')}は降るかも`:popMax>=40?'にわか雨あるかも':'ツアー中は降らなさそう';
+  const rainTxt=wet.length?`${wet.map(h=>h+'時').join('・')}は降るかも`:popMax>=40?'にわか雨あるかも':`${st.tour[0]}〜${st.tour[1]}時は降らなさそう`;
   const hs=humSummary(dk,H,T), sn=sunTimes(dk);
-  $('#sec-wx').innerHTML=`<h2 style="margin-bottom:10px">天気と雨</h2>
+  $('#sec-wx').innerHTML=`<h2 style="margin-bottom:12px"><span class="hic c-wx">${I.cloud}</span>天気と雨</h2>
     <div class="wxbig">${wxSvg(J.telop)}<div><div class="t">${esc(J.telop?J.telop.replace(/後/g,'のち'):'—')}</div><div class="small">${esc(J.weather||'')}</div></div></div>
     ${J.pops&&J.pops.length?`<div class="pops">${J.pops.map(([h,p])=>`<div class="pop">${h}〜${h+6}時 <b>${p}</b>%</div>`).join('')}</div>`:J.popWeek!=null?`<div class="pops"><div class="pop">1日 <b>${J.popWeek}</b>%</div></div>`:''}
     <div style="margin-top:10px;font-weight:700">${esc(rainTxt)}<span class="small">（予報モデル・合計 ${f1(rain)}mm）</span></div>
     <div class="facts">
-      <button class="fact big ${hs.wet?'wet':''}" data-sheet="hum" aria-label="湿度を1時間ごとに見る">${I.chev}<div class="k">${I.dropc}湿度</div><div class="v"><span class="num">${hs.head==null?'—':Math.round(hs.head)+'<small>%</small>'}</span>${hs.wet?humidTag():''}</div><div class="s">${hs.nowV!=null?`いま（アメダス ${esc(obs().time)}）`:'ツアー中の平均（予報）'}${hs.tMax!=null?`・ツアー中 いちばん高い所 ${Math.round(hs.tMax)}%`:''}</div></button>
+      <button class="fact big ${hs.wet?'wet':''}" data-sheet="hum" aria-label="湿度を1時間ごとに見る">${I.chev}<div class="k">${I.dropc}湿度</div><div class="v"><span class="num">${hs.head==null?'—':Math.round(hs.head)+'<small>%</small>'}</span>${hs.wet?humidTag():''}</div><div class="s">${hs.nowV!=null?`いま（アメダス ${esc(obs().time)}）`:`${st.tour[0]}〜${st.tour[1]}時の平均（予報）`}${hs.tMax!=null?`・${st.tour[0]}〜${st.tour[1]}時でいちばん高い所 ${Math.round(hs.tMax)}%`:''}</div></button>
       <button class="fact" data-sheet="sun" aria-label="日の出・日の入の向きを地図で見る">${I.chev}<div class="k">${I.sun}日の出・日の入</div><div class="v num">${sn.rise}<small> / </small>${sn.set}</div><div class="s">押すと地図で向きが出る</div></button>
       <div class="fact"><div class="k">水温（沖）</div><div class="v num">${sst==null?'—':f1(sst)+'<small>℃</small>'}</div><div class="s">${js?'気象庁・'+js.date+'・島の南':'予報モデル'}</div></div>
       <div class="fact big"><div class="k">気象庁の波（沖）</div><div class="v" style="font-size:18px">${esc(J.wave||'—')}</div><div class="s">${esc(J.wind||'')}</div></div>
@@ -1097,45 +1193,80 @@ function renderHours(dk,H){
 }
 
 // ===== 押したら出る板 =====
-function openSheet(kind,view){
+function openSheet(kind){
   if(kind==='hum')return openHum();
   if(kind==='sun')return openSun();
   if(kind==='moon')return openMoon();
-  st.sk=kind;st.sv=view||st.sv||'list';
-  const t={wind:'風',wave:'波',swell:'うねり'}[kind];
-  if(st.sv==='map')return openWmap(kind);
-  const dk=dkey(st.day), H=hours(dk), T=tourHours(H), nh=st.day===0?nowH():-1, o=st.day===0?obs():null;
+  return openWmap(kind);
+}
+function scrollToHour(){const b=$('#shBody'), tgt=b.querySelector(`[data-h="${st.day===0?nowH():st.tour[0]}"]`);
+  if(tgt)requestAnimationFrame(()=>{const rel=tgt.getBoundingClientRect().top-b.getBoundingClientRect().top;if(rel>b.clientHeight*0.6)b.scrollTop=rel-b.clientHeight*0.35})}
+// 1時間ごとの数字（地図とグラフの下）
+function listHtml(kind){
+  const dk=dkey(st.day), H=hours(dk), T=tourHours(H), nh=st.day===0?nowH():-1, o=st.day===0?obs():null, tt=`${st.tour[0]}〜${st.tour[1]}時`;
   const cls=r=>(r.h>=st.tour[0]&&r.h<=st.tour[1]?'tour ':'')+(r.h===nh?'now':'');
   const bar=(v,max,lvl,lo)=>`<span class="hb ${lvl}"><i style="width:${v==null?0:Math.min(100,v/max*100)}%"></i><b>${f1(v)}</b>${lo?`<em>${f1(lo[0])}〜${f1(lo[1])}</em>`:''}</span>`;
   let top='',body='';
   if(kind==='wind'){
     const max=Math.max(12,...H.map(r=>r.windA||0));
     const g=T.map(r=>r.gustA).filter(x=>x!=null);
-    top=`<div class="sum"><div>ツアー中の平均 <b>${f1(avg(T.map(r=>r.windA)))}</b> m/s</div><div>突風 最大 <b>${g.length?f1(Math.max(...g)):'—'}</b></div>${o&&o.wind!=null?`<div>実測（${esc(o.time)}） <b>${f1(o.wind)}</b> ${o.calm?'無風':dirName(o.dir)}</div>`:''}</div>`;
+    top=`<div class="sum"><div>${tt}の平均 <b>${f1(avg(T.map(r=>r.windA)))}</b> m/s</div><div>突風 最大 <b>${g.length?f1(Math.max(...g)):'—'}</b></div>${o&&o.wind!=null?`<div>実測（${esc(o.time)}） <b>${f1(o.wind)}</b> ${o.calm?'無風':dirName(o.dir)}</div>`:''}</div>`;
     const J=jmaWind(dk);
     if(J.length)top+=`<div class="small" style="font-weight:700;margin-bottom:4px">気象庁の風（3時間ごと）</div><div class="jrow">${J.map(x=>`<div class="${x.h<=nh&&nh<x.h+3?'now':''}">${x.h}時〜<b>${x.lo}〜${x.hi}</b>${esc(x.dir)}</div>`).join('')}</div>`;
     body=`<div class="hr w5 head"><span>時</span><span>向き</span><span>強さ（m/s）</span><span style="text-align:right">突風</span><span style="text-align:right">実測</span></div>`+
       H.map(r=>{const ob=o&&o.hours[r.h];return `<div class="hr w5 ${cls(r)}" data-h="${r.h}"><span class="t">${r.h}時</span><span class="d">${arrowSvg(r.dirA)}${dirName(r.dirA)}</span>${bar(r.windA,max,lvlWind(r.windA),spread(r.wind))}<span class="n">${f1(r.gustA)}</span><span class="ob">${ob&&ob.wind!=null?f1(ob.wind)+(ob.calm?' 無風':'<br>'+dirName(ob.dir)):''}</span></div>`}).join('')+
-      `<p class="note">強さ＝5つの予報を合わせた値（答え合わせが3回たまると、当たる予報に寄る）。横の小さい数字は予報どうしの幅。幅が広い時は予報が割れてる。矢印は風が吹いていく向き。実測＝気象庁アメダス「${esc(L().amedasName)}」で測った値（10分間の平均）。</p>`;
+      `<p class="note">強さ＝5つの予報を合わせた値（答え合わせが3回たまると、当たる予報に寄る）。横の小さい数字は予報どうしの幅。幅が広い時は予報が割れてる。矢印は風が吹いていく向き。実測＝気象庁アメダス「${esc(L().amedasName)}」で測った値（10分間の平均）。行を押すと、上の地図がその時間になる。</p>`;
   }else if(kind==='wave'){
     const J=jmaDay(dk)||{}, max=Math.max(3,...H.map(r=>r.waveA||0));
-    top=`<div class="sum"><div>ツアー中の平均 <b>${f1(avg(T.map(r=>r.waveA)))}</b> m</div>${J.wave?`<div>気象庁（沖） <b style="font-size:15px">${esc(J.wave)}</b></div>`:''}</div>`;
+    top=`<div class="sum"><div>${tt}の平均 <b>${f1(avg(T.map(r=>r.waveA)))}</b> m</div>${J.wave?`<div>気象庁（沖） <b style="font-size:15px">${esc(J.wave)}</b></div>`:''}</div>`;
     body=`<div class="hr w4 head"><span>時</span><span>高さ（m）</span><span style="text-align:right">周期</span><span style="text-align:right">来る向き</span></div>`+
       H.map(r=>`<div class="hr w4 ${cls(r)}" data-h="${r.h}"><span class="t">${r.h}時</span>${bar(r.waveA,max,lvlWave(r.waveA),spread(r.wave))}<span class="n">${r.perA?Math.round(r.perA)+'秒':'—'}</span><span class="n" style="font-family:inherit;font-size:13px;font-weight:700">${dirName(r.waveDirA)}から</span></div>`).join('')+
-      `<p class="note">沖の波の高さ（風の波とうねりを合わせたもの）。3つの予報を合わせた値（横の小さい数字は予報どうしの幅）。島の陰やリーフの中はもっと低い。周期＝波と波の間の秒数。</p>`;
+      `<p class="note">沖の波の高さ（風の波とうねりを合わせたもの）。3つの予報を合わせた値（横の小さい数字は予報どうしの幅）。島の陰やリーフの中はもっと低い。周期＝波と波の間の秒数。行を押すと、上の地図がその時間になる。</p>`;
   }else{
     const max=Math.max(2,...H.map(r=>r.swellA||0));
-    top=`<div class="sum"><div>ツアー中の平均 <b>${f1(avg(T.map(r=>r.swellA)))}</b> m</div><div>向き <b style="font-size:15px">${dirName(meanDir(T,'swellDirA'))}から</b></div></div>`;
+    top=`<div class="sum"><div>${tt}の平均 <b>${f1(avg(T.map(r=>r.swellA)))}</b> m</div><div>向き <b style="font-size:15px">${dirName(meanDir(T,'swellDirA'))}から</b></div></div>`;
     body=`<div class="hr w4 head"><span>時</span><span>高さ（m）</span><span style="text-align:right">周期</span><span style="text-align:right">来る向き</span></div>`+
       H.map(r=>`<div class="hr w4 ${cls(r)}" data-h="${r.h}"><span class="t">${r.h}時</span>${bar(r.swellA,max,lvlWave(r.swellA),spread(r.swell))}<span class="n">${r.swellPerA?Math.round(r.swellPerA)+'秒':'—'}</span><span class="n" style="font-family:inherit;font-size:13px;font-weight:700">${dirName(r.swellDirA)}から</span></div>`).join('')+
-      `<p class="note">遠くから届くうねりの高さ（沖）。予報を合わせた値（ヨーロッパの予報はうねりを出してないので入ってない）。</p>`;
+      `<p class="note">遠くから届くうねりの高さ（沖）。予報を合わせた値（ヨーロッパの予報はうねりを出してないので入ってない）。行を押すと、上の地図がその時間になる。</p>`;
   }
-  showSheet(`${t}　${DAYN[st.day]}`,vtabs('list')+top+body);
-  scrollToHour();
+  return top+body;
 }
-const vtabs=v=>`<div class="vtabs" role="tablist"><button data-view="list" class="${v==='list'?'on':''}">${I.list}1時間ごと</button><button data-view="map" class="${v==='map'?'on':''}">${I.map}地図で見る</button></div>`;
-function scrollToHour(){const b=$('#shBody'), tgt=b.querySelector(`[data-h="${st.day===0?nowH():st.tour[0]}"]`);
-  if(tgt)requestAnimationFrame(()=>{const rel=tgt.getBoundingClientRect().top-b.getBoundingClientRect().top;if(rel>b.clientHeight*0.6)b.scrollTop=rel-b.clientHeight*0.35})}
+// 1日のグラフ（押す・指で動かすと、地図がその時間になる）
+const KN={wind:'風',wave:'波',swell:'うねり'}, KCOL={wind:'#12b391',wave:'#1d9ad6',swell:'#6a78ec'};
+function drawChart(){
+  const svg=$('#hchart');if(!svg||!st.mkind)return;
+  const kind=st.mkind, H=hours(dkey(st.day));
+  const vk={wind:'windA',wave:'waveA',swell:'swellA'}[kind], dk2={wind:'dirA',wave:'waveDirA',swell:'swellDirA'}[kind];
+  const lv=kind==='wind'?lvlWind:lvlWave, th=kind==='wind'?[7,10]:[1.5,2.5], col={'':KCOL[kind],mid:'#f6b92b',hi:'#ff6a4f'};
+  const vals=H.map(r=>r[vk]), have=vals.filter(v=>v!=null);
+  const W=Math.max(280,Math.round((svg.parentNode.clientWidth||340)-12)), Hh=164, pl=4, pr=4, top=22, bot=110, bw=(W-pl-pr)/24;
+  const mx=Math.max(kind==='wind'?11.5:2.7,...have)*1.06, X=h=>pl+bw*h, Y=v=>bot-(bot-top)*v/mx;
+  let s=`<rect x="${X(st.tour[0])}" y="4" width="${bw*(st.tour[1]-st.tour[0]+1)}" height="${bot-4}" rx="9" fill="#cfe3ea" opacity=".55"/>`;
+  s+=`<rect x="${X(st.mh)+1}" y="4" width="${bw-2}" height="${bot+38}" rx="7" fill="#ff6a4f" opacity=".1"/>`;
+  th.forEach((t,i)=>{if(t>=mx)return;const y=r1(Y(t));s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${i?'#ff6a4f':'#f2a516'}" stroke-dasharray="3 4" stroke-width="1.3" opacity=".75"/><text x="${pl+2}" y="${y-3}" style="font-size:10.5px;font-weight:600;fill:${i?'#e0472c':'#b07a00'}">${t}</text>`});
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${bot}" y2="${bot}" stroke="#0b3a55" stroke-opacity=".15"/>`;
+  vals.forEach((v,h)=>{if(v==null)return;const y=Y(v),sel=h===st.mh;
+    s+=`<rect x="${r1(X(h)+bw*.16)}" y="${r1(y)}" width="${r1(bw*.68)}" height="${r1(Math.max(2,bot-y))}" rx="${r1(Math.min(5,bw*.3))}" fill="${col[lv(v)]}" opacity="${sel?1:.72}"${sel?' stroke="#0b3a55" stroke-width="1.2"':''}/>`;
+    if(sel)s+=`<text x="${r1(Math.min(W-14,Math.max(14,X(h)+bw/2)))}" y="${r1(Math.max(13,y-5))}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#0b3a55">${f1(v)}</text>`});
+  H.forEach((r,h)=>{const d=r[dk2];if(d==null||(h%2&&h!==st.mh))return;const sel=h===st.mh;
+    s+=`<g transform="translate(${r1(X(h)+bw/2)},${bot+18}) rotate(${Math.round(d+180)}) scale(${sel?1.25:1})"><path d="M0 -6.5L4.6 5.2 0 2.8-4.6 5.2Z" fill="${sel?'#ff6a4f':'#7d9bab'}"/></g>`});
+  if(st.day===0){const x=r1(X(nowH())+bw/2);s+=`<path d="M${x} ${bot+3}l4 6h-8z" fill="#ff6a4f"/>`}
+  for(let h=0;h<24;h+=3)s+=`<text x="${r1(X(h)+bw/2)}" y="${bot+46}" text-anchor="middle" style="font-size:12px;font-weight:600">${h}時</text>`;
+  if(st.mh%3)s+=`<text x="${r1(X(st.mh)+bw/2)}" y="${bot+46}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#e0472c">${st.mh}</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.setAttribute('height',Hh);svg.innerHTML=s;st.cW=W;
+}
+function markRows(){document.querySelectorAll('#shBody .hr[data-h]').forEach(x=>x.classList.toggle('sel',+x.dataset.h===st.mh))}
+function setHour(h){if(h===st.mh)return;st.mh=h;drawChart();markRows();drawArrows()}
+function chartPointer(){
+  const svg=$('#hchart');if(!svg)return;let drag=null;
+  const toH=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*(st.cW/r.width);return Math.max(0,Math.min(23,Math.floor((x-4)/((st.cW-8)/24))))};
+  const go=e=>setHour(toH(e));
+  svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,on:e.pointerType==='mouse',id:e.pointerId};if(drag.on){svg.setPointerCapture(e.pointerId);go(e)}});
+  svg.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on){const dx=Math.abs(e.clientX-drag.x),dy=Math.abs(e.clientY-drag.y);if(dx>6&&dx>dy){drag.on=true;try{svg.setPointerCapture(drag.id)}catch(er){}}else if(dy>8){drag=null;return}}if(drag.on){e.preventDefault();go(e)}});
+  svg.addEventListener('pointerup',e=>{if(drag&&!drag.on&&Math.abs(e.clientX-drag.x)<8&&Math.abs(e.clientY-drag.y)<8)go(e);drag=null});
+  svg.addEventListener('pointercancel',()=>{drag=null});
+  svg.addEventListener('touchmove',e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
+}
 
 // ----- 地図（風・波・うねりの矢印と浜のピン） -----
 const gl=([a,b,s])=>{const o=[];for(let v=a;v<=b+1e-6;v+=s)o.push(+v.toFixed(4));return o};
@@ -1159,15 +1290,17 @@ function newSheetMap(center,zoom){
   return m;
 }
 function openWmap(kind){
-  const t={wind:'風',wave:'波',swell:'うねり'}[kind], dk=dkey(st.day);
-  const h0=st.day===0?nowH():st.tour[0];
-  st.mh=st.mh!=null&&st.mhDay===dk?st.mh:h0;st.mhDay=dk;
-  showSheet(`${t}の地図　${DAYN[st.day]}`,vtabs('map')+
-    `<div class="vtabs" style="margin-top:-2px">${['wind','wave','swell'].map(k=>`<button data-mk="${k}" class="${k===kind?'on':''}">${({wind:I.wind+'風',wave:I.wave+'波',swell:I.swell+'うねり'})[k]}</button>`).join('')}</div>`+
+  const dk=dkey(st.day), h0=st.day===0?nowH():st.tour[0];
+  st.mh=st.mh!=null&&st.mhDay===dk?st.mh:h0;st.mhDay=dk;st.sk=kind;
+  showSheet(`${KN[kind]}　${DAYN[st.day]}`,
+    `<div class="vtabs kt">${['wind','wave','swell'].map(k=>`<button data-mk="${k}" class="k-${k} ${k===kind?'on':''}">${({wind:I.wind,wave:I.wave,swell:I.swell})[k]}${KN[k]}</button>`).join('')}</div>`+
     `<div class="mhead" id="mhead">読みこみ中…</div><div class="smapw"><div id="smap"></div><div class="bigar" id="bigar"></div></div>`+
-    `<div class="mctl"><input type="range" id="mh" min="0" max="23" value="${st.mh}" aria-label="時刻"><b id="mhl">${st.mh}時</b></div>`+
+    `<div class="hcw"><div class="hct"><span>1日のようす</span><span>押すと地図がその時間に</span></div><svg id="hchart" aria-label="${KN[kind]}の1時間ごとのグラフ"></svg></div>`+
     `<div class="legend" id="mleg"></div>`+
-    `<p class="note">矢印＝${kind==='wind'?'風が吹いていく向き':'波が進んでいく向き'}（地図の上が北）。数字は${kind==='wind'?'風の強さ（m/s・気象庁の細かい予報）':'高さ（m・フランスの波の予報）'}。2本の指で広げると拡大できる。${kind==='wind'?'緑の線＝この時間の風で、陸から沖へ風が吹く海岸（風裏）。海岸の向きと風の向きだけで計算。海岸の形：© OpenStreetMap の協力者。':''}</p>`);
+    `<p class="note">矢印＝${kind==='wind'?'風が吹いていく向き':'波が進んでいく向き'}（地図の上が北）。地図の数字は${kind==='wind'?'風の強さ（m/s・気象庁の細かい予報）':'高さ（m・フランスの波の予報）'}。グラフは予報を合わせた値（うすい帯＝海に入る時間・▲＝今）。${kind==='wind'?'緑の線＝この時間の風で、陸から沖へ風が吹く海岸（風裏）。海岸の向きと風の向きだけで計算。海岸の形：© OpenStreetMap の協力者。':''}</p>`+
+    `<h3>1時間ごとの数字</h3>`+listHtml(kind));
+  st.mkind=kind;drawChart();markRows();chartPointer();
+  $('#mleg').innerHTML=kind==='wind'?`<span><i style="background:${KCOL.wind}"></i>7m/sまで</span><span><i style="background:#f6b92b"></i>7〜10</span><span><i style="background:#ff6a4f"></i>10m/s〜</span><span><i style="background:#cfe3ea;border-color:#9fbcc8"></i>海に入る時間</span>`:`<span><i style="background:${KCOL[kind]}"></i>1.5mまで</span><span><i style="background:#f6b92b"></i>1.5〜2.5</span><span><i style="background:#ff6a4f"></i>2.5m〜</span><span><i style="background:#cfe3ea;border-color:#9fbcc8"></i>海に入る時間</span>`;
   setTimeout(()=>drawWmap(kind),40);
 }
 async function drawWmap(kind){
@@ -1195,11 +1328,9 @@ function drawArrows(){
     LF.marker([p.lat,p.lon],{pane:'lbl',interactive:false,keyboard:false,icon:LF.divIcon({className:'marw',iconSize:[0,0],html:`<b style="--o:${Math.round(size/2-3)}px">${kind==='wind'?Math.round(p.v):f1(p.v)}</b>`})}).addTo(st.mlayer)});
   // まん中あたりの値
   const H=hours(dk)[st.mh]||{}, dir=kind==='wind'?H.dirA:kind==='wave'?H.waveDirA:H.swellDirA, val=kind==='wind'?H.windA:kind==='wave'?H.waveA:H.swellA;
-  $('#mhl').textContent=st.mh+'時';
   const tn={wind:'風',wave:'波',swell:'うねり'}[kind];
   $('#bigar').innerHTML=dir==null?'':`<svg viewBox="0 0 24 24" style="transform:rotate(${Math.round(dir+180)}deg)"><path d="M12 1.5l8.2 10.2h-4.9V22.5H8.7V11.7H3.8z" fill="#ff6a4f" stroke="#7a2a12" stroke-width="1" stroke-linejoin="round"/></svg><span>${tn}は ${dirName(dir)}から<br>→ ${dirName(n360(dir+180))}へ<small>${st.mh}時・${kind==='wind'?f1(val)+'m/s':f1(val)+'m'}</small></span>`;
   $('#mhead').innerHTML=pts.length?`${st.mh}時：${dirName(dir)}から ${kind==='wind'?f1(val)+'m/s の風':f1(val)+'m の'+(kind==='wave'?'波':'うねり')}（予報を合わせた値）`+(kind==='wind'&&H.dirA!=null?`<span class="lz">緑の線＝風裏（${dir8(H.dirA+180)}向きの海岸）${st.shore?'':st.shoreErr?'：海岸の形が取れへんかった':'：海岸の形を読みこみ中…'}</span>`:''):'この時間のデータがない';
-  $('#mleg').innerHTML=kind==='wind'?`<span><i style="background:#fff"></i>7m/sまで</span><span><i style="background:#ffd23f"></i>7〜10</span><span><i style="background:#ff5a3c"></i>10m/s〜</span>`:`<span><i style="background:#fff"></i>1.5mまで</span><span><i style="background:#ffd23f"></i>1.5〜2.5</span><span><i style="background:#ff5a3c"></i>2.5m〜</span>`;
   // 風裏の海岸（緑の線）
   st.plyr.clearLayers();
   if(kind==='wind'&&H.dirA!=null&&st.shore)leeBands(st.plyr,st.shore,H.dirA,true);
@@ -1209,7 +1340,7 @@ function drawArrows(){
 function openHum(){
   const dk=dkey(st.day), H=hours(dk), T=tourHours(H), nh=st.day===0?nowH():-1, o=st.day===0?obs():null, hs=humSummary(dk,H,T);
   const cls=r=>(r.h>=st.tour[0]&&r.h<=st.tour[1]?'tour ':'')+(r.h===nh?'now':'');
-  const top=`<div class="sum">${hs.nowV!=null?`<div>いま（アメダス） <b>${Math.round(hs.nowV)}</b>%</div>`:''}<div>ツアー中の平均 <b>${hs.tAvg==null?'—':Math.round(hs.tAvg)}</b>%</div>${hs.wet?`<div style="background:#e6f2ff">${humidTag()} 80%以上の時間あり</div>`:''}</div>`;
+  const top=`<div class="sum">${hs.nowV!=null?`<div>いま（アメダス） <b>${Math.round(hs.nowV)}</b>%</div>`:''}<div>${st.tour[0]}〜${st.tour[1]}時の平均 <b>${hs.tAvg==null?'—':Math.round(hs.tAvg)}</b>%</div>${hs.wet?`<div style="background:#e6f2ff">${humidTag()} 80%以上の時間あり</div>`:''}</div>`;
   const body=`<div class="hr w3 head"><span>時</span><span>湿度（予報）</span><span style="text-align:right">実測</span></div>`+
     H.map(r=>{const ob=o&&o.hours[r.h],v=r.humA,w=v!=null&&v>=HUMI;return `<div class="hr w3 ${cls(r)}" data-h="${r.h}"><span class="t">${r.h}時</span><span class="hb ${w?'wet':''}"><i style="width:${v==null?0:Math.min(100,v)}%"></i><b>${v==null?'—':Math.round(v)+'%'}</b>${spread(r.hum)?`<em>${Math.round(spread(r.hum)[0])}〜${Math.round(spread(r.hum)[1])}</em>`:''}${w?humidTag():''}</span><span class="ob">${ob&&ob.hum!=null?ob.hum+'%'+(ob.hum>=HUMI?' 💧':''):''}</span></div>`}).join('')+
     `<p class="note">湿度80%以上に「💧ジメジメ」マーク。予報＝5つの予報モデルを合わせた値（横の小さい数字は予報どうしの幅）。実測＝気象庁アメダス「${esc(L().amedasName)}」の毎時の値。</p>`;
@@ -1277,36 +1408,6 @@ function openMoon(){
     `<p class="note">月・太陽・星の位置はこのアプリで計算（天文の式を短くしたもの。時刻は数分ずれることがある）。潮の名前は日本水路協会の決め方（日本時間0時の月と太陽の角度の差）。星座の線は d3-celestial の星座データ。星座の絵は「北が上」で描いてる（空では時間で回って見える）。雲の量は予報モデル。</p>`);
 }
 
-// ----- ストーリー文 -----
-function storyText(dk){
-  const J=jmaDay(dk)||{}, t=tideDay(dk), [,m,d]=dk.split('-').map(Number), bar='━━━━━━━━━━━━';
-  const day=['本日','明日','あさって'][st.day];
-  const pops=(J.pops||[]).filter(([h])=>h>=6&&h<18).map(x=>x[1]), popAll=(J.pops||[]).map(x=>x[1]);
-  const pop=pops.length?Math.max(...pops):popAll.length?Math.max(...popAll):J.popWeek;
-  const o=obs(); let mn=J.min; if(mn==null&&st.day===0&&o&&o.minT!=null)mn=Math.round(o.minT);
-  const L2=[`🌊 ${L().name} ${day}の海況【${m}月${d}日】`,bar,
-    `☀️ 天気：${J.telop?J.telop.replace(/後/g,'のち'):'--'}`,
-    `🌡️ 気温：${J.max!=null?J.max:'--'}°C / ${mn!=null?mn:'--'}°C`,
-    `☔ 降水確率：${pop!=null?pop:'--'}%`,
-    `💨 風：${J.windRaw||'--'}`,
-    `🌊 波：${J.waveRaw||'--'}`,bar,'⏰ 潮汐'];
-  if(t)t.ev.forEach(e=>L2.push(`${e.k==='満'?'🔼 満潮':'🔽 干潮'} ${hm(e.min)}（${e.cm}cm）`));
-  L2.push(bar,'🤿 今日も安全に！海亀兄弟');
-  return L2.join('\n');
-}
-function openStory(){
-  const dk=dkey(st.day), txt=storyText(dk);
-  st.storyTxt=txt;
-  showSheet(`ストーリー用（${DAYN[st.day]}）`,`<pre class="storytxt" id="storyTxt">${esc(txt)}</pre><button class="bigbtn" id="copyStory">${I.copy}コピーする</button>
-    <p class="note">気象庁の発表から作ってる。天気・風・波は気象庁の文のまま。降水確率は6〜18時でいちばん高い数字。最低気温が発表されてない朝は、今朝アメダスで測った最低を入れてる。</p>`);
-}
-async function copyStory(){
-  const b=$('#copyStory'), txt=st.storyTxt||'';
-  let ok=false;
-  try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
-    const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);try{ok=document.execCommand('copy')}catch(e2){}ta.remove();}
-  if(b){b.classList.toggle('done',ok);b.innerHTML=ok?`${I.okc}コピーした！インスタに貼ってな`:'うまくいかへん。上の文を長押しでコピーしてな'}
-}
 let lastFocus=null;
 function showSheet(title,html){
   const s=$('#sheet'), already=s.classList.contains('show');
@@ -1339,7 +1440,7 @@ function barBlock(title,unit,list,vals,maxV,w,extra,step){
   if(extra)h+=`<div class="bar jma"><span>気象庁の発表<div class="small">${esc(extra.s)}</div></span><div class="t"><i style="width:${Math.min(100,extra.v/maxV*100)}%"></i></div><b>${esc(extra.t)}</b></div>`;
   return h+'</div>';
 }
-function tourPred(T){ // ツアー時間の各モデル平均
+function tourPred(T){ // 海に入る時間の各モデル平均
   const o={wind:{},gust:{},rain:{},wave:{},swell:{}};
   WM.forEach(([m])=>{o.wind[m]=avg(T.map(r=>r.wind&&r.wind[m]));{const g=T.map(r=>r.gust&&r.gust[m]).filter(x=>x!=null);o.gust[m]=g.length?Math.max(...g):null}o.rain[m]=T.reduce((s,r)=>s+(r.rain&&r.rain[m]||0),0);if(T.every(r=>!r.rain||r.rain[m]==null))o.rain[m]=null});
   VM.forEach(([m])=>{o.wave[m]=avg(T.map(r=>r.wave&&r.wave[m]));o.swell[m]=avg(T.map(r=>r.swell&&r.swell[m]))});
@@ -1364,9 +1465,9 @@ const WIND_CH=[['〜3 そよそよ',2],['3〜5 ふつう',4],['5〜7 ちょい�
 const WAVE_CH=[['ベタ凪',0.3],['ちょい波',0.7],['波あり',1.2],['高め',1.8],['荒れ',2.5]];
 function renderCheck(dk,H,T){
   const log=LS.get('log',[]), cur=log.find(r=>r.date===dk)||{date:dk,act:{}};
-  if(st.day!==0&&!log.find(r=>r.date===dk)){$('#check').innerHTML=`<div class="small" style="margin-top:6px">答え合わせは「今日」で、ツアーが終わってから入れてな。</div>`+scoreHtml(log);return}
+  if(st.day!==0&&!log.find(r=>r.date===dk)){$('#check').innerHTML=`<div class="small" style="margin-top:6px">答え合わせは「今日」で、海から上がってから入れてな。</div>`+scoreHtml(log);return}
   const ch=(name,list,key)=>`<div><b>${name}</b><div class="chips">${list.map(([n,v])=>`<button data-act="${key}" data-v="${v}" class="${cur.act[key]===v?'on':''}">${n}</button>`).join('')}</div></div>`;
-  $('#check').innerHTML=`<div class="small" style="margin:6px 0 10px">ツアーが終わったら、海で感じたまま押すだけ。3回たまると「どの予報がよく当たるか」が分かって、まとめの数字がそっちに寄っていく。</div>`+
+  $('#check').innerHTML=`<div class="small" style="margin:6px 0 10px">海から上がったら、感じたまま押すだけ。3回たまると「どの予報がよく当たるか」が分かって、まとめの数字がそっちに寄っていく。</div>`+
     ch('風（沖に出た所の体感）',WIND_CH,'wind')+ch('波（ポイントの体感）',WAVE_CH,'wave')+
     `<label for="memo">ひとこと<textarea id="memo" rows="2" placeholder="例：北のポイントは風裏で平和やった">${esc(cur.memo||'')}</textarea></label>
     <div class="rctl"><button class="btn" id="saveChk">保存</button><span class="small" id="chkMsg"></span></div>`+scoreHtml(log);
@@ -1395,8 +1496,8 @@ function saveCheck(){
 function renderSettings(){
   $('#settings').innerHTML=`<div class="set3" style="margin-top:10px">
     <label>場所<button type="button" class="btn ghost" id="placeSet" style="min-height:44px;padding:0 10px">${esc(L().name)} ▼</button></label>
-    <label for="t0">ツアー開始<input type="number" id="t0" min="5" max="20" value="${st.tour[0]}"></label>
-    <label for="t1">ツアー終わり<input type="number" id="t1" min="6" max="21" value="${st.tour[1]}"></label></div>
+    <label for="t0">海に入る時間<input type="number" id="t0" min="5" max="20" value="${st.tour[0]}"></label>
+    <label for="t1">何時まで<input type="number" id="t1" min="6" max="21" value="${st.tour[1]}"></label></div>
     <details><summary>答え合わせの記録を別の機械に移す</summary>
     <p class="small">コピーして、移したい先の箱に貼って「読みこむ」。</p>
     <textarea id="logTxt" rows="3" aria-label="答え合わせの記録">${esc(JSON.stringify(LS.get('log',[])))}</textarea>
@@ -1555,16 +1656,15 @@ function renderToc(){
   $('#tocIn').innerHTML=[
     `<button data-go="sec-tide">${I.tide}潮</button>`,
     tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${I.ty}${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'',
-    `<button data-sheet="wind" data-view="map">${I.wind}風</button>`,
-    `<button data-sheet="wave" data-view="map">${I.wave}波</button>`,
-    `<button data-sheet="swell" data-view="map">${I.swell}うねり</button>`,
+    `<button class="c-wind" data-sheet="wind">${I.wind}風</button>`,
+    `<button class="c-wave" data-sheet="wave">${I.wave}波</button>`,
+    `<button class="c-swell" data-sheet="swell">${I.swell}うねり</button>`,
     `<button data-go="sec-lee">${I.pin}風裏</button>`,
     `<button data-go="sec-wx">${I.cloud}天気・湿度</button>`,
     `<button data-go="sec-radar" data-rm="rain">${I.rain}雨雲</button>`,
     `<button data-go="sec-radar" data-rm="thunder">${I.bolt}雷</button>`,
-    `<button data-go="sec-hours">${I.list}1時間ごと</button>`,
     `<button data-moon="1">${I.moon}月と星</button>`,
-    `<button data-go="sec-check">${I.okc}答え合わせ</button>`].join('');
+    `<button data-go="sec-more">${I.list}くわしく</button>`].join('');
   st.tocOn=null;tocActive();
 }
 function goSec(id,rm){
@@ -1587,24 +1687,23 @@ let tocRaf=0;addEventListener('scroll',()=>{if(tocRaf)return;tocRaf=requestAnima
 function reload(){const b=$('#reload');b.classList.add('spin');$('#upd').textContent='更新中…';st.memo={};st.grid=null;st.tyData={};load().then(radar).finally(()=>b.classList.remove('spin'));}
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){closeSheet();return}
+  const hr=e.target.closest('#shBody .hr[data-h]');
+  if(hr&&$('#hchart')){setHour(+hr.dataset.h);$('#shBody').scrollTo({top:0,behavior:'smooth'});return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.go){goSec(b.dataset.go,b.dataset.rm);return}
   if(b.dataset.moon){openMoon();return}
   if(b.id==='placeBtn'||b.id==='placeSet'){openPlace();return}
   if(b.dataset.place){closeSheet();if(b.dataset.place!==st.loc)switchPlace(b.dataset.place);return}
   if(b.dataset.delplace){const id=b.dataset.delplace,p=findPlace(id);if(!confirm(`「${p.name}」を消す？`))return;LS.set('places',LS.get('places',[]).filter(x=>x.id!==id));try{localStorage.removeItem('umi_shore_'+id)}catch(err){}if(st.loc===id)switchPlace('miyako');openPlace();return}
-  if(b.dataset.pick){const [a,c]=b.dataset.pick.split(',').map(Number);addPlace(a,c,b.dataset.pname||null);return}
+  if(b.dataset.pick){const [a,c]=b.dataset.pick.split(',').map(Number);if(b.closest('.pchips'))b.disabled=true;addPlace(a,c,b.dataset.pname||null);return}
   if(b.id==='pGps'){const m=$('#pmsg');if(!navigator.geolocation){m.textContent='このスマホでは今いる場所が取れへん';return}m.textContent='今いる場所を調べてる…';navigator.geolocation.getCurrentPosition(p=>addPlace(p.coords.latitude,p.coords.longitude,null),er=>{m.textContent='今いる場所が取れへんかった（'+(er.code===1?'位置情報が「許可しない」になってる':er.message)+'）'},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});return}
   if(b.id==='pMap'){$('#pmapw').hidden=false;setTimeout(()=>{const mm=newSheetMap(L().map,7);if(!mm)return;window.L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18}).addTo(mm);mm.on('click',e=>{const LF=window.L,la=e.latlng.lat,lo=e.latlng.lng;if(st.pmk)st.pmk.remove();st.pmk=LF.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#ff6a4f',fillOpacity:1}).addTo(mm);$('#pmsg').innerHTML=`<button class="btn" data-pick="${la.toFixed(4)},${lo.toFixed(4)}">ここにする</button>`})},40);return}
   if(b.dataset.day){st.day=+b.dataset.day;st.tideSel=null;render();}
   else if(b.dataset.view&&b.dataset.sheet)openSheet(b.dataset.sheet,b.dataset.view);
-  else if(b.dataset.view){st.sv=b.dataset.view;openSheet(st.sk,st.sv)}
   else if(b.dataset.mk){st.sk=b.dataset.mk;openWmap(b.dataset.mk)}
-  else if(b.dataset.sheet)openSheet(b.dataset.sheet,'list');
+  else if(b.dataset.sheet)openSheet(b.dataset.sheet);
   else if(b.id==='moonBtn'||b.id==='shioBtn')openMoon();
   else if(b.id==='sunBtn')openSun();
-  else if(b.id==='storyBtn')openStory();
-  else if(b.id==='copyStory')copyStory();
   else if(b.dataset.tmin){st.tideSel=+b.dataset.tmin;setScrub(st.tideSel)}
   else if(b.id==='tideBack'){st.tideSel=null;setScrub(null)}
   else if(b.id==='reload')reload();
@@ -1627,7 +1726,7 @@ document.addEventListener('change',e=>{
 $('#rslider').addEventListener('input',e=>{if(timer){clearInterval(timer);timer=null;$('#play').textContent='▶ 動かす'}show(+e.target.value)});
 // 下に引っぱって閉じる（地図の上では閉じない）
 {let y0=null;const p=$('.panel');
-  p.addEventListener('touchstart',e=>{const b=$('#shBody');y0=(e.target.closest('#smap')||(e.target.closest('.shbody')&&b.scrollTop>0))?null:e.touches[0].clientY},{passive:true});
+  p.addEventListener('touchstart',e=>{const b=$('#shBody');y0=(e.target.closest('#smap')||e.target.closest('#hchart')||(e.target.closest('.shbody')&&b.scrollTop>0))?null:e.touches[0].clientY},{passive:true});
   p.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)closeSheet();y0=null},{passive:true});}
 let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(st.at)try{renderTide(dkey(st.day))}catch(e){}},150)});
 

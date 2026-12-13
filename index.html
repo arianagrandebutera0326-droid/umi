@@ -1965,7 +1965,17 @@ document.addEventListener('click',e=>{
   if(b.id==='placeBtn'||b.id==='placeSet'||b.dataset.openplace){openPlace();return}
   if(b.id==='undoBtn'){const f=st.undo;toast('');if(f)f();return}
   if(b.dataset.place){goPlace(b.dataset.place,false);return}
-  if(b.dataset.delplace){const id=b.dataset.delplace,p=findPlace(id);if(!confirm(`「${p.name}」を消す？`))return;LS.set('places',LS.get('places',[]).filter(x=>x.id!==id));try{localStorage.removeItem('umi_shore_'+id)}catch(err){}if(st.loc===id)switchPlace('miyako');renderPq();openPlace();return}
+  // ×：すぐ消して、下に「もどす」を出す（アプリの中のブラウザでは「消す？」の小窓が勝手に「キャンセル」になって消せへんかったので、小窓はやめた）
+  if(b.dataset.delplace){const id=b.dataset.delplace,p=findPlace(id),list=LS.get('places',[]),at=list.findIndex(x=>x.id===id),key='umi_shore_'+id,cur=st.loc===id;
+    let shore=null;try{shore=localStorage.getItem(key)}catch(err){}
+    LS.set('places',list.filter(x=>x.id!==id));try{localStorage.removeItem(key)}catch(err){}
+    if(cur)switchPlace('miyako');renderPq();openPlace();
+    toast(`「${p.name}」を消したで`,8000,{label:'もどす',fn:()=>{
+      const l=LS.get('places',[]);if(!l.some(x=>x.id===id)){l.splice(at<0?l.length:Math.min(at,l.length),0,p);LS.set('places',l)}
+      if(shore!=null)try{localStorage.setItem(key,shore)}catch(err){}
+      if(cur)switchPlace(id);renderPq();if($('#sheet').classList.contains('show'))openPlace();
+      toast(`「${p.name}」をもどしたで`,2500)}});
+    return}
   if(b.dataset.pick){const [a,c]=b.dataset.pick.split(',').map(Number);if(b.closest('.pchips'))b.disabled=true;addPlace(a,c,b.dataset.pname||null);return}
   if(b.id==='pGps'){const m=$('#pmsg');if(!navigator.geolocation){m.textContent='このスマホでは今いる場所が取れへん';return}m.textContent='今いる場所を調べてる…';navigator.geolocation.getCurrentPosition(p=>addPlace(p.coords.latitude,p.coords.longitude,null),er=>{m.textContent='今いる場所が取れへんかった（'+(er.code===1?'位置情報が「許可しない」になってる':er.message)+'）'},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});return}
   if(b.id==='pMap'){$('#pmapw').hidden=false;setTimeout(()=>{const mm=newSheetMap(L().map,7);if(!mm)return;window.L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18}).addTo(mm);mm.on('click',e=>{const LF=window.L,la=e.latlng.lat,lo=e.latlng.lng;if(st.pmk)st.pmk.remove();st.pmk=LF.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#ff6a4f',fillOpacity:1}).addTo(mm);$('#pmsg').innerHTML=`<button class="btn" data-pick="${la.toFixed(4)},${lo.toFixed(4)}">ここにする</button>`})},40);return}

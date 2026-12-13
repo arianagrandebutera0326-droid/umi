@@ -65,7 +65,7 @@ header{position:relative;color:#fff;overflow:hidden;text-shadow:0 1px 8px rgba(0
 .seg button.on{background:#fff;color:var(--sea2);text-shadow:none;box-shadow:0 2px 8px rgba(0,60,90,.15)}
 
 /* ===== カード ===== */
-main{padding:4px max(14px,env(safe-area-inset-right,0px)) calc(30px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+main{padding:4px max(14px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:grid;gap:12px}
 .card{background:var(--card);border-radius:24px;padding:13px 15px 15px;box-shadow:var(--sh)}
 h2{font-size:19px;margin:0;font-weight:900;display:flex;align-items:center;gap:6px}
 h2 small{font-size:14px;color:var(--sub);font-weight:700}
@@ -170,7 +170,7 @@ label{font-size:14px;font-weight:700;display:grid;gap:4px}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 .leaflet-container{font:inherit}
-footer{text-align:center;padding:4px 0 calc(24px + env(safe-area-inset-bottom,0px));color:var(--sub);font-weight:700;font-size:14px}
+footer{text-align:center;padding:4px 0 calc(104px + env(safe-area-inset-bottom,0px));color:var(--sub);font-weight:700;font-size:14px}
 
 /* ===== 下から出る板 ===== */
 .sheet{position:fixed;inset:0;z-index:1000;display:none}
@@ -260,16 +260,39 @@ footer{text-align:center;padding:4px 0 calc(24px + env(safe-area-inset-bottom,0p
 /* ===== 目次（上にくっつく） ===== */
 .sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#22b9d6;z-index:21;opacity:0;transition:opacity .2s;pointer-events:none}
 .sbar.on{opacity:1}
-.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-top:-21px;padding:4px 0 4px;transition:background .2s,box-shadow .2s}
-.toc.stuck{background:rgba(234,248,251,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 14px rgba(11,80,110,.1)}
-.toc .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:0 auto;padding:1px max(14px,env(safe-area-inset-left,0px)) 2px}
-.toc .in::-webkit-scrollbar{display:none}
-.toc button{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:35px;padding:0 12px 0 9px;font-size:14px;font-weight:900;display:flex;align-items:center;gap:4px;cursor:pointer;box-shadow:0 2px 6px rgba(11,80,110,.08);white-space:nowrap}
-.toc button svg{width:17px;height:17px;color:var(--sea2)}
-.toc button.on{background:var(--sea);border-color:var(--sea);color:#fff}
-.toc button.on svg,.toc button.ty svg{color:#fff}
-.toc button.ty{background:var(--coral);border-color:var(--coral);color:#fff}
-main>section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 54px)}
+.toc{position:relative;z-index:2;margin-top:-16px;padding:0 0 2px}
+.toc .in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:760px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-left,0px))}
+@media(min-width:640px){.toc .in{grid-template-columns:repeat(8,1fr)}}
+.toc button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:9px 2px 8px;font-size:13px;font-weight:900;display:grid;justify-items:center;gap:5px;cursor:pointer;box-shadow:0 2px 8px rgba(11,80,110,.08);white-space:nowrap}
+.toc button:active,#bnav button:active,.mgrid button:active,.pq button:active{transform:scale(.95)}
+.ti{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;box-shadow:0 3px 8px rgba(11,58,85,.14)}
+.ti svg{width:23px;height:23px}
+.toc button.ty{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:8px;background:var(--coral);border-color:var(--coral);color:#fff;font-size:15px;padding:8px}
+.toc button.ty .ti{background:rgba(255,255,255,.25);width:32px;height:32px;box-shadow:none}
+.c-bolt{background:linear-gradient(135deg,#ffb347,#f27a1a)}
+.c-moon{background:linear-gradient(135deg,#7a83f0,#4148b8)}
+main>section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
+.leaflet-container{z-index:0}
+/* 下のボタン（いつも指の届く所） */
+#bnav{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:600px;z-index:900;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(11,58,85,.16);display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
+#bnav button{border:0;background:none;display:grid;justify-items:center;gap:4px;font-size:12.5px;font-weight:900;color:#5b7f92;padding:0;cursor:pointer}
+#bnav .ti{width:44px;height:44px;border-radius:15px;transition:box-shadow .2s}
+#bnav .ti svg{width:25px;height:25px}
+#bnav button.on{color:var(--ink)}
+#bnav button.on .ti{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--sea)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mgrid button{border:1px solid var(--line);background:var(--tile);border-radius:16px;padding:12px 4px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:900;color:var(--ink);cursor:pointer}
+.mgrid button.ty{grid-column:1/-1;background:var(--coral);border-color:var(--coral);color:#fff}
+/* よく見る場所（1回押すだけで切りかえ） */
+.htop{flex-wrap:wrap}
+.pq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pq button{border:0;background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);color:#fff;border-radius:999px;min-height:36px;padding:0 13px;font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap;text-shadow:none}
+.pq button.add{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);font-size:13px;padding:0 11px}
+/* 指で左右にすべらせて日を変えた時 */
+@keyframes swl{from{transform:translateX(36px);opacity:.3}}
+@keyframes swr{from{transform:translateX(-36px);opacity:.3}}
+main.swl{animation:swl .28s ease-out}
+main.swr{animation:swr .28s ease-out}
 /* 地図の大きい矢印 */
 .smapw{position:relative}
 .bigar{position:absolute;right:8px;top:8px;z-index:500;background:rgba(255,255,255,.94);border-radius:14px;padding:5px 10px 5px 6px;display:flex;align-items:center;gap:6px;font-weight:900;font-size:13px;line-height:1.3;color:var(--ink);box-shadow:0 4px 12px rgba(0,40,60,.25);pointer-events:none}
@@ -397,7 +420,7 @@ h2{font-size:19px;gap:8px}
 .pchips button small{font-size:11.5px;color:var(--sub);font-weight:700}
 .pchips button.on{background:var(--sea);color:#fff}.pchips button.on small{color:#e3fbff}
 .pchips button:disabled{opacity:.6}
-#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:2000;background:#0b3a55;color:#fff;border-radius:18px;padding:10px 18px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:90vw;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);z-index:2000;background:#0b3a55;color:#fff;border-radius:18px;padding:10px 18px;font-weight:900;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:90vw;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.25)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .evrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}
 .evc{display:grid;justify-items:center;gap:0;padding:6px 4px;text-align:center;font-size:12px;font-weight:700}
@@ -458,6 +481,7 @@ button.wkr{cursor:pointer}
 <header><div class="wrap">
   <div class="htop">
     <button class="place" id="placeBtn" aria-label="場所を変える"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="place">今日の海</span><i class="pch">かえる ▼</i></button>
+    <div class="pq" id="pq"></div>
   </div>
   <div class="hmain">
     <div class="hl"><div class="date" id="date">読みこみ中…</div><div class="hchips"><button class="sunb" id="sunBtn" aria-label="日の出・日の入の向きを見る"></button><button class="moonb" id="moonBtn" aria-label="月と星を見る"></button></div></div>
@@ -521,6 +545,7 @@ button.wkr{cursor:pointer}
 </main>
 <footer>今日も安全に！海亀兄弟</footer>
 
+<nav id="bnav" aria-label="下のボタン"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="scrim" data-close></div>
@@ -1092,7 +1117,7 @@ function render(){
   document.title=DAYN[st.day]+'の海（'+L().name+'）';
   $('#days').innerHTML=DAYN.map((n,i)=>`<button role="tab" aria-selected="${i===st.day}" data-day="${i}" class="${i===st.day?'on':''}">${n}</button>`).join('');
   $('#tourTxt').textContent=`${st.tour[0]}〜${st.tour[1]}時`;
-  const steps=[renderToc,renderHero,renderNow,renderMini,renderTide,renderLee,renderWeek,renderWx,renderHours,renderCompare,renderCheck,renderSettings];
+  const steps=[renderToc,renderPq,renderHero,renderNow,renderMini,renderTide,renderLee,renderWeek,renderWx,renderHours,renderCompare,renderCheck,renderSettings];
   steps.forEach(fn=>{try{fn(dk,H,T)}catch(e){console.error(fn.name,e)}});
 }
 
@@ -1777,35 +1802,69 @@ function rainSoon(){
 
 // ===== 目次 =====
 function renderToc(){
-  const tl=tyLabels();
+  const tl=tyLabels(), t=(c,ic)=>`<span class="ti ${c}">${ic}</span>`;
   $('#tocIn').innerHTML=[
-    `<button data-go="sec-tide">${I.tide}潮</button>`,
-    tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${I.ty}${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'',
-    `<button class="c-wind" data-sheet="wind">${I.wind}風</button>`,
-    `<button class="c-wave" data-sheet="wave">${I.wave}波</button>`,
-    `<button class="c-swell" data-sheet="swell">${I.swell}うねり</button>`,
-    `<button data-go="sec-lee">${I.pin}風裏</button>`,
-    `<button data-go="sec-week">${I.cal}1週間</button>`,
-    `<button data-go="sec-wx">${I.cloud}天気・湿度</button>`,
-    `<button data-go="sec-radar" data-rm="rain">${I.rain}雨雲</button>`,
-    `<button data-go="sec-radar" data-rm="thunder">${I.bolt}雷</button>`,
-    `<button data-moon="1">${I.moon}月と星</button>`,
-    `<button data-go="sec-more">${I.list}くわしく</button>`].join('');
-  st.tocOn=null;tocActive();
+    tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${t('',I.ty)}${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'',
+    `<button data-go="sec-tide">${t('c-tide',I.tide)}潮</button>`,
+    `<button data-go="sec-lee">${t('c-lee',I.pin)}風裏</button>`,
+    `<button data-go="sec-week">${t('c-week',I.cal)}1週間</button>`,
+    `<button data-go="sec-wx">${t('c-wx',I.cloud)}天気</button>`,
+    `<button data-go="sec-radar" data-rm="rain">${t('c-sky',I.rain)}雨雲</button>`,
+    `<button data-go="sec-radar" data-rm="thunder">${t('c-bolt',I.bolt)}雷</button>`,
+    `<button data-moon="1">${t('c-moon',I.moon)}月と星</button>`,
+    `<button data-go="sec-more">${t('c-more',I.list)}くわしく</button>`].join('');
+  $('#bnav').innerHTML=[
+    `<button data-top="1">${t('c-sea',I.wave)}いまの海</button>`,
+    `<button data-go="sec-tide">${t('c-tide',I.tide)}潮</button>`,
+    `<button data-go="sec-lee">${t('c-lee',I.pin)}風裏</button>`,
+    `<button data-go="sec-week">${t('c-week',I.cal)}1週間</button>`,
+    `<button data-more="1">${t('c-more',I.list)}もっと</button>`].join('');
+  tocActive();
+}
+function openMore(){
+  const tl=tyLabels(), t=(c,ic)=>`<span class="ti ${c}">${ic}</span>`;
+  showSheet('もっと見る',`<div class="mgrid">`+[
+    tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'',
+    `<button data-go="sec-wx">${t('c-wx',I.cloud)}天気・湿度</button>`,
+    `<button data-go="sec-radar" data-rm="rain">${t('c-sky',I.rain)}雨雲</button>`,
+    `<button data-go="sec-radar" data-rm="thunder">${t('c-bolt',I.bolt)}雷</button>`,
+    `<button data-moon="1">${t('c-moon',I.moon)}月と星</button>`,
+    `<button data-go="sec-more">${t('c-more',I.list)}くわしく</button>`,
+    `<button data-openplace="1">${t('c-lee',I.pin)}場所を変える</button>`].join('')+`</div>`);
+}
+// よく見る場所：今の場所いがいを上にボタンで並べる（1回押すだけで切りかえ）
+function renderPq(){
+  const el=$('#pq');if(!el)return;
+  const o=placeList().filter(p=>p.id!==st.loc).slice(0,5);
+  el.innerHTML=o.map(p=>`<button data-place="${esc(p.id)}">${esc(p.name)}</button>`).join('')+`<button class="add" data-openplace="1">＋${o.length?'足す':'よく見る場所'}</button>`;
 }
 function goSec(id,rm){
   if(rm&&st.rmode!==rm){st.rmode=rm;radar()}
   const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function tocActive(){
-  const toc=$('#toc'), hd=document.querySelector('header');if(!toc||!hd)return;
-  const hb=hd.getBoundingClientRect().bottom, tb=toc.getBoundingClientRect();
-  toc.classList.toggle('stuck',hb<tb.top+16);$('#sbar').classList.toggle('on',hb<=0);
-  let cur=null;const y=tb.bottom+14;
+  const hd=document.querySelector('header');if(!hd)return;
+  $('#sbar').classList.toggle('on',hd.getBoundingClientRect().bottom<=0);
+  let cur='top';const y=Math.min(innerHeight*.4,280);
   document.querySelectorAll('main>section[id]').forEach(x=>{if(x.getBoundingClientRect().top<=y)cur=x.id});
-  let act=null;
-  document.querySelectorAll('#tocIn [data-go]').forEach(b=>{const on=b.dataset.go===cur&&(!b.dataset.rm||b.dataset.rm===st.rmode);b.classList.toggle('on',on);if(on)act=b});
-  if(act&&act!==st.tocOn){st.tocOn=act;const p=act.parentNode;p.scrollTo({left:act.offsetLeft-(p.clientWidth-act.offsetWidth)/2,behavior:'smooth'})}
+  const k={top:0,'sec-now':0,'sec-tide':1,'sec-lee':2,'sec-week':3}[cur];
+  document.querySelectorAll('#bnav button').forEach((b,n)=>b.classList.toggle('on',n===(k==null?4:k)));
+}
+// 指で左右にすべらせると、今日・明日・あさってが変わる（地図・潮のグラフ・横に動く表の上ではしない）
+{let sx=null,sy=0,t0=0;
+  addEventListener('touchstart',e=>{sx=null;if(e.touches.length!==1||$('#sheet').classList.contains('show'))return;
+    const t=e.touches[0],el=e.target;if(!el.closest||t.clientX<24||t.clientX>innerWidth-24)return;
+    if(el.closest('#tsvg,#hchart,#map,.leaflet-container,input,select,textarea,#bnav,.toc'))return;
+    for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const ox=getComputedStyle(n).overflowX;if(ox==='auto'||ox==='scroll')return}}
+    sx=t.clientX;sy=t.clientY;t0=Date.now()},{passive:true});
+  addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8||Date.now()-t0>900)return;
+    const nd=st.day+(dx<0?1:-1);if(nd<0||nd>2)return;
+    st.day=nd;st.tideSel=null;render();
+    const m=document.querySelector('main');m.classList.remove('swl','swr');void m.offsetWidth;m.classList.add(dx<0?'swl':'swr');
+    toast(DAYN[nd]+'の海',1300)},{passive:true});
+  // はじめての時だけ、すべらせられることを知らせる
+  setTimeout(()=>{if(!LS.get('swhint',0)&&!$('#toast').classList.contains('on')){LS.set('swhint',1);toast('指で左右にすべらせても、日が変わるで',5000)}},5000);
 }
 let tocRaf=0;addEventListener('scroll',()=>{if(tocRaf)return;tocRaf=requestAnimationFrame(()=>{tocRaf=0;tocActive()})},{passive:true});
 
@@ -1816,12 +1875,14 @@ document.addEventListener('click',e=>{
   const hr=e.target.closest('#shBody .hr[data-h]');
   if(hr&&$('#hchart')){setHour(+hr.dataset.h);$('#shBody').scrollTo({top:0,behavior:'smooth'});return}
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.go){goSec(b.dataset.go,b.dataset.rm);return}
+  if(b.dataset.go){if(b.closest('#sheet'))closeSheet();goSec(b.dataset.go,b.dataset.rm);return}
+  if(b.dataset.top){scrollTo({top:0,behavior:'smooth'});return}
+  if(b.dataset.more){openMore();return}
   if(b.dataset.moon){openMoon();return}
-  if(b.id==='placeBtn'||b.id==='placeSet'){openPlace();return}
+  if(b.id==='placeBtn'||b.id==='placeSet'||b.dataset.openplace){openPlace();return}
   if(b.id==='undoBtn'){const f=st.undo;toast('');if(f)f();return}
   if(b.dataset.place){goPlace(b.dataset.place,false);return}
-  if(b.dataset.delplace){const id=b.dataset.delplace,p=findPlace(id);if(!confirm(`「${p.name}」を消す？`))return;LS.set('places',LS.get('places',[]).filter(x=>x.id!==id));try{localStorage.removeItem('umi_shore_'+id)}catch(err){}if(st.loc===id)switchPlace('miyako');openPlace();return}
+  if(b.dataset.delplace){const id=b.dataset.delplace,p=findPlace(id);if(!confirm(`「${p.name}」を消す？`))return;LS.set('places',LS.get('places',[]).filter(x=>x.id!==id));try{localStorage.removeItem('umi_shore_'+id)}catch(err){}if(st.loc===id)switchPlace('miyako');renderPq();openPlace();return}
   if(b.dataset.pick){const [a,c]=b.dataset.pick.split(',').map(Number);if(b.closest('.pchips'))b.disabled=true;addPlace(a,c,b.dataset.pname||null);return}
   if(b.id==='pGps'){const m=$('#pmsg');if(!navigator.geolocation){m.textContent='このスマホでは今いる場所が取れへん';return}m.textContent='今いる場所を調べてる…';navigator.geolocation.getCurrentPosition(p=>addPlace(p.coords.latitude,p.coords.longitude,null),er=>{m.textContent='今いる場所が取れへんかった（'+(er.code===1?'位置情報が「許可しない」になってる':er.message)+'）'},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});return}
   if(b.id==='pMap'){$('#pmapw').hidden=false;setTimeout(()=>{const mm=newSheetMap(L().map,7);if(!mm)return;window.L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18}).addTo(mm);mm.on('click',e=>{const LF=window.L,la=e.latlng.lat,lo=e.latlng.lng;if(st.pmk)st.pmk.remove();st.pmk=LF.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#ff6a4f',fillOpacity:1}).addTo(mm);$('#pmsg').innerHTML=`<button class="btn" data-pick="${la.toFixed(4)},${lo.toFixed(4)}">ここにする</button>`})},40);return}

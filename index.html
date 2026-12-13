@@ -1805,12 +1805,12 @@ function renderToc(){
   const tl=tyLabels(), t=(c,ic)=>`<span class="ti ${c}">${ic}</span>`;
   $('#tocIn').innerHTML=[
     tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${t('',I.ty)}${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'',
-    `<button data-go="sec-tide">${t('c-tide',I.tide)}潮</button>`,
-    `<button data-go="sec-lee">${t('c-lee',I.pin)}風裏</button>`,
-    `<button data-go="sec-week">${t('c-week',I.cal)}1週間</button>`,
     `<button data-go="sec-wx">${t('c-wx',I.cloud)}天気</button>`,
+    `<button data-go="sec-week">${t('c-week',I.cal)}1週間</button>`,
     `<button data-go="sec-radar" data-rm="rain">${t('c-sky',I.rain)}雨雲</button>`,
     `<button data-go="sec-radar" data-rm="thunder">${t('c-bolt',I.bolt)}雷</button>`,
+    `<button data-go="sec-tide">${t('c-tide',I.tide)}潮</button>`,
+    `<button data-go="sec-lee">${t('c-lee',I.pin)}風裏</button>`,
     `<button data-moon="1">${t('c-moon',I.moon)}月と星</button>`,
     `<button data-go="sec-more">${t('c-more',I.list)}くわしく</button>`].join('');
   $('#bnav').innerHTML=[

@@ -788,6 +788,27 @@ footer{color:var(--sub);font-weight:400}
 .zm .mini{grid-template-columns:1fr 1fr}
 .zm .mi .t b{font-size:26px}
 @media (min-width:700px){.bx{padding:12px 10px}.bx:first-child{padding-left:0}}
+
+/* ===== 海っぽさ（12/14 やまちゃん「海っぽさも残して」→ ④ 上に海の帯＋海の青＋区切りを波の線） ===== */
+:root{--seab:#1f7f9c}
+header{position:relative;padding-bottom:22px}
+header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='22' viewBox='0 0 120 22'%3E%3Cpath d='M0 8 Q15 2 30 8 T60 8 T90 8 T120 8 V22 H0Z' fill='%2378c4cf'/%3E%3Cpath d='M0 13 Q15 7 30 13 T60 13 T90 13 T120 13 V22 H0Z' fill='%232a95ad'/%3E%3Cpath d='M0 18 Q15 13 30 18 T60 18 T90 18 T120 18 V22 H0Z' fill='%23175f7c'/%3E%3C/svg%3E") repeat-x left bottom/120px 22px}
+.seg{border-bottom:0}
+.card.pfirst{border-top:0}
+.hic{color:var(--seab)}
+#tsvg stop{stop-color:#2a95ad}
+#tsvg path[stroke="#10324a"]{stroke:#1f7f9c}
+#tsvg circle[fill="#10324a"]{fill:#1f7f9c}
+.k-wave .gg i,.k-swell .gg i{background:#4fa3b8}
+.mi:first-child .t b{color:var(--seab)}
+#bnav button.on{color:var(--seab)}
+.mit svg{color:var(--seab)}
+
+.card{border-top:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='8'%3E%3Cpath d='M0 4 Q7 0.5 14 4 T28 4' fill='none' stroke='%2310324a' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left top/28px 8px;padding-top:20px}
+.card.pfirst{background:none}
+#bnav{border-top:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='8'%3E%3Cpath d='M0 4 Q7 0.5 14 4 T28 4' fill='none' stroke='%2310324a' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left top/28px 8px;padding-top:10px}
+.mini{border-top:0;border-bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='6'%3E%3Cpath d='M0 3 Q5.5 0.5 11 3 T22 3' fill='none' stroke='%2310324a' stroke-opacity='.35' stroke-width='1.1'/%3E%3C/svg%3E") repeat-x left top/22px 6px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='6'%3E%3Cpath d='M0 3 Q5.5 0.5 11 3 T22 3' fill='none' stroke='%2310324a' stroke-opacity='.35' stroke-width='1.1'/%3E%3C/svg%3E") repeat-x left bottom/22px 6px;padding:3px 0}
+.zm header{padding-bottom:22px}
 </style>
 </head>
 <body>

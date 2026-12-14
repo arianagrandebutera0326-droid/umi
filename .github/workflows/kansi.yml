@@ -1,0 +1,39 @@
+# 今日の海アプリの見張り番（kansi.py）を動かす
+# 日本時間 5〜19時台は10分ごと（雨の通知＋集める）、夜は1時間ごと（集めるだけ）
+name: 雨の通知とみんなの集計
+on:
+  schedule:
+    - cron: '*/10 20-23,0-10 * * *'
+    - cron: '5 11-19 * * *'
+  workflow_dispatch:
+    inputs:
+      tameshi:
+        description: 'ためしの通知を送る時は yes'
+        required: false
+        default: 'no'
+permissions:
+  contents: write
+concurrency:
+  group: kansi
+jobs:
+  kansi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pillow
+      - run: python kansi.py
+        env:
+          TAMESHI: ${{ github.event.inputs.tameshi }}
+      - name: 変わった所を保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "かわりなし"; exit 0; fi
+          git commit -q -m "自動：雨の通知と集計"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

@@ -507,13 +507,56 @@ button.wkr{cursor:pointer}
 .uvc{justify-self:center;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--num);color:#fff;background:var(--u,#b7c6cd)}
 .uvc.u2{color:#4a3500}
 @media (min-width:700px){.bx{padding:14px}}
+
+/* 右上のメニュー（12/14 夜） */
+.htop{flex-wrap:nowrap;align-items:flex-start;justify-content:space-between}
+.hpl{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hpl .place{min-width:0}
+#place{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav[hidden],.toc[hidden]{display:none}
+.menub{flex:none;display:flex;align-items:center;gap:6px;border:0;background:#fff;color:var(--ink);border-radius:999px;min-height:44px;padding:0 15px 0 12px;font-size:15px;font-weight:900;box-shadow:0 6px 18px rgba(0,70,110,.2);cursor:pointer;text-shadow:none}
+.menub svg{width:22px;height:22px;color:var(--sea2)}
+.menub:active{transform:scale(.95)}
+.menu{position:fixed;inset:0;z-index:1100;display:none}
+.menu.show{display:block}
+.mscrim{position:absolute;inset:0;background:rgba(6,40,60,.42);opacity:0;transition:opacity .2s}
+.menu.open .mscrim{opacity:1}
+.mpanel{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(8px,env(safe-area-inset-right,0px));width:min(400px,calc(100vw - 16px));max-height:calc(100dvh - env(safe-area-inset-top,0px) - 16px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:24px;box-shadow:0 18px 50px rgba(6,40,60,.3);padding:0 10px 14px;transform-origin:top right;transform:scale(.92) translateY(-6px);opacity:0;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .16s}
+.menu.open .mpanel{transform:none;opacity:1}
+.menu.bot .mpanel{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform-origin:bottom right;max-height:calc(100dvh - env(safe-area-inset-bottom,0px) - 110px)}
+.mhd{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px 8px;position:sticky;top:0;background:#fff;z-index:1}
+.mhd b{font-size:20px;font-weight:900}
+.mgh{font-size:13px;font-weight:900;color:var(--sub);margin:10px 8px 2px;display:flex;align-items:center;gap:8px}
+.mgh::after{content:"";flex:1;height:1px;background:var(--line)}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;border-radius:16px;padding:7px 6px 7px 8px;min-height:58px;text-align:left;color:var(--ink);cursor:pointer}
+.mrow:active{background:var(--tile)}
+.mrow .ti{flex:none}
+.mrow .mt{flex:1;min-width:0;display:grid;gap:1px}
+.mrow .mt b{font-size:17px;font-weight:900;line-height:1.3}
+.mrow .mt small{font-size:12.5px;color:var(--sub);font-weight:700;line-height:1.35}
+.mrow .mar{flex:none;color:var(--dim);font-size:24px;font-weight:900;line-height:1}
+.mrow.ty{background:var(--coral);color:#fff;margin-top:6px}
+.mrow.ty .ti{background:rgba(255,255,255,.25);box-shadow:none}
+.mrow.ty .mt small,.mrow.ty .mar{color:#fff}
+.mrow.line{background:#eafaf0}
+.mrow.line .mt b{color:#05863c}
+.menu .fsz{margin:12px 6px 0}
+.c-sun{background:linear-gradient(135deg,#ffc14d,#ff8a3d)}
+.nshare{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:12px;border:0;background:#eafaf0;color:#05863c;border-radius:16px;min-height:50px;font-size:15.5px;font-weight:900;cursor:pointer}
+.nshare .ti{width:32px;height:32px;border-radius:11px}
+.nshare .ti svg{width:19px;height:19px}
+.nshare:active{transform:scale(.97)}
+.zm .menub span{display:none}
+.zm .menub{padding:0 12px}
+@media (prefers-reduced-motion: reduce){.mpanel,.mscrim{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <div class="htop">
+  <div class="htop"><div class="hpl">
     <button class="place" id="placeBtn" aria-label="場所を変える"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="place">今日の海</span><i class="pch">かえる ▼</i></button>
-    <div class="fav" id="fav"></div>
+    <div class="fav" id="fav"></div></div>
+    <button class="menub" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button>
   </div>
   <div class="hmain">
     <div class="hl"><div class="date" id="date">読みこみ中…</div><div class="hchips"><button class="sunb" id="sunBtn" aria-label="日の出・日の入の向きを見る"></button><button class="moonb" id="moonBtn" aria-label="月と星を見る"></button></div></div>
@@ -533,6 +576,7 @@ button.wkr{cursor:pointer}
     <div class="tap">押すと、地図と1日のグラフが出る</div>
     <div class="mini" id="mini"></div>
     <div id="wstrip"></div>
+    <div id="nowShare"></div>
   </section>
 
   <section class="card" id="sec-tide">
@@ -579,6 +623,7 @@ button.wkr{cursor:pointer}
 
 <nav id="bnav" aria-label="下のボタン"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
+<div class="menu" id="menu" aria-hidden="true"><div class="mscrim" data-mclose></div><div class="mpanel" role="dialog" aria-modal="true" aria-label="メニュー"><div class="mhd"><b>メニュー</b><button class="iconbtn" data-mclose aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="mBody"></div></div></div>
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="scrim" data-close></div>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
@@ -1839,36 +1884,53 @@ function rainSoon(){
 // ===== 目次 =====
 function renderToc(){
   const tl=tyLabels(), t=(c,ic)=>`<span class="ti ${c}">${ic}</span>`;
-  $('#tocIn').innerHTML=[
-    tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${t('',I.ty)}${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'',
-    `<button data-go="sec-wx">${t('c-wx',I.cloud)}天気</button>`,
-    `<button data-go="sec-week">${t('c-week',I.cal)}1週間</button>`,
-    `<button data-go="sec-radar" data-rm="rain">${t('c-sky',I.rain)}雨雲</button>`,
-    `<button data-go="sec-radar" data-rm="thunder">${t('c-bolt',I.bolt)}雷</button>`,
-    `<button data-go="sec-tide">${t('c-tide',I.tide)}潮</button>`,
-    `<button data-go="sec-lee">${t('c-lee',I.pin)}風裏</button>`,
-    `<button data-moon="1">${t('c-moon',I.moon)}月と星</button>`,
-    `<button data-go="sec-more">${t('c-more',I.list)}くわしく</button>`,
-    `<button class="share" data-share="1">${t('c-line',I.send)}${DAYN[st.day]}の海をLINEで送る</button>`].join('');
+  // 上の大きいボタンはやめて、右上の「メニュー」にしまった（12/14 やまちゃん「ごちゃごちゃして見づらい」）。台風の時だけ上に出す
+  $('#tocIn').innerHTML=tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${t('',I.ty)}${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'';
+  $('#toc').hidden=!tl.length;
+  $('#nowShare').innerHTML=`<button class="nshare" data-share="1">${t('c-line',I.send)}${DAYN[st.day]}の海をLINEで送る</button>`;
   $('#bnav').innerHTML=[
     `<button data-top="1">${t('c-sea',I.wave)}いまの海</button>`,
     `<button data-go="sec-tide">${t('c-tide',I.tide)}潮</button>`,
     `<button data-go="sec-lee">${t('c-lee',I.pin)}風裏</button>`,
     `<button data-go="sec-week">${t('c-week',I.cal)}1週間</button>`,
-    `<button data-more="1">${t('c-more',I.list)}もっと</button>`].join('');
+    `<button data-menu="1">${t('c-more',I.list)}メニュー</button>`].join('');
   tocActive();
 }
-function openMore(){
+function openMore(){openMenu('bot')}
+// メニュー：海のこと → 空のこと → そのほか の順。1行ずつ、名前と中身の説明
+function menuHtml(){
   const tl=tyLabels(), t=(c,ic)=>`<span class="ti ${c}">${ic}</span>`;
-  showSheet('もっと見る',`<div class="mgrid">`+[
-    tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'',
-    `<button data-go="sec-wx">${t('c-wx',I.cloud)}天気・湿度</button>`,
-    `<button data-go="sec-radar" data-rm="rain">${t('c-sky',I.rain)}雨雲</button>`,
-    `<button data-go="sec-radar" data-rm="thunder">${t('c-bolt',I.bolt)}雷</button>`,
-    `<button data-moon="1">${t('c-moon',I.moon)}月と星</button>`,
-    `<button data-go="sec-more">${t('c-more',I.list)}くわしく</button>`,
-    `<button data-openplace="1">${t('c-lee',I.pin)}場所を変える</button>`,
-    `<button data-share="1">${t('c-line',I.send)}LINEで送る</button>`].join('')+`</div>`+fszHtml());
+  const row=(at,c,ic,name,sub,cls)=>`<button class="mrow ${cls||''}" ${at}>${t(c,ic)}<span class="mt"><b>${name}</b><small>${sub}</small></span><span class="mar" aria-hidden="true">›</span></button>`;
+  return (tl.length?row('data-go="sec-radar" data-rm="typhoon"','',I.ty,esc(tl[0])+(tl.length>1?'ほか':''),'台風の進路と雨雲','ty'):'')+
+    `<div class="mgh">海</div>`+
+    row('data-top="1"','c-sea',I.wave,'今の海','風・波・うねり・水温・紫外線')+
+    row('data-go="sec-tide"','c-tide',I.tide,'潮','満ち引きのグラフ・干潮と満潮の時間')+
+    row('data-go="sec-lee"','c-lee',I.pin,'風裏','風が当たらん浜のおすすめ')+
+    row('data-go="sec-week"','c-week',I.cal,'1週間','7日の天気・風・波・潮')+
+    `<div class="mgh">空</div>`+
+    row('data-go="sec-wx"','c-wx',I.cloud,'天気','天気・雨の%・湿度')+
+    row('data-go="sec-radar" data-rm="rain"','c-sky',I.rain,'雨雲','雨雲の動き（地図）')+
+    row('data-go="sec-radar" data-rm="thunder"','c-bolt',I.bolt,'雷','雷の動き（地図）')+
+    row('data-moon="1"','c-moon',I.moon,'月と星','月の形・2週間の潮回り・星の見え方')+
+    row('data-sun="1"','c-sun',I.sunrise,'日の出・日の入','時間と太陽の向き（地図）')+
+    `<div class="mgh">そのほか</div>`+
+    row('data-share="1"','c-line',I.send,`${DAYN[st.day]}の海をLINEで送る`,'天気・風・波・潮を短い文にして送る','line')+
+    row('data-openplace="1"','c-lee',I.pin,'場所を変える','ほかの海・前に見た場所')+
+    row('data-go="sec-more"','c-more',I.list,'くわしく','時間ごとの表・予報の見くらべ・設定')+
+    fszHtml();
+}
+function openMenu(from){
+  closeSheet();const m=$('#menu');$('#mBody').innerHTML=menuHtml();
+  m.classList.toggle('bot',from==='bot');m.classList.add('show');m.setAttribute('aria-hidden','false');
+  $('#menuBtn').setAttribute('aria-expanded','true');document.body.classList.add('lock');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')));
+  setTimeout(()=>{const c=m.querySelector('.mhd [data-mclose]');if(c)c.focus({preventScroll:true})},50);
+}
+function closeMenu(){
+  const m=$('#menu');if(!m||!m.classList.contains('show'))return;
+  m.classList.remove('open');m.setAttribute('aria-hidden','true');$('#menuBtn').setAttribute('aria-expanded','false');
+  if(!$('#sheet').classList.contains('show'))document.body.classList.remove('lock');
+  setTimeout(()=>{if(!m.classList.contains('open'))m.classList.remove('show')},matchMedia('(prefers-reduced-motion: reduce)').matches?0:220);
 }
 // 字の大きさ（ふつう・大きい・とても大きい）
 const FS=[[1,'ふつう'],[1.1,'大きい'],[1.2,'とても大きい']];
@@ -1915,7 +1977,7 @@ function openShare(){
 function renderPq(){
   const el=$('#fav');if(!el)return;
   const o=placeList().filter(p=>p.id!==st.loc).slice(0,5);
-  el.innerHTML=o.map(p=>`<button data-place="${esc(p.id)}">${esc(p.name)}</button>`).join('')+`<button class="add" data-openplace="1">＋${o.length?'足す':'よく見る場所'}</button>`;
+  el.innerHTML=o.map(p=>`<button data-place="${esc(p.id)}">${esc(p.name)}</button>`).join('');el.hidden=!o.length;
 }
 function goSec(id,rm){
   if(rm&&st.rmode!==rm){st.rmode=rm;radar()}
@@ -1931,7 +1993,7 @@ function tocActive(){
 }
 // 指で左右にすべらせると、今日・明日・あさってが変わる（地図・潮のグラフ・横に動く表の上ではしない）
 {let sx=null,sy=0,t0=0;
-  addEventListener('touchstart',e=>{sx=null;if(e.touches.length!==1||$('#sheet').classList.contains('show'))return;
+  addEventListener('touchstart',e=>{sx=null;if(e.touches.length!==1||$('#sheet').classList.contains('show')||$('#menu').classList.contains('show'))return;
     const t=e.touches[0],el=e.target;if(!el.closest||t.clientX<24||t.clientX>innerWidth-24)return;
     if(el.closest('#tsvg,#hchart,#map,.leaflet-container,input,select,textarea,#bnav,.toc'))return;
     for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const ox=getComputedStyle(n).overflowX;if(ox==='auto'||ox==='scroll')return}}
@@ -1950,10 +2012,16 @@ let tocRaf=0;addEventListener('scroll',()=>{if(tocRaf)return;tocRaf=requestAnima
 // ===== ボタン =====
 function reload(){const b=$('#reload');b.classList.add('spin');$('#upd').textContent='更新中…';st.memo={};st.grid=null;st.tyData={};load().then(radar).finally(()=>b.classList.remove('spin'));}
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-mclose]')){closeMenu();return}
   if(e.target.closest('[data-close]')){closeSheet();return}
   const hr=e.target.closest('#shBody .hr[data-h]');
   if(hr&&$('#hchart')){setHour(+hr.dataset.h);$('#shBody').scrollTo({top:0,behavior:'smooth'});return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='menuBtn'){openMenu('top');return}
+  if(b.dataset.menu){openMenu('bot');return}
+  if(b.dataset.fs){setFs(+b.dataset.fs);return}
+  if(b.closest('#menu'))closeMenu();
+  if(b.dataset.sun){openSun();return}
   if(b.dataset.go){if(b.closest('#sheet'))closeSheet();goSec(b.dataset.go,b.dataset.rm);return}
   if(b.dataset.top){scrollTo({top:0,behavior:'smooth'});return}
   if(b.dataset.more){openMore();return}
@@ -1999,7 +2067,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='loadLog'){try{const a=JSON.parse($('#logTxt').value);if(!Array.isArray(a))throw 0;const cur=LS.get('log',[]);a.forEach(r=>{if(!cur.find(x=>x.date===r.date))cur.push(r)});cur.sort((x,y)=>x.date<y.date?-1:1);LS.set('log',cur);render();}catch(err){$('#logMsg').textContent='読めへんかった';}}
 });
 document.addEventListener('input',e=>{if(e.target.id==='mh'){st.mh=+e.target.value;drawArrows()}if(e.target.id==='shTxt'){const a=$('#shLine');if(a)a.href=lineUrl(e.target.value)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeSheet()}});
 document.addEventListener('submit',e=>{if(e.target.id==='pform'){e.preventDefault();placeSearch($('#pq').value);$('#pq').blur()}});
 document.addEventListener('change',e=>{
   if(e.target.id==='t0'||e.target.id==='t1'){st.tour=[+$('#t0').value,+$('#t1').value];LS.set('tour',st.tour);render();}

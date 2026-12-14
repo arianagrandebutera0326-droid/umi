@@ -236,12 +236,14 @@ def atsume(state):
                 have.add(json.loads(line)['_id'])
             except Exception:
                 pass
-    since = state.get('in_last') or '12h'
+    state.pop('in_last', None)  # 前の版の印（同じ秒の物が行ったり来たりして毎回書きかわるので、時刻に変えた）
+    t0 = state.get('in_t')
+    since = t0 - 1 if t0 else '12h'  # 1秒前から聞く（同じ秒の物を取りこぼさない・2回目の物は下ではじく）
     try:
         raw = get(f'{NTFY}{TOPIC_IN}/json?poll=1&since={since}', 40).decode('utf-8')
     except Exception as e:
         print('集めるのに失敗', e)
-        return
+        return 0
     new, per_dev = [], Counter()
     for line in raw.splitlines():
         try:
@@ -250,7 +252,7 @@ def atsume(state):
             continue
         if m.get('event') != 'message':
             continue
-        state['in_last'] = m['id']
+        state['in_t'] = max(state.get('in_t') or 0, int(m.get('time') or 0))
         if m['id'] in have:
             continue
         o = clean(m.get('message', ''), m['id'], m.get('time'))
@@ -266,6 +268,7 @@ def atsume(state):
             for o in new:
                 f.write(json.dumps(o, ensure_ascii=False, sort_keys=True) + '\n')
     print('新しく届いた', len(new))
+    return len(new)
 
 
 # ---------- 3) 集計 ----------
@@ -357,8 +360,9 @@ def main():
     h = datetime.datetime.now(JST).hour
     if HOURS[0] - 1 <= h < HOURS[1] + 1:
         ame(state)
-    atsume(state)
-    matome()
+    n = atsume(state)
+    if n or not os.path.exists(os.path.join(D, 'matome.md')):  # 新しく届いた時だけ書き直す（毎回の保存を減らす）
+        matome()
     y, w, _ = datetime.datetime.now(JST).isocalendar()
     state['ikiteru'] = f'{y}-W{w:02d}'  # 週に1回は書きかわる → GitHub が「使ってない」と止めるのを防ぐ
     save(os.path.join(D, 'state.json'), state)

@@ -17,10 +17,11 @@ PT = dict(name='宮古島', lat=24.80, lon=125.28)   # アプリの宮古島の�
 KM = 3                    # この半径に雨雲が来たら「近い」（アプリの「近く（3km以内）」と同じ）
 HOURS = (6, 19)           # 知らせる時間（日本時間・6時〜19時まで）
 QUIET = 30 * 60           # 雨がやんでこれだけたったら、次の雨をまた知らせる
+MIN_C = 1                 # 知らせる強さ：1＝1時間に1mm以上（ぱらつく程度だけの時は知らせない）
 D = 'data'
 JST = datetime.timezone(datetime.timedelta(hours=9))
-NCOL = [(242, 242, 255, '1未満'), (160, 210, 255, '1〜5'), (33, 140, 255, '5〜10'), (0, 65, 255, '10〜20'),
-        (250, 245, 0, '20〜30'), (255, 153, 0, '30〜50'), (255, 40, 0, '50〜80'), (180, 0, 104, '80以上')]
+NCOL = [(242, 242, 255, '1mm未満'), (160, 210, 255, '1〜5mm'), (33, 140, 255, '5〜10mm'), (0, 65, 255, '10〜20mm'),
+        (250, 245, 0, '20〜30mm'), (255, 153, 0, '30〜50mm'), (255, 40, 0, '50〜80mm'), (180, 0, 104, '80mm以上')]
 NWORD = ['ぱらつく程度の雨', '雨', 'しっかりした雨', 'やや強い雨', '強い雨', '激しい雨', '非常に激しい雨', '猛烈な雨']
 BT = [0.2, 0.65, 1.3]     # 答え合わせ：おだやか・ふつう・荒れてた（アプリと同じ）
 BV = ['おだやか', 'ふつう', '荒れてた']
@@ -135,22 +136,28 @@ def ame(state):
             s['wet'] = False
             s['dry_from'] = ts
         return
-    was = s.get('wet', False)
-    s['wet'] = True
-    if was:
+    if not s.get('wet'):  # 新しい雨のはじまり
+        s['wet'] = True
+        s['done'] = False
+    if s.get('done') or (s.get('done') is None and ts - s.get('sent_at', 0) < 3 * 3600):  # この雨はもう知らせた（か、知らせない雨）
         return
+    mx = max([a['here']] + [x['here'] for x in fs])
+    if mx < MIN_C:
+        print('ぱらつく程度なので、まだ知らせない')
+        return
+    s['done'] = True
     if ts - s.get('dry_from', 0) < QUIET and ts - s.get('sent_at', 0) < 3 * 3600:
         print('少しやんで、また降るだけ → 知らせない')
         return
     if not (HOURS[0] <= nowj.hour < HOURS[1]):
         print('夜なので知らせない')
         return
-    mx = max([a['here']] + [x['here'] for x in fs])
-    W = lambda c: f'{NWORD[c]}（1時間に{NCOL[c][3]}mm）'
+    sta = next((x for x in fs if x['here'] >= MIN_C), sta)
+    W = lambda c: f'{NWORD[c]}（1時間に{NCOL[c][3]}）'
     if a['here'] >= 0:
         stop = next((x for x in fs if x['here'] < 0), None)
         title = f"☔ {PT['name']}（平良のあたり）で雨が降りだした"
-        msg = f"いま：{W(a['here'])}。" + (f"{jst_hm(stop['v'])[0]}ごろやむ見込み。" if stop else 'この先1時間は降り続く見込み。')
+        msg = f"いま：{W(a['here'])}。" + (f"強い時は{NWORD[mx]}（1時間に{NCOL[mx][3]}）。" if mx > a['here'] else '') + (f"{jst_hm(stop['v'])[0]}ごろやむ見込み。" if stop else 'この先1時間は降り続く見込み。')
     else:
         hm, d = jst_hm(sta['v'])
         mins = max(5, round((d - nowj).total_seconds() / 60 / 5) * 5)

@@ -2031,7 +2031,7 @@ function nowcast(){
 }
 function ncSummary(a){
   const now=a.filter(x=>!x.fut).pop(), fu=a.filter(x=>x.fut);if(!now)return '';
-  const W=c=>`${NWORD[c]}（1時間に${NCOL[c][3]}mm）`;
+  const W=c=>`${NWORD[c]}（1時間に${c===0?'1mm未満':NCOL[c][3]+'mm'}）`;
   if(now.here>=0){const stop=fu.find(x=>x.here<0), mx=Math.max(now.here,...fu.map(x=>x.here));
     return `いま雨：${W(now.here)}。`+(stop?`${ncT(stop.v)}ごろ やむ見込み`:'この先1時間は降り続く見込み')+(mx>now.here?`。強い時は${NWORD[mx]}`:'');}
   const sta=fu.find(x=>x.here>=0);

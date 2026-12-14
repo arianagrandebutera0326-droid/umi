@@ -14,15 +14,15 @@
 <link rel="icon" type="image/png" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <title>今日の海</title>
-<meta name="claude:search" content="海に入る人向けの海況アプリ。全国の場所を選べる（都道府県のリスト・地名検索・今いる場所・地図）。気温・日の出日の入・月と潮名、風・波・うねりの大きな数字（押すと矢印の地図と1日のグラフ）、赤い線を指で動かせる潮位グラフ、注意報、風裏の海岸を緑の線で出す地図。雨雲・雷・台風のレーダー、湿度、月と星座と天の川。">
+<meta name="claude:search" content="海に入る人向けの海況アプリ。全国の場所を選べる（都道府県のリスト・地名検索・今いる場所・地図）。気温・日の出日の入・月と潮名、風・波・うねりの大きな数字（押すと矢印の地図と1日のグラフ）、オレンジの線を指で動かせる潮位グラフ、注意報、風裏の海岸を緑の線で出す地図。雨雲・雷・台風のレーダー、湿度、月と星座と天の川。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light;--ink:#0b3a55;--sub:#4b7286;--dim:#86a3b2;--card:#fff;--tile:#eef8fb;--tile2:#e2f4f8;--line:#dbecf1;--sea:#12a7c8;--sea2:#0b84b5;--coral:#ff6a4f;--amber:#f2a516;--sand:#fff1d2;--ok:#10b386;--bg:#eaf8fb;--num:"Outfit","Zen Maru Gothic",system-ui,sans-serif;--sh:0 6px 22px rgba(11,80,110,.09)}
+:root{color-scheme:light;--ink:#0b3a55;--sub:#4b7286;--dim:#86a3b2;--card:#fff;--tile:#eef8fb;--tile2:#e2f4f8;--line:#dbecf1;--sea:#12a7c8;--sea2:#0b84b5;--coral:#d9531e;--amber:#f2a516;--sand:#fff1d2;--ok:#10b386;--bg:#eaf8fb;--num:"Barlow Condensed","BIZ UDPGothic",system-ui,sans-serif;--sh:0 6px 22px rgba(11,80,110,.09)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,var(--bg),#f5fcfd 60%,#eaf8fb)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 "BIZ UDPGothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,var(--bg),#f5fcfd 60%,#eaf8fb)}
 body.lock{overflow:hidden}
 .num{font-family:var(--num);font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
@@ -55,7 +55,7 @@ header{position:relative;color:#fff;overflow:hidden;text-shadow:0 1px 8px rgba(0
 .temp{text-align:right}
 .tnow{display:flex;align-items:center;justify-content:flex-end;gap:4px;font:600 35px/1 var(--num)}
 .tnow svg{width:37px;height:37px}
-.tnow small{font:700 13px/1 "Zen Maru Gothic",sans-serif;margin-right:2px;opacity:.92}
+.tnow small{font:700 13px/1 "BIZ UDPGothic",sans-serif;margin-right:2px;opacity:.92}
 .thl{font:500 15px/1.3 var(--num);margin-top:5px;white-space:nowrap}
 .thl b{font-weight:700}
 .thl .hi{color:#fff3c4}.thl .lo{color:#d7fbff}
@@ -125,7 +125,7 @@ button.fact .chev{position:absolute;right:9px;top:11px;width:13px;height:13px;op
 .fact .v small{font-size:14px}
 .fact .s{font-size:12.5px;color:var(--sub)}
 .fact.big{grid-column:1/-1}
-.humid{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#3fb6ff,#1b7fe0);color:#fff;border-radius:999px;padding:2px 9px 2px 5px;font:900 12.5px "Zen Maru Gothic",sans-serif;box-shadow:0 3px 10px rgba(27,127,224,.3)}
+.humid{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#3fb6ff,#1b7fe0);color:#fff;border-radius:999px;padding:2px 9px 2px 5px;font:900 12.5px "BIZ UDPGothic",sans-serif;box-shadow:0 3px 10px rgba(27,127,224,.3)}
 .humid svg{width:16px;height:16px}
 .fact.wet{background:linear-gradient(180deg,#eaf5ff,#dcedff);box-shadow:inset 0 0 0 2px #8cc7ff}
 .wxbig{display:flex;align-items:center;gap:10px}
@@ -231,7 +231,7 @@ footer{text-align:center;padding:4px 0 calc(104px + env(safe-area-inset-bottom,0
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:8px;align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:4px}
 .legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #083650}
-.sunlbl{background:#fff;border-radius:999px;padding:2px 9px;font:900 12.5px "Zen Maru Gothic",sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);width:max-content;display:flex;align-items:center;gap:3px}
+.sunlbl{background:#fff;border-radius:999px;padding:2px 9px;font:900 12.5px "BIZ UDPGothic",sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);width:max-content;display:flex;align-items:center;gap:3px}
 .sunlbl svg{width:18px;height:18px}
 .here{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--coral);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .tyc{color:#ff4d4d;font:900 22px/1 sans-serif;text-shadow:0 0 3px #fff;transform:translate(-50%,-50%);width:max-content}
@@ -354,7 +354,7 @@ main.swr{animation:swr .28s ease-out}
 .leemsg:not(:empty){background:rgba(255,255,255,.9);border-radius:10px;padding:4px 8px}
 .leewarn{color:#c2410c;font-weight:700}
 .leewarn:empty{display:none}
-.leetag{transform:translate(-50%,-140%);background:#0fbf8c;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;border-radius:999px;padding:2px 9px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3);width:max-content}
+.leetag{transform:translate(-50%,-140%);background:#0fbf8c;color:#fff;font:900 12px "BIZ UDPGothic",sans-serif;border-radius:999px;padding:2px 9px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3);width:max-content}
 .plist{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
 .plist .pl{display:inline-flex;align-items:center;border-radius:999px;background:var(--tile);font-weight:900}
 .plist .pl button{border:0;background:none;font:inherit;color:inherit;min-height:44px;padding:0 14px;cursor:pointer}
@@ -381,7 +381,7 @@ header{padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-
 .sunb,.moonb{margin:0;min-height:34px;border-radius:999px;padding:3px 11px 3px 6px;background:rgba(255,255,255,.26);font:700 13.5px var(--num);gap:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .moonb svg{width:22px;height:22px}
 .moonb span{display:flex;gap:5px;align-items:baseline}
-.moonb b{font:900 13.5px "Zen Maru Gothic",sans-serif}
+.moonb b{font:900 13.5px "BIZ UDPGothic",sans-serif}
 .moonb small{font-size:11.5px;opacity:.92}
 .temp{flex:none;max-width:50%}
 .tsky{line-height:1.3;margin-top:2px}
@@ -416,7 +416,7 @@ h2{font-size:19px;gap:8px}
 .gg{display:block;height:7px;border-radius:4px;background:#e6f2f5;overflow:hidden;margin:4px 0 2px}
 .gg i{display:block;height:100%;border-radius:4px}
 .k-wind .gg i{background:var(--wind)}.k-wave .gg i{background:var(--wave)}.k-swell .gg i{background:var(--swell)}
-.gg i.mid{background:#f6b92b!important}.gg i.hi{background:#ff6a4f!important}
+.gg i.mid{background:#f6b92b!important}.gg i.hi{background:#d9531e!important}
 .bx .s{font-size:12px;line-height:1.4}
 .bx.mid{background:linear-gradient(180deg,#fffbf1,#fff2d2);box-shadow:inset 0 0 0 2px #f6c45a}.bx.mid .v{color:#b86e00}
 .bx.hi{background:linear-gradient(180deg,#fff5f2,#ffe3dc);box-shadow:inset 0 0 0 2px #ff8b74}.bx.hi .v{color:#d63d22}
@@ -479,7 +479,7 @@ h2{font-size:19px;gap:8px}
 .mi .t .s{display:block;font-size:11px;color:var(--sub);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .u1{--u:#3bb273;--ut:#23864f}.u2{--u:#f2b705;--ut:#9a6b00}.u3{--u:#f28c28;--ut:#c25e08}.u4{--u:#e5484d;--ut:#c8303a}.u5{--u:#8e4ec6;--ut:#7438ad}
 .mic.u1,.mic.u2,.mic.u3,.mic.u4,.mic.u5{background:var(--u)}
-.uvt{color:var(--ut);font-weight:900;font-size:13px;font-family:"Zen Maru Gothic",sans-serif}
+.uvt{color:var(--ut);font-weight:900;font-size:13px;font-family:"BIZ UDPGothic",sans-serif}
 .fact .uvt{font-size:14px}
 /* 1週間 */
 .c-week{background:linear-gradient(135deg,#ff9fb4,#ee6a8e)}
@@ -500,7 +500,7 @@ button.wkr{cursor:pointer}
 .wkr .wx small{font-size:10.5px;font-weight:700;color:#2a86d8;margin-top:-2px}
 .wv{display:flex;align-items:center;justify-content:center;gap:3px;border-radius:999px;height:32px;font-weight:900;color:#fff;background:#12b391}
 .wv.k-wave{background:#1d9ad6}
-.wv.mid{background:#f6b92b;color:#4a3500}.wv.hi{background:#ff6a4f;color:#fff}
+.wv.mid{background:#f6b92b;color:#4a3500}.wv.hi{background:#d9531e;color:#fff}
 .wv svg{width:12px;height:12px}
 .wv b{font:600 16px/1 var(--num)}
 .wv.none{background:none;color:var(--dim)}
@@ -549,6 +549,245 @@ button.wkr{cursor:pointer}
 .zm .menub span{display:none}
 .zm .menub{padding:0 12px}
 @media (prefers-reduced-motion: reduce){.mpanel,.mscrim{transition:none}}
+
+/* ===== 見た目A：海図（クリームの紙×紺×オレンジ）2026-12-14 やまちゃんが選んだ ===== */
+:root{--bg:#f2ede1;--card:transparent;--ink:#10324a;--sub:#4f6470;--dim:#7b8b92;--tile:#e9e2d1;--tile2:#e2dac6;--line:rgba(16,50,74,.16);--rule:rgba(16,50,74,.28);--sea:#10324a;--sea2:#10324a;--coral:#d9531e;--amber:#c98500;--ok:#2f7d52;--mid:#b87400;--hi:#cc2e1c;--midbar:#e3a62b;--hibar:#d9432b;--paper:#f8f4eb;--num:"Barlow Condensed","BIZ UDPGothic",sans-serif;--sh:none;--mp:max(16px,env(safe-area-inset-left,0px))}
+html,body{background:var(--bg)}
+body{font-family:"BIZ UDPGothic","Hiragino Sans",sans-serif;color:var(--ink);font-size:16px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:var(--coral)}
+/* 上 */
+header{background:var(--bg);color:var(--ink);text-shadow:none;overflow:visible;padding:calc(env(safe-area-inset-top,0px) + 12px) var(--mp) 0}
+.place{background:none;box-shadow:none;padding:0 4px 0 0;min-height:44px;font-size:26px;font-weight:700;color:var(--ink);gap:4px;letter-spacing:.02em}
+.place svg{display:none}
+.place .pch{font-size:14px;color:var(--coral);font-weight:700;margin-left:6px;letter-spacing:0}
+.menub{background:none;box-shadow:none;border:1.5px solid var(--ink);border-radius:6px;min-height:42px;font-size:14px;font-weight:700;padding:0 12px}
+.menub svg{color:var(--ink)}
+.fav{margin-top:2px}
+.fav button{background:none;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);border-radius:6px;min-height:34px;font-size:14px;font-weight:700}
+.hinfo{margin-top:2px}
+.hline{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:14px;color:var(--sub);line-height:1.55}
+.hline .date{font-size:15px;color:var(--ink);font-weight:700;white-space:nowrap;letter-spacing:0}
+.tsky{font-size:14px;font-weight:400;color:var(--sub);margin:0;line-height:inherit}
+.tnow{display:inline-flex;font:600 20px/1 var(--num);color:var(--ink);gap:3px;align-items:baseline;justify-content:flex-start}
+.tnow svg{display:none}
+.tnow small{font:700 12px "BIZ UDPGothic",sans-serif;color:var(--sub);opacity:1;margin:0}
+.thl{font:400 13.5px "BIZ UDPGothic",sans-serif;color:var(--sub);margin:0;white-space:normal}
+.thl b{font:600 16px var(--num);color:var(--ink)}
+.thl .hi,.thl .lo{color:var(--ink)}
+.mnt{font-size:11.5px;margin-left:2px}
+.hchips{margin-top:6px;gap:6px}
+.sunb,.moonb{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px;color:var(--ink);min-height:34px;font:600 15px var(--num);padding:2px 10px 2px 6px;text-shadow:none}
+.moonb b{font:700 13.5px "BIZ UDPGothic",sans-serif}
+.moonb small{color:var(--sub);opacity:1;font-family:"BIZ UDPGothic",sans-serif}
+.seg{background:none;border-radius:0;padding:0 var(--mp);margin:12px calc(-1 * var(--mp)) 0;border-bottom:1.5px solid var(--ink);gap:26px;justify-content:flex-start}
+.seg button{flex:none;background:none!important;box-shadow:none!important;border-radius:0;color:var(--dim);font-size:16px;font-weight:700;min-height:44px;padding:0 2px;border-bottom:4px solid transparent;margin-bottom:-1.5px;text-shadow:none}
+.seg button.on{color:var(--ink);border-bottom-color:var(--coral)}
+.sbar{background:var(--bg)}
+/* ページ */
+main{position:relative;padding:0 var(--mp) calc(20px + env(safe-area-inset-bottom,0px));gap:0}
+main>section.off{position:absolute;left:var(--mp);right:var(--mp);top:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;border:0;padding:0;margin:0}
+.card{background:none;border-radius:0;box-shadow:none;padding:16px 0 18px;border-top:1.5px solid var(--ink)}
+.card.pfirst{border-top:0}
+h2{font-size:18px;font-weight:700;gap:7px}
+h2 small{font-weight:400}
+.hic{width:auto;height:auto;background:none!important;color:var(--coral);border-radius:0}
+.hic svg{width:21px;height:21px}
+.chd{margin-bottom:10px}
+.upd{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px;color:var(--sub);font-weight:700}
+.hint,.small,.note{color:var(--sub)}
+.toc{margin:0;padding:12px var(--mp) 0}
+.toc .in{padding:0}
+.toc button.ty{background:#f8dccf;color:#7a2410;border:1.5px solid var(--coral);border-radius:6px;box-shadow:none}
+.toc button.ty .ti{color:var(--coral)}
+/* 注意報 */
+.wstrip{margin:0 0 12px;border-radius:0;border-left:5px solid;padding:7px 10px;font-size:14.5px;font-weight:700}
+.wstrip svg{display:none}
+.wstrip.ok{background:#e3ecdf;color:#24563a;border-color:#2f7d52}
+.wstrip.warn{background:#f6e8c6;color:#6b4a00;border-color:#c98500}
+.wstrip.bad{background:#f8dccf;color:#7a2410;border-color:var(--coral)}
+.wstrip.tys{margin-top:-6px}
+.tys .small{color:#7a2410;opacity:1}
+/* 風・波・うねり（強いと数字が黄→赤） */
+.big3{gap:0;grid-template-columns:1.15fr 1fr 1fr;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.bx{background:none!important;box-shadow:none!important;border-radius:0;padding:10px 6px 12px 9px;border-left:1px solid var(--rule);gap:1px}
+.bx:first-child{border-left:0;padding-left:0}
+.bx:active{transform:none;background:rgba(16,50,74,.05)!important}
+.bx .k{font-size:13.5px;color:var(--sub);font-weight:700;gap:6px;white-space:nowrap;flex-wrap:wrap}
+.bx .k .ic{display:none}
+.lvt{font-style:normal;font-size:12px;font-weight:700;color:#fff;border-radius:3px;padding:1px 5px;line-height:1.35}
+.bx.mid .lvt{background:var(--mid)}.bx.hi .lvt{background:var(--hi)}
+.bx .chev{display:block;top:13px;right:4px;width:12px;height:12px;opacity:.35}
+.bx .v{font:600 clamp(42px,13.5vw,56px)/1 var(--num);color:var(--ink);margin-top:3px;letter-spacing:-.01em}
+.bx .v small{font:600 16px var(--num);color:inherit;margin-bottom:5px}
+.bx.mid .v{color:var(--mid)}.bx.hi .v{color:var(--hi)}
+.bx .dr{font-size:13.5px;font-weight:700;color:var(--ink);gap:3px}
+.bx .dr svg{color:var(--ink)}
+.gg{height:5px;border-radius:0;background:rgba(16,50,74,.1);margin:5px 0 3px}
+.gg i{border-radius:0}
+.k-wind .gg i,.k-wave .gg i,.k-swell .gg i{background:#6f8ba0}
+.gg i.mid{background:var(--midbar)!important}.gg i.hi{background:var(--hibar)!important}
+.bx .s{font-size:12px;color:var(--sub);font-weight:400;line-height:1.45}
+.bx .s b{font:600 14px var(--num);color:var(--ink)}
+.tap{font-size:12px;font-weight:400;margin-top:6px;text-align:left;color:var(--sub)}
+.tap::before{content:none}
+/* 水温・紫外線 */
+.mini{grid-template-columns:1fr 1fr;gap:0;margin-top:8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.mi{background:none;border-radius:0;padding:9px 0 10px 9px;border-left:1px solid var(--rule)}
+.mi:first-child{border-left:0;padding-left:0}
+.mic{display:none}
+.mi .t small{font-size:13px;color:var(--sub);font-weight:700}
+.mi .t b{font:600 28px/1.05 var(--num)}
+.mi .t i{font-size:13.5px}
+.uvt{font-family:"BIZ UDPGothic",sans-serif}
+.mi .t .s{font-size:11.5px;font-weight:400}
+.skill{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+.skill:empty{display:none}
+.skc{border-left:4px solid var(--ok);background:#e3ecdf;padding:7px 10px;margin:4px 0 6px;font-size:13.5px;line-height:1.6}
+.skc .small{font-size:12px}
+.ti{background:none!important;box-shadow:none!important;color:var(--ink);width:28px;height:28px;border-radius:0}
+.ti svg{width:23px;height:23px}
+.nshare{background:none;border:1.5px solid #1f8a4c;color:#13703b;border-radius:6px;min-height:48px;font-size:15px;font-weight:700;margin-top:14px}
+.nshare .ti{color:#1f8a4c;width:24px;height:24px}
+/* 潮 */
+.tnowtxt{font-size:15px;font-weight:700}
+.tnowtxt .c{color:var(--coral)}
+.back{background:var(--coral);border-radius:6px}
+.shiop{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px;font-weight:700}
+#tsvg text{fill:var(--sub)}
+.evc{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.evc.hi{color:#1f5c86}.evc.lo{color:#9a5b14}
+.fall{font-size:14.5px}
+/* 風裏 */
+.leeline{padding:14px 0 16px}
+.leeb{display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid var(--ink);border-radius:6px;background:none;padding:10px 12px;min-height:52px;cursor:pointer;text-align:left;color:var(--ink)}
+.leeb .k{font-size:14px;font-weight:700;color:var(--sub);flex:none}
+.leeb b{flex:1;font-size:17px;text-align:right}
+.leeb .mar{font-size:22px;color:var(--dim);line-height:1}
+.leeb:active{background:rgba(16,50,74,.06)}
+#leeLineS{margin-top:6px}
+#leeLineW:empty{display:none}
+.lee .best{color:var(--ink);font-size:24px;font-weight:700}
+#leeMap{border-radius:4px}
+.leewarn{color:var(--hi)}
+/* 天気（空） */
+.facts{gap:8px}
+.fact{background:none!important;box-shadow:inset 0 0 0 1px var(--rule)!important;border-radius:6px}
+.fact.wet{box-shadow:inset 0 0 0 1.5px #3d76a8!important}
+.humid{background:#2c6a96;box-shadow:none;border-radius:4px;font-family:"BIZ UDPGothic",sans-serif;font-weight:700}
+.pop{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.wxbig .t{font-weight:700}
+/* 雨雲レーダー */
+.rtabs button{background:none;box-shadow:inset 0 0 0 1px var(--rule)!important;border-radius:6px;color:var(--sub);font-weight:700}
+.rtabs button.on{background:var(--ink);color:var(--bg);box-shadow:none!important}
+#map{border-radius:4px;height:min(54vh,470px)}
+.btn{background:var(--ink);color:var(--bg);border-radius:6px;font-weight:700}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.line{background:#1f8a4c;color:#fff}
+/* 表・くらべ */
+tr.tour td{background:rgba(217,83,30,.06)}
+tr.now td{background:rgba(217,83,30,.14)}
+.w-mid{color:var(--mid)}.w-hi{color:var(--hi)}
+.arr{color:var(--ink)}
+.bar .t{background:rgba(16,50,74,.08);border-radius:0}
+.bar .t i{background:#7e98aa;border-radius:0}
+.bar.best .t i{background:var(--ok)}.bar.jma .t i{background:#d9a441}
+.chips button{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.chips button.on{background:var(--ink);color:var(--bg)}
+textarea,input[type=number],select{background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.more>details{border-top:1px solid var(--rule)}
+.more>details>summary{font-weight:700}
+footer{color:var(--sub);font-weight:400}
+/* 下から出る板 */
+.panel{background:var(--bg);border-radius:12px 12px 0 0;box-shadow:0 -6px 30px rgba(16,30,40,.25)}
+.grab{background:rgba(16,50,74,.25)}
+.shhd h2{font-size:18px}
+.iconbtn{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px;color:var(--ink)}
+.vtabs{background:none;border-radius:0;padding:0;border-bottom:1.5px solid var(--ink);gap:20px;justify-content:flex-start}
+.vtabs button{flex:none;border-radius:0;background:none!important;box-shadow:none!important;color:var(--dim);border-bottom:4px solid transparent;margin-bottom:-1.5px;min-height:42px;font-weight:700;padding:0 2px}
+.vtabs button.on{color:var(--ink);border-bottom-color:var(--coral)}
+.kt .k-wind.on,.kt .k-wave.on,.kt .k-swell.on{color:var(--ink)}
+.sum div{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.hr.head{background:var(--bg)}
+.hr.tour{background:rgba(217,83,30,.06)}
+.hr.now{background:rgba(217,83,30,.12);box-shadow:inset 0 0 0 1.5px var(--coral)}
+.hr.sel{box-shadow:inset 0 0 0 2px var(--ink);background:rgba(16,50,74,.06)}
+.hb{background:rgba(16,50,74,.07);border-radius:0}
+.hb i{background:#9fb4c3;border-radius:0}
+.hb.mid i{background:var(--midbar)}.hb.hi i{background:var(--hibar)}.hb.wet i{background:#8fb6d6}
+.hr .d svg{color:var(--ink)}
+.hr .ob{color:#9a5b14}
+.jrow div{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.jrow div.now{box-shadow:inset 0 0 0 2px var(--coral)}
+.hcw{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+#smap{border-radius:4px}
+.bigar,.leear{border-radius:6px}
+.cal div{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.cal div.oo{background:#f6e3c2}
+.cal div.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.skyline,.mw,.ccard{background:#1c3550;border-radius:6px}
+.shtxt{background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+/* 場所えらび */
+.plist .pl{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.plist .pl.on{background:var(--ink);color:var(--bg)}
+.plist .pl .x{border-radius:4px;background:rgba(16,50,74,.08)}
+.plist .pl.on .x{background:rgba(255,255,255,.2);color:var(--bg)}
+.pchips button{background:none;box-shadow:inset 0 0 0 1px var(--rule);border-radius:6px}
+.pchips button.on{background:var(--ink);color:var(--bg)}
+.pchips button.on small{color:var(--tile)}
+.preg .rg{color:var(--ink)}
+.psearch input{border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
+.pres .rec{color:var(--ink)}
+.pres button{border-bottom-color:var(--rule)}
+#toast{background:var(--ink);color:var(--bg);border-radius:6px}
+#toast button{background:var(--bg);color:var(--ink);border-radius:4px}
+/* 1週間 */
+.wk{gap:0;border-top:1.5px solid var(--ink);margin-top:6px}
+.wkh{padding:6px 0;border-bottom:1px solid var(--rule)}
+.wkr{background:none;border-radius:0;border-bottom:1px solid var(--rule);padding:6px 0;min-height:58px}
+.wkr.on{background:rgba(217,83,30,.07);box-shadow:inset 4px 0 0 var(--coral);padding-left:8px}
+.wkr.dsat .wd b{color:#2a5fa8}.wkr.dsun .wd b{color:#c4361f}
+.wkr .wx small{color:#2a5fa8}
+.wv{background:none!important;color:var(--ink);border-radius:0;height:auto}
+.wv b{font:600 21px/1 var(--num)}
+.wv svg{color:var(--ink);width:13px;height:13px}
+.wv.mid,.wv.mid svg{color:var(--mid)}.wv.hi,.wv.hi svg{color:var(--hi)}
+.wkr .wtide b.oo{color:var(--hi)}
+/* 下のボタン */
+#bnav{background:var(--bg);border-radius:0;box-shadow:none;border-top:1.5px solid var(--ink);max-width:none;padding:6px max(4px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+#bnav button{color:var(--dim);font-size:11.5px;font-weight:700;gap:2px;white-space:nowrap}
+#bnav .ti{width:30px;height:30px;color:inherit}
+#bnav .ti svg{width:24px;height:24px}
+#bnav button.on{color:var(--ink)}
+#bnav button.on .ti{box-shadow:none!important}
+#bnav button>span:last-child{padding-bottom:2px;border-bottom:3px solid transparent}
+#bnav button.on>span:last-child{border-bottom-color:var(--coral)}
+/* メニュー */
+.mpanel{background:var(--bg);border:1.5px solid var(--ink);border-radius:8px;box-shadow:0 18px 40px rgba(16,30,40,.3);padding:0 12px 14px}
+.mscrim{background:rgba(16,30,40,.4)}
+.mhd{background:var(--bg)}
+.mhd b{font-size:20px;font-weight:700}
+.mgh{color:var(--sub);font-weight:700;margin:12px 0 6px}
+.mgh::after{background:var(--rule)}
+.mg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mit{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:9px 8px 9px 10px;min-height:56px;text-align:left;cursor:pointer;color:var(--ink);width:100%}
+.mit svg{width:22px;height:22px;color:var(--coral);flex:none}
+.mit span{min-width:0}
+.mit b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.mit small{display:block;font-size:11.5px;color:var(--sub);line-height:1.3;margin-top:1px}
+.mit.line{border-color:#1f8a4c}.mit.line b{color:#13703b}.mit.line svg{color:#1f8a4c}
+.mit.ty{grid-column:1/-1;background:#f8dccf;border-color:var(--coral)}
+.mit:active{background:rgba(16,50,74,.08)}
+.fsz button{background:none;border:1px solid var(--rule);border-radius:6px;font-weight:700}
+.fsz button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fsz>span{font-weight:700}
+/* 大きい字 */
+.zm .place{font-size:22px}
+.zm .bx .v{font-size:clamp(32px,10.5vw,44px)}
+.zm .hline{font-size:13px}
+.zm .mg2{grid-template-columns:1fr}
+.zm .mini{grid-template-columns:1fr 1fr}
+.zm .mi .t b{font-size:26px}
+@media (min-width:700px){.bx{padding:12px 10px}.bx:first-child{padding-left:0}}
 </style>
 </head>
 <body>
@@ -558,37 +797,39 @@ button.wkr{cursor:pointer}
     <div class="fav" id="fav"></div></div>
     <button class="menub" id="menuBtn" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button>
   </div>
-  <div class="hmain">
-    <div class="hl"><div class="date" id="date">読みこみ中…</div><div class="hchips"><button class="sunb" id="sunBtn" aria-label="日の出・日の入の向きを見る"></button><button class="moonb" id="moonBtn" aria-label="月と星を見る"></button></div></div>
-    <div class="temp"><div class="tnow" id="tNow"></div><div class="thl" id="tHL"></div><div class="tsky" id="tSky"></div></div>
+  <div class="hinfo">
+    <div class="hline"><b class="date" id="date">読みこみ中…</b><span class="tsky" id="tSky"></span><span class="tnow" id="tNow"></span><span class="thl" id="tHL"></span></div>
+    <div class="hchips"><button class="sunb" id="sunBtn" aria-label="日の出・日の入の向きを見る"></button><button class="moonb" id="moonBtn" aria-label="月と星を見る"></button></div>
   </div>
   <div class="seg" id="days" role="tablist"></div>
 </div>
-<svg class="hwave" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M-60 14 C90 2 240 2 390 14 S690 26 840 14 S1140 2 1290 14 V30 H-60Z" fill="rgba(255,255,255,.35)"/><path d="M0 20 C200 8 400 8 600 20 S1000 32 1200 20 V30 H0Z" fill="#eaf8fb"/></svg>
 </header>
 <div class="sbar" id="sbar"></div>
 <nav class="toc" id="toc" aria-label="目次"><div class="in" id="tocIn"></div></nav>
 
 <main class="wrap">
-  <section class="card" id="sec-now">
+  <section class="card" id="sec-now" data-pg="umi">
     <div class="chd"><h2><span class="hic c-sea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M2 20c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3" opacity=".5"/><path d="M7 9c0-3 2-5 5-5"/></svg></span><span id="nowLbl">今の海</span></h2><button class="upd" id="reload" aria-label="新しくする"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span id="upd">読みこみ中…</span></button></div>
-    <div class="big3" id="big3"></div>
-    <div class="tap">押すと、地図と1日のグラフが出る</div>
-    <div class="mini" id="mini"></div>
     <div id="wstrip"></div>
+    <div class="big3" id="big3"></div>
+    <div class="tap">数字を押すと、地図と1日のグラフが出る</div>
+    <div class="mini" id="mini"></div>
+    <div class="skill" id="skill"></div>
     <div id="nowShare"></div>
   </section>
 
-  <section class="card" id="sec-tide">
+  <section class="card" id="sec-tide" data-pg="umi">
     <div class="chd" style="margin-bottom:2px"><h2><span class="hic c-tide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/><path d="M2 17c2.5 0 2.5-2.5 5-2.5s2.5 2.5 5 2.5 2.5-2.5 5-2.5 2.5 2.5 5 2.5"/></svg></span>潮 <small id="tideName">平良</small></h2><button class="shiop" id="shioBtn" aria-label="月と潮を見る"></button></div>
     <div class="tnowtxt" id="tideNow"></div>
     <div id="tbox"><svg id="tsvg" height="188" aria-label="潮の高さのグラフ。指で左右になぞると、その時間の高さが出る"></svg></div>
     <div class="evrow" id="tideEv"></div>
     <div id="tideFall"></div>
-    <div class="note">赤い線を指で左右に動かすと、その時間の高さ（cm）。黄色い帯＝海に入る時間（下の「設定」で変えられる）・灰色＝夜。気象庁の潮位表（<span id="tideSrc">平良</span>）から計算。</div>
+    <div class="note">オレンジの線を指で左右に動かすと、その時間の高さ（cm）。黄色い帯＝海に入る時間（下の「設定」で変えられる）・灰色＝夜。気象庁の潮位表（<span id="tideSrc">平良</span>）から計算。</div>
   </section>
 
-  <section class="card lee" id="sec-lee">
+  <section class="card leeline" id="sec-leeline" data-pg="umi"><button class="leeb" data-go="sec-lee"><span class="k">風裏</span><b id="leeLineB">—</b><span class="mar" aria-hidden="true">›</span></button><div class="small" id="leeLineS"></div><div class="small leewarn" id="leeLineW"></div></section>
+
+  <section class="card lee" id="sec-lee" data-pg="lee">
     <div class="chd"><h2><span class="hic c-lee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s7-7.2 7-12a7 7 0 0 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>風裏のおすすめ</h2><span class="hint" id="leeHint"></span></div>
     <div class="best" id="leeBest">—</div>
     <div class="small" id="leeTxt"></div>
@@ -598,11 +839,11 @@ button.wkr{cursor:pointer}
     <p class="note">緑の線＝陸から沖へ風が吹く海岸（風裏）。海岸の向きと風の向きだけで計算してる（岬・リーフ・島のかげ、うねりは入ってない）。海岸の形：© OpenStreetMap の協力者。</p>
   </section>
 
-  <section class="card" id="sec-week"></section>
+  <section class="card" id="sec-week" data-pg="week"></section>
 
-  <section class="card" id="sec-wx"></section>
+  <section class="card" id="sec-wx" data-pg="sora"></section>
 
-  <section class="card" id="sec-radar">
+  <section class="card" id="sec-radar" data-pg="radar">
     <h2><span class="hic c-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 15a5 5 0 1 1 1.6-9.7A6 6 0 0 1 20 9a4 4 0 0 1-1 6z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg></span>空のレーダー</h2>
     <div class="rtabs" id="rtabs" role="tablist"></div>
     <div class="rsum" id="rsum"></div>
@@ -611,7 +852,7 @@ button.wkr{cursor:pointer}
     <div class="small" id="rnote"></div>
   </section>
 
-  <section class="card more" id="sec-more">
+  <section class="card more" id="sec-more" data-pg="more">
     <h2><span class="hic c-more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></span>もっとくわしく</h2>
     <details><summary>時間ごとの表（ぜんぶ）</summary><div class="small" id="hourNote" style="margin:4px 0 8px"></div><div class="scroll"><table id="hours"></table></div></details>
     <details><summary>予報の見くらべ</summary><div class="small" style="margin-top:4px">海に入る時間（<span id="tourTxt"></span>）の平均。緑＝今いちばん当たってる予報（答え合わせで変わる）。</div><div id="compare"></div></details>
@@ -1037,7 +1278,27 @@ function weights(kind){
     const e=log.map(r=>r.pred&&r.pred[kind]&&r.pred[kind][m]!=null&&r.act&&r.act[kind]!=null?Math.abs(r.pred[kind][m]-r.act[kind]):null).filter(x=>x!=null);
     w[m]=e.length>=3?1/(avg(e)+0.5):(kind==='wave'?1:(DEFW[m]||1));
   });
+  if(kind==='wind'){const sk=obsSkill();if(sk)list.forEach(([m])=>{if(sk.mae[m]!=null)w[m]*=1.5/(sk.mae[m]+0.5)})}
   return w;
+}
+// 今日すでに測った風（アメダス・1時間ごと）と、それぞれの予報の同じ時間の風をくらべる。
+// ずれ＝強さの差（m/s）＋向きの差（45°で1m/s ぶん。風が2m/s以上の時だけ）。3回分以上くらべられた予報だけ使う
+function obsSkill(){
+  if(st.skMemo&&st.skMemo.at===st.at)return st.skMemo.v;
+  const o=obs(), W=st.d.wx&&st.d.wx.hourly;let v=null;
+  if(o&&o.hours&&W){const dk=dkey(0), sum={}, n={};
+    for(const hh in o.hours){const a=o.hours[hh];if(!a||a.wind==null)continue;const i=W.time.indexOf(`${dk}T${p2(+hh)}:00`);if(i<0)continue;
+      WM.forEach(([m])=>{const sp=(W['wind_speed_10m_'+m]||[])[i];if(sp==null)return;let e=Math.abs(sp-a.wind);
+        const d=(W['wind_direction_10m_'+m]||[])[i];if(a.dir!=null&&d!=null&&a.wind>=2)e+=angd(d,a.dir)/45;
+        sum[m]=(sum[m]||0)+e;n[m]=(n[m]||0)+1})}
+    const mae={};let cnt=0;WM.forEach(([m])=>{if(n[m]>=3){mae[m]=sum[m]/n[m];cnt=Math.max(cnt,n[m])}});
+    if(Object.keys(mae).length>=2)v={mae,n:cnt};}
+  st.skMemo={at:st.at,v};return v;
+}
+function skillLine(){
+  const sk=obsSkill();if(!sk)return '';
+  const best=Object.keys(sk.mae).sort((a,b)=>sk.mae[a]-sk.mae[b])[0], nm=(WM.find(m=>m[0]===best)||[])[1]||best;
+  return `風は、今日アメダス（${L().amedasName||'近く'}）で測った風（${sk.n}回分）といちばん近かった「${nm}」の予報を多めにまぜてる`;
 }
 function wmean(vals,w){let s=0,n=0;for(const m in vals){const v=vals[m];if(v==null||isNaN(v))continue;s+=v*w[m];n+=w[m]}return n?s/n:null}
 function wdir(vals,w){let x=0,y=0,n=0;for(const m in vals){const v=vals[m];if(v==null)continue;x+=Math.sin(v*Math.PI/180)*w[m];y+=Math.cos(v*Math.PI/180)*w[m];n++}return n?(Math.atan2(x,y)*180/Math.PI+360)%360:null}
@@ -1215,7 +1476,7 @@ function renderHero(dk,H){
   let now='';
   if(st.day===0){const t=o&&o.temp!=null?o.temp:(H[nowH()]||{}).tempA;if(t!=null)now=`<small>${o&&o.temp!=null?'いま':'いま(予報)'}</small>${f1(t)}°`}
   $('#tNow').innerHTML=wxSvg(J.telop,true)+(now||'');
-  $('#tHL').innerHTML=`最高 <b class="hi">${mx==null?'—':mx+'°'}</b>　最低 <b class="lo">${mn==null?'—':(Number.isInteger(mn)?mn:f1(mn))+'°'}</b>`+(mnTxt?`<div style="font-size:11px;line-height:1.15;opacity:.9">${mnTxt}</div>`:'');
+  $('#tHL').innerHTML=`最高 <b class="hi">${mx==null?'—':mx+'°'}</b>　最低 <b class="lo">${mn==null?'—':(Number.isInteger(mn)?mn:f1(mn))+'°'}</b>`+(mnTxt?`<span class="mnt">${mnTxt}</span>`:'');
   $('#tSky').textContent=J.telop?J.telop.replace(/後/g,'のち'):'';
   const s=sunTimes(dk);
   $('#sunBtn').innerHTML=`${I.sunrise}${s.rise}<i class="sp"></i>${I.sunset}${s.set}`;
@@ -1235,7 +1496,8 @@ function nowVals(H,T){
 function renderNow(dk,H,T){
   const {r,lbl}=nowVals(H,T), o=st.day===0?obs():null;
   $('#nowLbl').textContent=lbl;
-  const tile=(k,ic,nm,v,unit,max,lv,dir,sub)=>`<button class="bx k-${k} ${lv}" data-sheet="${k}" aria-label="${nm}の地図と1日のグラフを見る">${I.chev}<span class="k"><span class="ic">${ic}</span>${nm}</span><span class="v num">${f1(v)}<small>${unit}</small></span><span class="dr">${dir==null?'—':arrowSvg(dir)+dirName(dir)+'から'}</span><span class="gg"><i class="${lv}" style="width:${v==null?0:Math.max(5,Math.min(100,v/max*100))}%"></i></span><span class="s">${sub}</span></button>`;
+  const LVW={wind:{mid:'やや強い',hi:'強い'},wave:{mid:'やや高い',hi:'高い'},swell:{mid:'やや高い',hi:'高い'}};
+  const tile=(k,ic,nm,v,unit,max,lv,dir,sub)=>`<button class="bx k-${k} ${lv}" data-sheet="${k}" aria-label="${nm}の地図と1日のグラフを見る">${I.chev}<span class="k"><span class="ic">${ic}</span>${nm}${lv?`<i class="lvt">${LVW[k][lv]}</i>`:''}</span><span class="v num">${f1(v)}<small>${unit}</small></span><span class="dr">${dir==null?'—':arrowSvg(dir)+dirName(dir)+'から'}</span><span class="gg"><i class="${lv}" style="width:${v==null?0:Math.max(5,Math.min(100,v/max*100))}%"></i></span><span class="s">${sub}</span></button>`;
   const ob=o&&o.wind!=null?`<br>実測 <b class="num">${f1(o.wind)}</b>`:'';
   $('#big3').innerHTML=
     tile('wind',I.wind,'風',r.windA,'m/s',15,lvlWind(r.windA),r.dirA,`突風 <b class="num">${f1(r.gustA)}</b>${ob}`)+
@@ -1249,6 +1511,7 @@ function renderNow(dk,H,T){
   const tl=tyList();
   const tyh=tl.length?`<button class="wstrip bad tys" data-go="sec-radar" data-rm="typhoon">${I.ty}<span>${tl.map(tc=>{const k=tyNow(tc);return esc(tyName(tc))+(k&&k.where?`<span class="small" style="display:block;font-weight:700">${esc(k.where)}${k.ws?'・最大風速 '+esc(k.ws)+'m/s':''}</span>`:'')}).join('')}</span><b>見る ›</b></button>`:'';
   $('#wstrip').innerHTML=`<div class="wstrip ${c}">${ic}<span>${esc(t)}</span></div>`+tyh;
+  $('#skill').textContent=skillLine();
 }
 
 // ===== 水温・紫外線 =====
@@ -1310,23 +1573,23 @@ function renderTide(dk){
   let d=`M${X(M.pts[0][0])},${Y(M.pts[0][1])}`;
   for(let i=0;i<M.pts.length-1;i++){const [m0,c0]=M.pts[i],[m1,c1]=M.pts[i+1],h3=(m1-m0)/3;d+=` C${X(m0+h3)},${Y(c0+M.s[i]*h3)} ${X(m1-h3)},${Y(c1-M.s[i+1]*h3)} ${X(m1)},${Y(c1)}`}
   const sn=sunTimes(dk);
-  let s=`<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ec6e0" stop-opacity=".45"/><stop offset="1" stop-color="#3ec6e0" stop-opacity=".04"/></linearGradient></defs>`;
+  let s=`<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10324a" stop-opacity=".18"/><stop offset="1" stop-color="#10324a" stop-opacity=".03"/></linearGradient></defs>`;
   if(sn.riseMin!=null)s+=`<rect x="${X(0)}" y="${top-12}" width="${X(sn.riseMin)-X(0)}" height="${bot-top+12}" fill="#0b3a55" opacity=".06"/>`;
   if(sn.setMin!=null)s+=`<rect x="${X(sn.setMin)}" y="${top-12}" width="${X(1440)-X(sn.setMin)}" height="${bot-top+12}" fill="#0b3a55" opacity=".06"/>`;
   const t0=X(st.tour[0]*60), t1=X(st.tour[1]*60);
-  s+=`<rect x="${t0}" y="${top-12}" width="${t1-t0}" height="${bot-top+12}" fill="#ffd36b" opacity=".22"/><text x="${(t0+t1)/2}" y="${Hh-3}" text-anchor="middle" style="font:700 12px 'Zen Maru Gothic',sans-serif;fill:#b07a00">海の時間 ${st.tour[0]}〜${st.tour[1]}時</text>`;
+  s+=`<rect x="${t0}" y="${top-12}" width="${t1-t0}" height="${bot-top+12}" fill="#d9a441" opacity=".16"/><text x="${(t0+t1)/2}" y="${Hh-3}" text-anchor="middle" style="font:700 12px 'BIZ UDPGothic',sans-serif;fill:#8a6418">海の時間 ${st.tour[0]}〜${st.tour[1]}時</text>`;
   for(let h=0;h<=24;h++){const x=X(h*60);s+=`<line x1="${x}" x2="${x}" y1="${top-12}" y2="${bot}" stroke="#0b3a55" stroke-opacity="${h%3?.04:.1}"/>`;if(h%3===0&&h>0&&h<24)s+=`<text x="${x}" y="${bot+17}" text-anchor="middle" style="font-size:12.5px;font-weight:600">${h}時</text>`}
-  s+=`<path d="${d} L${X(1440)},${bot} L${X(0)},${bot} Z" fill="url(#tg)"/><path d="${d}" fill="none" stroke="#0fa3c4" stroke-width="3" stroke-linecap="round"/>`;
-  M.hv.forEach((cm,h)=>{if(h<=24)s+=`<circle cx="${X(h*60)}" cy="${Y(cm)}" r="1.8" fill="#0fa3c4"/>`});
+  s+=`<path d="${d} L${X(1440)},${bot} L${X(0)},${bot} Z" fill="url(#tg)"/><path d="${d}" fill="none" stroke="#10324a" stroke-width="2.6" stroke-linecap="round"/>`;
+  M.hv.forEach((cm,h)=>{if(h<=24)s+=`<circle cx="${X(h*60)}" cy="${Y(cm)}" r="1.6" fill="#10324a"/>`});
   const sunG=(x,c)=>`<g transform="translate(${x},${bot})"><circle r="5" fill="${c}"/><path d="M-9 0h18" stroke="${c}" stroke-width="2"/></g>`;
   if(sn.riseMin!=null)s+=sunG(X(sn.riseMin),'#ffbf3c');
   if(sn.setMin!=null)s+=sunG(X(sn.setMin),'#ff9a5c');
-  M.ev.forEach(e=>{const x=X(e.min),y=Y(e.cm),lx=Math.min(W-30,Math.max(30,x)),col=e.k==='満'?'#0a86b8':'#c57a00';
+  M.ev.forEach(e=>{const x=X(e.min),y=Y(e.cm),lx=Math.min(W-30,Math.max(30,x)),col=e.k==='満'?'#1f5c86':'#9a5b14';
     s+=`<line x1="${x}" x2="${x}" y1="${top-14}" y2="${y}" stroke="${col}" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/><circle cx="${x}" cy="${y}" r="5.5" fill="${col}" stroke="#fff" stroke-width="2"/>`+
-       `<text x="${lx}" y="14" text-anchor="middle" style="fill:${col};font:700 12px 'Zen Maru Gothic',sans-serif">${e.k}潮 <tspan style="font:700 13.5px Outfit,sans-serif">${hm(e.min)}</tspan></text><text x="${lx}" y="29" text-anchor="middle" style="fill:${col};font-size:13px;font-weight:600">${e.cm}cm</text>`});
-  s+=`<g id="scrub"><line id="scl" y1="${top-14}" y2="${bot}" stroke="#ff6a4f" stroke-width="3" stroke-linecap="round"/><circle id="scc" r="8" fill="#ff6a4f" stroke="#fff" stroke-width="2.5"/>`+
-     `<g id="scp"><rect x="-38" y="-12" width="76" height="24" rx="12" fill="#ff6a4f"/><text id="sct" x="0" y="5" text-anchor="middle" style="fill:#fff;font:700 13px Outfit,'Zen Maru Gothic',sans-serif"></text></g>`+
-     `<rect id="sck" x="-13" y="${bot-6}" width="26" height="12" rx="6" fill="#ff6a4f" stroke="#fff" stroke-width="2"/><path id="sca" d="" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+       `<text x="${lx}" y="14" text-anchor="middle" style="fill:${col};font:700 12px 'BIZ UDPGothic',sans-serif">${e.k}潮 <tspan style="font:700 13.5px 'Barlow Condensed',sans-serif">${hm(e.min)}</tspan></text><text x="${lx}" y="29" text-anchor="middle" style="fill:${col};font-size:13px;font-weight:600">${e.cm}cm</text>`});
+  s+=`<g id="scrub"><line id="scl" y1="${top-14}" y2="${bot}" stroke="#d9531e" stroke-width="3" stroke-linecap="round"/><circle id="scc" r="8" fill="#d9531e" stroke="#fff" stroke-width="2.5"/>`+
+     `<g id="scp"><rect x="-38" y="-12" width="76" height="24" rx="12" fill="#d9531e"/><text id="sct" x="0" y="5" text-anchor="middle" style="fill:#fff;font:700 13px 'Barlow Condensed','BIZ UDPGothic',sans-serif"></text></g>`+
+     `<rect id="sck" x="-13" y="${bot-6}" width="26" height="12" rx="6" fill="#d9531e" stroke="#fff" stroke-width="2"/><path id="sca" d="" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.setAttribute('height',Hh);svg.innerHTML=s;
   st.tX=X;st.tY=Y;st.tW=W;
   $('#tideEv').innerHTML=M.ev.map(e=>`<button class="evc ${e.k==='満'?'hi':'lo'}" data-tmin="${e.min}"><span>${e.k}潮</span><b>${hm(e.min)}</b><span>${e.cm}cm</span></button>`).join('');
@@ -1370,8 +1633,9 @@ function renderLee(dk,H,T){
     $('#leeBest').textContent=`${side}向きの海岸`;
     $('#leeTxt').textContent=`${dirName(dir)}から吹く風は、${side}向きの海岸では陸から沖へ吹く（風裏）。地図の緑の線がその海岸。`+(spd!=null&&spd<3?`今日は風が弱め（平均${f1(spd)}m/s）。`:'');
     $('#leeWarn').textContent=sh!=null&&sh>=0.5&&sd!=null&&angd(sd,dir+180)<=60?`⚠ ただし、うねり（${dirName(sd)}から ${f1(sh)}m）は${side}向きの海岸に入ってくる向き。`:'';
-    $('#leeAr').innerHTML=`<svg viewBox="0 0 24 24" style="transform:rotate(${Math.round(dir+180)}deg)"><path d="M12 1.5l8.2 10.2h-4.9V22.5H8.7V11.7H3.8z" fill="#ff6a4f" stroke="#7a2a12" stroke-width="1" stroke-linejoin="round"/></svg><span>${dirName(dir)}の風</span>`;
+    $('#leeAr').innerHTML=`<svg viewBox="0 0 24 24" style="transform:rotate(${Math.round(dir+180)}deg)"><path d="M12 1.5l8.2 10.2h-4.9V22.5H8.7V11.7H3.8z" fill="#d9531e" stroke="#7a2a12" stroke-width="1" stroke-linejoin="round"/></svg><span>${dirName(dir)}の風</span>`;
   }
+  $('#leeLineB').textContent=$('#leeBest').textContent;$('#leeLineS').textContent=$('#leeHint').textContent;$('#leeLineW').textContent=$('#leeWarn').textContent;
   needShore();drawLeeMini();
 }
 
@@ -1462,27 +1726,27 @@ function listHtml(kind){
   return top+body;
 }
 // 1日のグラフ（押す・指で動かすと、地図がその時間になる）
-const KN={wind:'風',wave:'波',swell:'うねり'}, KCOL={wind:'#12b391',wave:'#1d9ad6',swell:'#6a78ec'};
+const KN={wind:'風',wave:'波',swell:'うねり'}, KCOL={wind:'#6f8ba0',wave:'#6f8ba0',swell:'#6f8ba0'};
 function drawChart(){
   const svg=$('#hchart');if(!svg||!st.mkind)return;
   const kind=st.mkind, H=hours(dkey(st.day));
   const vk={wind:'windA',wave:'waveA',swell:'swellA'}[kind], dk2={wind:'dirA',wave:'waveDirA',swell:'swellDirA'}[kind];
-  const lv=kind==='wind'?lvlWind:lvlWave, th=kind==='wind'?[7,10]:[1.5,2.5], col={'':KCOL[kind],mid:'#f6b92b',hi:'#ff6a4f'};
+  const lv=kind==='wind'?lvlWind:lvlWave, th=kind==='wind'?[7,10]:[1.5,2.5], col={'':KCOL[kind],mid:'#e3a62b',hi:'#d9432b'};
   const vals=H.map(r=>r[vk]), have=vals.filter(v=>v!=null);
   const W=Math.max(280,Math.round((svg.parentNode.clientWidth||340)-12)), Hh=164, pl=4, pr=4, top=22, bot=110, bw=(W-pl-pr)/24;
   const mx=Math.max(kind==='wind'?11.5:2.7,...have)*1.06, X=h=>pl+bw*h, Y=v=>bot-(bot-top)*v/mx;
   let s=`<rect x="${X(st.tour[0])}" y="4" width="${bw*(st.tour[1]-st.tour[0]+1)}" height="${bot-4}" rx="9" fill="#cfe3ea" opacity=".55"/>`;
-  s+=`<rect x="${X(st.mh)+1}" y="4" width="${bw-2}" height="${bot+38}" rx="7" fill="#ff6a4f" opacity=".1"/>`;
-  th.forEach((t,i)=>{if(t>=mx)return;const y=r1(Y(t));s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${i?'#ff6a4f':'#f2a516'}" stroke-dasharray="3 4" stroke-width="1.3" opacity=".75"/><text x="${pl+2}" y="${y-3}" style="font-size:10.5px;font-weight:600;fill:${i?'#e0472c':'#b07a00'}">${t}</text>`});
+  s+=`<rect x="${X(st.mh)+1}" y="4" width="${bw-2}" height="${bot+38}" rx="7" fill="#d9531e" opacity=".1"/>`;
+  th.forEach((t,i)=>{if(t>=mx)return;const y=r1(Y(t));s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${i?'#d9531e':'#f2a516'}" stroke-dasharray="3 4" stroke-width="1.3" opacity=".75"/><text x="${pl+2}" y="${y-3}" style="font-size:10.5px;font-weight:600;fill:${i?'#e0472c':'#b07a00'}">${t}</text>`});
   s+=`<line x1="${pl}" x2="${W-pr}" y1="${bot}" y2="${bot}" stroke="#0b3a55" stroke-opacity=".15"/>`;
   vals.forEach((v,h)=>{if(v==null)return;const y=Y(v),sel=h===st.mh;
     s+=`<rect x="${r1(X(h)+bw*.16)}" y="${r1(y)}" width="${r1(bw*.68)}" height="${r1(Math.max(2,bot-y))}" rx="${r1(Math.min(5,bw*.3))}" fill="${col[lv(v)]}" opacity="${sel?1:.72}"${sel?' stroke="#0b3a55" stroke-width="1.2"':''}/>`;
     if(sel)s+=`<text x="${r1(Math.min(W-14,Math.max(14,X(h)+bw/2)))}" y="${r1(Math.max(13,y-5))}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#0b3a55">${f1(v)}</text>`});
   H.forEach((r,h)=>{const d=r[dk2];if(d==null||(h%2&&h!==st.mh))return;const sel=h===st.mh;
-    s+=`<g transform="translate(${r1(X(h)+bw/2)},${bot+18}) rotate(${Math.round(d+180)}) scale(${sel?1.25:1})"><path d="M0 -6.5L4.6 5.2 0 2.8-4.6 5.2Z" fill="${sel?'#ff6a4f':'#7d9bab'}"/></g>`});
-  if(st.day===0){const x=r1(X(nowH())+bw/2);s+=`<path d="M${x} ${bot+3}l4 6h-8z" fill="#ff6a4f"/>`}
-  for(let h=0;h<24;h+=3)s+=`<text x="${r1(X(h)+bw/2)}" y="${bot+46}" text-anchor="middle" style="font-size:12px;font-weight:600">${h}時</text>`;
-  if(st.mh%3)s+=`<text x="${r1(X(st.mh)+bw/2)}" y="${bot+46}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#e0472c">${st.mh}</text>`;
+    s+=`<g transform="translate(${r1(X(h)+bw/2)},${bot+18}) rotate(${Math.round(d+180)}) scale(${sel?1.25:1})"><path d="M0 -6.5L4.6 5.2 0 2.8-4.6 5.2Z" fill="${sel?'#d9531e':'#7d9bab'}"/></g>`});
+  if(st.day===0){const x=r1(X(nowH())+bw/2);s+=`<path d="M${x} ${bot+3}l4 6h-8z" fill="#d9531e"/>`}
+  for(let h=0;h<24;h+=3)if(!(st.mh%3&&Math.abs(h-st.mh)===1))s+=`<text x="${r1(X(h)+bw/2)}" y="${bot+46}" text-anchor="middle" style="font-size:12px;font-weight:600">${h}時</text>`;
+  if(st.mh%3)s+=`<text x="${r1(X(st.mh)+bw/2)}" y="${bot+46}" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#c4361f">${st.mh}時</text>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);svg.setAttribute('height',Hh);svg.innerHTML=s;st.cW=W;
 }
 function markRows(){document.querySelectorAll('#shBody .hr[data-h]').forEach(x=>x.classList.toggle('sel',+x.dataset.h===st.mh))}
@@ -1530,7 +1794,7 @@ function openWmap(kind){
     `<p class="note">矢印＝${kind==='wind'?'風が吹いていく向き':'波が進んでいく向き'}（地図の上が北）。地図の数字は${kind==='wind'?'風の強さ（m/s・気象庁の細かい予報）':'高さ（m・フランスの波の予報）'}。グラフは予報を合わせた値（うすい帯＝海に入る時間・▲＝今）。${kind==='wind'?'緑の線＝この時間の風で、陸から沖へ風が吹く海岸（風裏）。海岸の向きと風の向きだけで計算。海岸の形：© OpenStreetMap の協力者。':''}</p>`+
     `<h3>1時間ごとの数字</h3>`+listHtml(kind));
   st.mkind=kind;drawChart();markRows();chartPointer();
-  $('#mleg').innerHTML=kind==='wind'?`<span><i style="background:${KCOL.wind}"></i>7m/sまで</span><span><i style="background:#f6b92b"></i>7〜10</span><span><i style="background:#ff6a4f"></i>10m/s〜</span><span><i style="background:#cfe3ea;border-color:#9fbcc8"></i>海に入る時間</span>`:`<span><i style="background:${KCOL[kind]}"></i>1.5mまで</span><span><i style="background:#f6b92b"></i>1.5〜2.5</span><span><i style="background:#ff6a4f"></i>2.5m〜</span><span><i style="background:#cfe3ea;border-color:#9fbcc8"></i>海に入る時間</span>`;
+  $('#mleg').innerHTML=kind==='wind'?`<span><i style="background:${KCOL.wind}"></i>7m/sまで</span><span><i style="background:#f6b92b"></i>7〜10</span><span><i style="background:#d9531e"></i>10m/s〜</span><span><i style="background:#cfe3ea;border-color:#9fbcc8"></i>海に入る時間</span>`:`<span><i style="background:${KCOL[kind]}"></i>1.5mまで</span><span><i style="background:#f6b92b"></i>1.5〜2.5</span><span><i style="background:#d9531e"></i>2.5m〜</span><span><i style="background:#cfe3ea;border-color:#9fbcc8"></i>海に入る時間</span>`;
   setTimeout(()=>drawWmap(kind),40);
 }
 async function drawWmap(kind){
@@ -1559,7 +1823,7 @@ function drawArrows(){
   // まん中あたりの値
   const H=hours(dk)[st.mh]||{}, dir=kind==='wind'?H.dirA:kind==='wave'?H.waveDirA:H.swellDirA, val=kind==='wind'?H.windA:kind==='wave'?H.waveA:H.swellA;
   const tn={wind:'風',wave:'波',swell:'うねり'}[kind];
-  $('#bigar').innerHTML=dir==null?'':`<svg viewBox="0 0 24 24" style="transform:rotate(${Math.round(dir+180)}deg)"><path d="M12 1.5l8.2 10.2h-4.9V22.5H8.7V11.7H3.8z" fill="#ff6a4f" stroke="#7a2a12" stroke-width="1" stroke-linejoin="round"/></svg><span>${tn}は ${dirName(dir)}から<br>→ ${dirName(n360(dir+180))}へ<small>${st.mh}時・${kind==='wind'?f1(val)+'m/s':f1(val)+'m'}</small></span>`;
+  $('#bigar').innerHTML=dir==null?'':`<svg viewBox="0 0 24 24" style="transform:rotate(${Math.round(dir+180)}deg)"><path d="M12 1.5l8.2 10.2h-4.9V22.5H8.7V11.7H3.8z" fill="#d9531e" stroke="#7a2a12" stroke-width="1" stroke-linejoin="round"/></svg><span>${tn}は ${dirName(dir)}から<br>→ ${dirName(n360(dir+180))}へ<small>${st.mh}時・${kind==='wind'?f1(val)+'m/s':f1(val)+'m'}</small></span>`;
   $('#mhead').innerHTML=pts.length?`${st.mh}時：${dirName(dir)}から ${kind==='wind'?f1(val)+'m/s の風':f1(val)+'m の'+(kind==='wave'?'波':'うねり')}（予報を合わせた値）`+(kind==='wind'&&H.dirA!=null?`<span class="lz">緑の線＝風裏（${dir8(H.dirA+180)}向きの海岸）${st.shore?'':st.shoreErr?'：海岸の形が取れへんかった':'：海岸の形を読みこみ中…'}</span>`:''):'この時間のデータがない';
   // 風裏の海岸（緑の線）
   st.plyr.clearLayers();
@@ -1664,7 +1928,7 @@ function agreeTag(vals,step){
 }
 function barBlock(title,unit,list,vals,maxV,w,extra,step){
   const best=Object.keys(w).sort((a,b)=>w[b]-w[a])[0];
-  const learned=LS.get('log',[]).length>=3;
+  const learned=LS.get('log',[]).length>=3||(list===WM&&!!obsSkill());
   let h=`<h3>${title}${agreeTag(list.map(([m])=>vals[m]),step)}</h3><div class="bars">`;
   list.forEach(([m,n,s])=>{const v=vals[m];h+=`<div class="bar ${learned&&m===best?'best':''}"><span>${n}<div class="small">${s}</div></span><div class="t"><i style="width:${v==null?0:Math.min(100,v/maxV*100)}%"></i></div><b>${v==null?'なし':f1(v)+unit}</b></div>`});
   if(extra)h+=`<div class="bar jma"><span>気象庁の発表<div class="small">${esc(extra.s)}</div></span><div class="t"><i style="width:${Math.min(100,extra.v/maxV*100)}%"></i></div><b>${esc(extra.t)}</b></div>`;
@@ -1680,7 +1944,8 @@ function renderCompare(dk,H,T){
   const p=tourPred(T), J=jmaWind(dk).filter(x=>x.h+3>st.tour[0]&&x.h<=st.tour[1]), JD=jmaDay(dk);
   const jw=J.length?{v:avg(J.map(x=>(x.lo+x.hi)/2)),t:`${Math.min(...J.map(x=>x.lo))}〜${Math.max(...J.map(x=>x.hi))}`,s:'3時間ごとの予報'}:null;
   const jv=JD&&JD.wave?{v:avg(waveNums(JD.wave)),t:JD.wave.replace(/ /g,''),s:'1日の予報'}:null;
-  $('#compare').innerHTML=
+  const sk=obsSkill(), skh=sk?`<div class="skc"><b>今日の答え合わせ（アメダス ${esc(L().amedasName||'')}・${sk.n}回分）</b><br>近い順：${Object.keys(sk.mae).sort((a,b)=>sk.mae[a]-sk.mae[b]).map(m=>esc((WM.find(x=>x[0]===m)||[])[1]||m)+` <span class="num">${f1(sk.mae[m])}</span>`).join('　')}<br><span class="small">数字は1時間ごとのずれの平均（風の強さの差 m/s ＋ 向きの差 45°で1）。近い予報ほど上の「風」に多めにまぜてる。アメダスは陸で測ってるので、海の上の風とは少し違う。</span></div>`:'';
+  $('#compare').innerHTML=skh+
     barBlock('風の強さ（平均）','m/s',WM,p.wind,15,weights('wind'),jw,2)+
     barBlock('突風（いちばん強い時）','m/s',WM,p.gust,20,weights('wind'),null,3)+
     barBlock('雨（合計）','mm',WM,p.rain,10,weights('wind'),null,2)+
@@ -1867,7 +2132,7 @@ async function typhoonDraw(){
         return `<li class="${ch&&ct==='温帯低気圧'?'ex':''}"><b class="num">${v.getMonth()+1}/${v.getDate()} ${v.getHours()}時</b><span>${esc(ct||'')}${tyPr(x)?` ${esc(tyPr(x))}hPa`:''}${tyWs(x)?`・最大 ${esc(tyWs(x))}m/s`:''}${ch&&ct==='温帯低気圧'?' ← ここで温帯低気圧に変わる見込み':ch&&ct==='台風'?' ← ここで台風になる見込み':''}</span></li>`}).join('')+'</ul>';}
     txt.push(h+'</div>');
   }
-  LF.marker([L().lat,L().lon],{interactive:false,icon:LF.divIcon({className:'',iconSize:[0,0],html:`<div class="tylbl" style="transform:translate(-50%,-50%);background:#ff6a4f">● ${esc(L().name)}</div>`})}).addTo(g);
+  LF.marker([L().lat,L().lon],{interactive:false,icon:LF.divIcon({className:'',iconSize:[0,0],html:`<div class="tylbl" style="transform:translate(-50%,-50%);background:#d9531e">● ${esc(L().name)}</div>`})}).addTo(g);
   extra=g.addTo(map);
   if(bounds.length>1)map.fitBounds(bounds,{padding:[30,30],maxZoom:6});
   $('#rsum').innerHTML=txt.length?txt.join('')+'<div class="small">予報は気象庁の発表そのまま（このアプリで予想は足してない）。</div>':'今、台風は出てない（気象庁）。';
@@ -1888,35 +2153,26 @@ function renderToc(){
   $('#tocIn').innerHTML=tl.length?`<button class="ty" data-go="sec-radar" data-rm="typhoon">${t('',I.ty)}${esc(tl[0])}${tl.length>1?'ほか':''}</button>`:'';
   $('#toc').hidden=!tl.length;
   $('#nowShare').innerHTML=`<button class="nshare" data-share="1">${t('c-line',I.send)}${DAYN[st.day]}の海をLINEで送る</button>`;
-  $('#bnav').innerHTML=[
-    `<button data-top="1">${t('c-sea',I.wave)}いまの海</button>`,
-    `<button data-go="sec-tide">${t('c-tide',I.tide)}潮</button>`,
-    `<button data-go="sec-lee">${t('c-lee',I.pin)}風裏</button>`,
-    `<button data-go="sec-week">${t('c-week',I.cal)}1週間</button>`,
-    `<button data-menu="1">${t('c-more',I.list)}メニュー</button>`].join('');
+  const pg=st.page||'umi', nb=(p,c,ic,n,x)=>`<button data-pg="${p}"${x||''} class="${pg===p||(pg==='lee'&&p==='umi')?'on':''}">${t(c,ic)}<span>${n}</span></button>`;
+  $('#bnav').innerHTML=[nb('umi','c-sea',I.wave,'海'),nb('sora','c-wx',I.cloud,'空'),nb('radar','c-sky',I.rain,'雨雲レーダー',' data-rm="rain"'),nb('week','c-week',I.cal,'1週間'),
+    `<button data-menu="1">${t('c-more',I.list)}<span>メニュー</span></button>`].join('');
   tocActive();
 }
 function openMore(){openMenu('bot')}
 // メニュー：海のこと → 空のこと → そのほか の順。1行ずつ、名前と中身の説明
 function menuHtml(){
-  const tl=tyLabels(), t=(c,ic)=>`<span class="ti ${c}">${ic}</span>`;
-  const row=(at,c,ic,name,sub,cls)=>`<button class="mrow ${cls||''}" ${at}>${t(c,ic)}<span class="mt"><b>${name}</b><small>${sub}</small></span><span class="mar" aria-hidden="true">›</span></button>`;
-  return (tl.length?row('data-go="sec-radar" data-rm="typhoon"','',I.ty,esc(tl[0])+(tl.length>1?'ほか':''),'台風の進路と雨雲','ty'):'')+
-    `<div class="mgh">海</div>`+
-    row('data-top="1"','c-sea',I.wave,'今の海','風・波・うねり・水温・紫外線')+
-    row('data-go="sec-tide"','c-tide',I.tide,'潮','満ち引きのグラフ・干潮と満潮の時間')+
-    row('data-go="sec-lee"','c-lee',I.pin,'風裏','風が当たらん浜のおすすめ')+
-    row('data-go="sec-week"','c-week',I.cal,'1週間','7日の天気・風・波・潮')+
-    `<div class="mgh">空</div>`+
-    row('data-go="sec-wx"','c-wx',I.cloud,'天気','天気・雨の%・湿度')+
-    row('data-go="sec-radar" data-rm="rain"','c-sky',I.rain,'雨雲','雨雲の動き（地図）')+
-    row('data-go="sec-radar" data-rm="thunder"','c-bolt',I.bolt,'雷','雷の動き（地図）')+
-    row('data-moon="1"','c-moon',I.moon,'月と星','月の形・2週間の潮回り・星の見え方')+
-    row('data-sun="1"','c-sun',I.sunrise,'日の出・日の入','時間と太陽の向き（地図）')+
-    `<div class="mgh">そのほか</div>`+
-    row('data-share="1"','c-line',I.send,`${DAYN[st.day]}の海をLINEで送る`,'天気・風・波・潮を短い文にして送る','line')+
-    row('data-openplace="1"','c-lee',I.pin,'場所を変える','ほかの海・前に見た場所')+
-    row('data-go="sec-more"','c-more',I.list,'くわしく','時間ごとの表・予報の見くらべ・設定')+
+  const tl=tyLabels();
+  const it=(at,ic,name,sub,cls)=>`<button class="mit ${cls||''}" ${at}>${ic}<span><b>${name}</b><small>${sub}</small></span></button>`;
+  const g=(h,a)=>`<div class="mgh">${h}</div><div class="mg2">${a.join('')}</div>`;
+  return (tl.length?`<div class="mg2" style="margin-top:6px">${it('data-go="sec-radar" data-rm="typhoon"',I.ty,esc(tl[0])+(tl.length>1?'ほか':''),'台風の進路と雨雲','ty')}</div>`:'')+
+    g('海',[it('data-sheet="wind"',I.wind,'風','強さ・向き・地図'),it('data-go="sec-lee"',I.pin,'風裏','風が当たらん海岸'),
+      it('data-sheet="wave"',I.wave,'波','高さ・向き'),it('data-sheet="swell"',I.swell,'うねり','遠くから来る波'),
+      it('data-go="sec-tide"',I.tide,'潮','満ち引き・干潮と満潮'),it('data-go="sec-week"',I.cal,'1週間','7日の天気・風・波・潮')])+
+    g('空',[it('data-go="sec-wx"',I.cloud,'天気','雨の%・湿度・水温'),it('data-go="sec-radar" data-rm="rain"',I.rain,'雨雲','雨雲の動き（地図）'),
+      it('data-go="sec-radar" data-rm="thunder"',I.bolt,'雷','雷の動き（地図）'),it('data-moon="1"',I.moon,'月と星','月の形・潮回り・星'),
+      it('data-sun="1"',I.sunrise,'日の出・日の入','時間と太陽の向き')])+
+    g('そのほか',[it('data-share="1"',I.send,'LINEで送る',`${DAYN[st.day]}の海を短い文に`,'line'),it('data-openplace="1"',I.pin,'場所を変える','ほかの海・前の場所'),
+      it('data-go="sec-more"',I.list,'くわしく','時間ごとの表・設定')])+
     fszHtml();
 }
 function openMenu(from){
@@ -1979,21 +2235,29 @@ function renderPq(){
   const o=placeList().filter(p=>p.id!==st.loc).slice(0,5);
   el.innerHTML=o.map(p=>`<button data-place="${esc(p.id)}">${esc(p.name)}</button>`).join('');el.hidden=!o.length;
 }
+// ページ（下のボタン）：海・空・雨雲レーダー・1週間／メニューから：風裏・くわしく
+const SECPG={'sec-now':'umi','sec-tide':'umi','sec-leeline':'umi','sec-lee':'lee','sec-week':'week','sec-wx':'sora','sec-radar':'radar','sec-more':'more'};
+function setPage(pg,keep){
+  if(!['umi','sora','radar','week','lee','more'].includes(pg))pg='umi';
+  st.page=pg;document.body.dataset.page=pg;let first=true;
+  document.querySelectorAll('main>section[data-pg]').forEach(x=>{const on=x.dataset.pg===pg;x.classList.toggle('off',!on);x.setAttribute('aria-hidden',on?'false':'true');x.classList.toggle('pfirst',on&&first);if(on)first=false});
+  document.querySelectorAll('#bnav button[data-pg]').forEach(b=>b.classList.toggle('on',b.dataset.pg===pg||(pg==='lee'&&b.dataset.pg==='umi')));
+  if(!keep)scrollTo(0,0);
+  setTimeout(()=>{try{if(pg==='radar'&&map)map.invalidateSize();if(pg==='lee'&&st.lmap){st.lmap.invalidateSize();st.lfit=null;drawLeeMini()}}catch(e){}},30);
+}
 function goSec(id,rm){
   if(rm&&st.rmode!==rm){st.rmode=rm;radar()}
-  const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  const pg=SECPG[id]||'umi', moved=st.page!==pg;setPage(pg);
+  const el=document.getElementById(id);
+  if(el&&!el.classList.contains('pfirst'))setTimeout(()=>el.scrollIntoView({behavior:moved?'auto':'smooth',block:'start'}),moved?40:0);
 }
 function tocActive(){
   const hd=document.querySelector('header');if(!hd)return;
   $('#sbar').classList.toggle('on',hd.getBoundingClientRect().bottom<=0);
-  let cur='top';const y=Math.min(innerHeight*.4,280);
-  document.querySelectorAll('main>section[id]').forEach(x=>{if(x.getBoundingClientRect().top<=y)cur=x.id});
-  const k={top:0,'sec-now':0,'sec-tide':1,'sec-lee':2,'sec-week':3}[cur];
-  document.querySelectorAll('#bnav button').forEach((b,n)=>b.classList.toggle('on',n===(k==null?4:k)));
 }
 // 指で左右にすべらせると、今日・明日・あさってが変わる（地図・潮のグラフ・横に動く表の上ではしない）
 {let sx=null,sy=0,t0=0;
-  addEventListener('touchstart',e=>{sx=null;if(e.touches.length!==1||$('#sheet').classList.contains('show')||$('#menu').classList.contains('show'))return;
+  addEventListener('touchstart',e=>{sx=null;if(e.touches.length!==1||st.page==='radar'||$('#sheet').classList.contains('show')||$('#menu').classList.contains('show'))return;
     const t=e.touches[0],el=e.target;if(!el.closest||t.clientX<24||t.clientX>innerWidth-24)return;
     if(el.closest('#tsvg,#hchart,#map,.leaflet-container,input,select,textarea,#bnav,.toc'))return;
     for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+4){const ox=getComputedStyle(n).overflowX;if(ox==='auto'||ox==='scroll')return}}
@@ -2023,7 +2287,8 @@ document.addEventListener('click',e=>{
   if(b.closest('#menu'))closeMenu();
   if(b.dataset.sun){openSun();return}
   if(b.dataset.go){if(b.closest('#sheet'))closeSheet();goSec(b.dataset.go,b.dataset.rm);return}
-  if(b.dataset.top){scrollTo({top:0,behavior:'smooth'});return}
+  if(b.dataset.top){setPage('umi');return}
+  if(b.dataset.pg&&b.closest('#bnav')){if(b.dataset.rm&&st.rmode!==b.dataset.rm){st.rmode=b.dataset.rm;radar()}setPage(b.dataset.pg);return}
   if(b.dataset.more){openMore();return}
   if(b.dataset.share){openShare();return}
   if(b.dataset.fs){setFs(+b.dataset.fs);return}
@@ -2046,8 +2311,8 @@ document.addEventListener('click',e=>{
     return}
   if(b.dataset.pick){const [a,c]=b.dataset.pick.split(',').map(Number);if(b.closest('.pchips'))b.disabled=true;addPlace(a,c,b.dataset.pname||null);return}
   if(b.id==='pGps'){const m=$('#pmsg');if(!navigator.geolocation){m.textContent='このスマホでは今いる場所が取れへん';return}m.textContent='今いる場所を調べてる…';navigator.geolocation.getCurrentPosition(p=>addPlace(p.coords.latitude,p.coords.longitude,null),er=>{m.textContent='今いる場所が取れへんかった（'+(er.code===1?'位置情報が「許可しない」になってる':er.message)+'）'},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});return}
-  if(b.id==='pMap'){$('#pmapw').hidden=false;setTimeout(()=>{const mm=newSheetMap(L().map,7);if(!mm)return;window.L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18}).addTo(mm);mm.on('click',e=>{const LF=window.L,la=e.latlng.lat,lo=e.latlng.lng;if(st.pmk)st.pmk.remove();st.pmk=LF.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#ff6a4f',fillOpacity:1}).addTo(mm);$('#pmsg').innerHTML=`<button class="btn" data-pick="${la.toFixed(4)},${lo.toFixed(4)}">ここにする</button>`})},40);return}
-  if(b.dataset.day){const wk=!!b.closest('#sec-week');st.day=+b.dataset.day;st.tideSel=null;render();if(wk)scrollTo({top:0,behavior:'smooth'});}
+  if(b.id==='pMap'){$('#pmapw').hidden=false;setTimeout(()=>{const mm=newSheetMap(L().map,7);if(!mm)return;window.L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18}).addTo(mm);mm.on('click',e=>{const LF=window.L,la=e.latlng.lat,lo=e.latlng.lng;if(st.pmk)st.pmk.remove();st.pmk=LF.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#d9531e',fillOpacity:1}).addTo(mm);$('#pmsg').innerHTML=`<button class="btn" data-pick="${la.toFixed(4)},${lo.toFixed(4)}">ここにする</button>`})},40);return}
+  if(b.dataset.day){const wk=!!b.closest('#sec-week');st.day=+b.dataset.day;st.tideSel=null;render();if(wk)setPage('umi');}
   else if(b.dataset.view&&b.dataset.sheet)openSheet(b.dataset.sheet,b.dataset.view);
   else if(b.dataset.mk){st.sk=b.dataset.mk;openWmap(b.dataset.mk)}
   else if(b.dataset.sheet)openSheet(b.dataset.sheet);
@@ -2081,6 +2346,7 @@ let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{i
 
 tickClock();
 setInterval(()=>{tickClock();if(st.at&&st.day===0){const dk=dkey(0),H=hours(dk);try{renderNow(dk,H,tourHours(H));if(st.tideSel==null)setScrub(null)}catch(e){}}},30e3);
+setPage('umi',true);
 load().then(radar);
 setInterval(()=>{if(document.visibilityState==='visible'){st.grid=null;load().then(radar)}},15*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.at&&Date.now()-st.at>10*60e3)reload()});

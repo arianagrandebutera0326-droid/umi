@@ -949,6 +949,28 @@ button.fact.wet{box-shadow:inset 0 0 0 2px #3d76a8!important}
 .dpk .dwx{display:flex;flex-direction:column;align-items:center;min-width:34px}
 .dpk .dwx small{font:600 12px var(--num);color:var(--sub)}
 .dpk .dwx small.mid{color:#2a78b8}.dpk .dwx small.hi{color:#1a55a0}
+/* 浜の答え合わせ・自分のポイント・雨の通知（12/14） */
+.bact{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.bact .btn{min-height:42px;padding:0 14px;font-size:15px}
+.bc{padding:8px 0 2px;border-bottom:1px solid var(--rule)}
+.bc .bcn{font-weight:700;font-size:16px}
+.bc .bcn small{font-weight:400;font-size:12px;color:var(--sub);margin-left:8px}
+.bc .chips{margin:4px 0 6px}
+.bc .chips button{min-height:40px;padding:6px 14px}
+.bchd{margin-top:14px}
+.bch{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.bch .pdel,.plist .pl .pdel{min-height:36px;padding:0 10px;border-radius:6px;border:1.5px solid #c4361f;color:#b3261e;background:#fff4f0;font:700 14px "BIZ UDPGothic",sans-serif;cursor:pointer;flex:none}
+.plist .pl .pn{cursor:default}
+.bdot.my{width:18px;height:18px;margin:-9px 0 0 -9px;display:grid;place-items:center;font:700 11px/1 sans-serif;color:#fff;font-style:normal}
+.steps{padding-left:22px;margin:8px 0}.steps li{margin:5px 0}
+.ameT{display:flex;gap:8px;align-items:center;border:1.5px solid var(--tapline);background:var(--tapbg);border-radius:6px;padding:8px 10px;margin:10px 0 0}
+.ameT code{flex:1;min-width:0;font:700 17px var(--num);letter-spacing:.02em;word-break:break-all}
+.ameT .btn{min-height:38px;padding:0 12px}
+.ameb{display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 4px;padding:10px 12px;border:1.5px solid var(--tapline);background:var(--tapbg);border-radius:6px;font:700 15px "BIZ UDPGothic",sans-serif;color:var(--ink);text-align:left;cursor:pointer;position:relative}
+.ameb small{font-weight:400;font-size:12px;color:var(--sub);margin-left:auto;margin-right:16px}
+.ameb .chv{position:absolute;right:10px}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0 8px;font-size:14px;line-height:1.5}
+label.chk input{width:22px;height:22px;flex:none;margin:1px 0 0}
 </style>
 </head>
 <body>
@@ -1118,9 +1140,9 @@ function shorePrep(ways,l){
   return out;
 }
 // ===== 浜のおすすめ（風・波・うねりの向きと高さ × 浜の向き × 島のかげ） =====
-// 宮古島の浜：名前と場所は OpenStreetMap（わいわい・保良泉・白鳥崎はやまちゃんの呼び方）
-// 4つ目＝沖にリーフ（波が割れる白い線）や広いサンゴの棚がある（1）／ない・はっきりしない（0）。国土地理院の航空写真で見た（12/14）
-const BEACH_MIYAKO=[['砂山ビーチ',24.8394,125.2806,1],['パイナガマビーチ',24.8029,125.2709,0],['与那覇前浜',24.736,125.263,0],['博愛わいわいビーチ',24.7192,125.3301,1],['シギラビーチ',24.7201,125.3408,1],['イムギャーマリンガーデン',24.7238,125.3572,1],['保良泉ビーチ',24.7299,125.432,1],['吉野海岸',24.7488,125.4425,1],['新城海岸',24.7613,125.423,1],['浦底ビーチ',24.7679,125.4003,1],['フナクスビーチ',24.9374,125.2452,1],['佐和田の浜',24.8405,125.16,1],['渡口の浜',24.8115,125.18,0],['中の島海岸',24.8136,125.1451,0],['白鳥崎',24.8653,125.1631,0]];
+// 宮古島の浜：名前と場所は OpenStreetMap（ワイワイ・保良泉・白鳥崎はやまちゃんの呼び方。ワイワイはカタカナ）
+// 4つ目＝浜の前：2＝堤防や入り江で囲まれてる（波は1/4）／1＝沖にリーフ（波が割れる白い線）や広いサンゴの棚（波は半分）／0＝ない・はっきりしない。国土地理院の航空写真で見た（12/14）
+const BEACH_MIYAKO=[['砂山ビーチ',24.8394,125.2806,1],['パイナガマビーチ',24.8029,125.2709,0],['与那覇前浜',24.736,125.263,0],['博愛ワイワイビーチ',24.7192,125.3301,2],['シギラビーチ',24.7201,125.3408,1],['イムギャーマリンガーデン',24.7238,125.3572,2],['保良泉ビーチ',24.7299,125.432,1],['吉野海岸',24.7488,125.4425,1],['新城海岸',24.7613,125.423,1],['浦底ビーチ',24.7679,125.4003,1],['フナクスビーチ',24.9374,125.2452,1],['佐和田の浜',24.8405,125.16,1],['渡口の浜',24.8115,125.18,0],['中の島海岸',24.8136,125.1451,0],['白鳥崎',24.8653,125.1631,0]];
 async function beachesOf(l){
   if(l.id==='miyako')return BEACH_MIYAKO.map(([n,lat,lon,reef])=>({n,lat,lon,reef}));
   const k='beach_'+l.id, c=LS.get(k,null);if(c)return c;
@@ -1161,7 +1183,7 @@ function spotScore(f,lat,lon,C,G,reef){
   // 波が来る向きと浜の正面のずれ → 当たり方（真横から来ても少しは回りこむ）
   const ex=from=>from==null?0:Math.max(0,(cs(angd(f,from))+0.3)/1.3);
   const shade=from=>{if(from==null||!G)return 1;let b=0;[-15,0,15].forEach(o=>{if(rayHit(G,lat,lon,n360(from+o)))b++});return 1-0.8*b/3};
-  const rf=reef?0.5:1; // リーフで波が割れて、浜の前は弱まる
+  const rf=reef===2?0.25:reef?0.5:1; // リーフで波が割れる・堤防や入り江で囲まれてる → 浜の前は弱まる
   const sh=C.sh||0, hw=C.vh!=null?Math.sqrt(Math.max(0,C.vh*C.vh-sh*sh)):0;
   const ew=ex(C.vd), kw=ew>0?shade(C.vd):1, es=ex(C.sd), ks=sh>0?shade(C.sd):1;
   const wv=hw*ew*kw*rf, sw=sh*(0.2+0.8*es)*ks*rf;
@@ -1171,25 +1193,55 @@ function spotScore(f,lat,lon,C,G,reef){
   if(C.ws!=null&&C.ws<3)why.push('風は弱い');else if(wa!=null)why.push(wa<=60?'風裏（陸から沖へ）':wa<=120?'風は横から':'風が海から当たる');
   const wz=(h,e,k,nm)=>{if(h<0.3)return;why.push(e<0.2?nm+'は浜の後ろから（当たらない）':k<=0.5?nm+'は島や岬のかげ':e>0.75?nm+'が正面から':nm+'は斜めから')};
   wz(hw,ew,kw,'波');wz(sh,es,ks,'うねり');
-  if(reef&&(hw>=0.3||sh>=0.3))why.push('リーフで波が弱まる');
+  if(reef&&(hw>=0.3||sh>=0.3))why.push(reef===2?'堤防・入り江で波が入りにくい':'リーフで波が弱まる');
   const sc=wv+sw+wn*0.07;
   return {s:sc,lv:sc<=0.4?'ok':sc<=0.9?'mid':'hi',why,d:{wv,sw,wn}};
 }
 const LVN={ok:'おだやかそう',mid:'少し波あり',hi:'波・風が当たりやすい'};
+// ===== みんなの分を集める（自分のポイント・浜の答え合わせ）・雨の通知 =====
+// 送り先は ntfy（無料・登録なし）。届いた物は GitHub の自動実行（kansi.py）が集めて data/matome.md に集計する。
+// 集計はそのままではアプリに入らない：海亀兄弟で見て、良さそうな物だけ kakutei.json に入れると、みんなのアプリに出る。
+const NTFY='https://ntfy.sh/', TOPIC_IN='umi-atsume-bd7ba64210', TOPIC_AME='umi-ame-9551fb1981';
+function devId(){let d=LS.get('dev',null);if(!d){d=Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,'0')).join('');LS.set('dev',d)}return d}
+function okuru(o){if(!LS.get('share',true))return;const q=LS.get('outq',[]);q.push({...o,dev:devId(),at:Date.now()});LS.set('outq',q.slice(-300));flushQ()}
+async function flushQ(){if(st.flushing||navigator.onLine===false)return;st.flushing=true;
+  try{for(let q=LS.get('outq',[]);q.length;q=LS.get('outq',[])){const r=await fetch(NTFY+TOPIC_IN,{method:'POST',body:JSON.stringify(q[0])});if(!r.ok)break;q.shift();LS.set('outq',q)}}catch(e){}
+  st.flushing=false}
+// 海亀兄弟で確かめて入れた物（みんなのポイント・浜ごとの直し）
+async function loadKakutei(){
+  st.kk=LS.get('kakutei',null);
+  try{const r=await fetch('kakutei.json?h='+Math.floor(Date.now()/36e5),{cache:'no-store'});if(r.ok){const d=await r.json();if(d&&typeof d==='object'){st.kk=d;LS.set('kakutei',d)}}}catch(e){}
+  if(st.beaches){renderLeeRank();drawLeeMini()}
+}
+const bkey=b=>`${b.n}@${(+b.lat).toFixed(3)},${(+b.lon).toFixed(3)}`;
+const mySpots=()=>LS.get('spots',[]);
+const inArea=(b,l)=>Math.abs(b.lat-l.lat)<=0.2&&Math.abs(b.lon-l.lon)<=0.25;
+const condOf=T=>({wd:meanDir(T,'dirA'),ws:avg(T.map(r=>r.windA)),vd:meanDir(T,'waveDirA'),vh:avg(T.map(r=>r.waveA)),sd:meanDir(T,'swellDirA'),sh:avg(T.map(r=>r.swellA))});
+// 答え合わせ → 浜ごとの直し（おだやか＝0.2・ふつう＝0.65・荒れてた＝1.3 になるように、計算の点数に掛ける数。回数が少ないうちは控えめ）
+const BT=[0.2,0.65,1.3], BV=['おだやか','ふつう','荒れてた'];
+function corrOf(a){if(!a.length)return null;const n=a.length, m=avg(a.map(r=>Math.log(BT[r.v]/Math.max(r.s,0.12))));return {k:Math.min(4,Math.max(0.25,Math.exp(m*n/(n+2)))),n}}
+function myCorr(){const by={};LS.get('bchk',[]).forEach(r=>{(by[r.key]=by[r.key]||[]).push(r)});const o={};Object.entries(by).forEach(([k,a])=>{o[k]=corrOf(a)});return o}
 function beachRank(C){
   if(!st.shore||!st.beaches)return null;
-  const G=shoreSegs(), out=[];
+  const G=shoreSegs(), out=[], l=L();
   let cand=st.beaches.map(b=>({n:b.n,lat:b.lat,lon:b.lon,reef:b.reef}));
   if(!cand.length){ // 名前のある浜がない所：海岸を2kmおきに見る
     let acc=0;st.shore.forEach(line=>line.forEach((p,i)=>{if(i)acc+=km(line[i-1],p);if(acc>=2){acc=0;cand.push({n:'',lat:p[0],lon:p[1]})}}));
   }
-  cand.forEach(b=>{const fc=spotFace(b.lat,b.lon);if(!fc)return;out.push({...b,f:fc.f,...spotScore(fc.f,fc.lat,fc.lon,C,G,b.reef)})});
+  // みんなのポイント（海亀兄弟で確かめた物）と、このスマホで足したポイント
+  ((st.kk&&st.kk.spots)||[]).forEach(s=>{if(!inArea(s,l)||cand.some(b=>b.n===s.n&&km([b.lat,b.lon],[s.lat,s.lon])<1))return;cand.push({n:s.n,lat:+s.lat,lon:+s.lon,reef:+s.reef||0,kk:true})});
+  mySpots().forEach(s=>{if(inArea(s,l))cand.push({n:s.n,lat:s.lat,lon:s.lon,reef:0,my:s.id})});
+  const mc=myCorr(), gc=(st.kk&&st.kk.beach)||{};
+  cand.forEach(b=>{const fc=spotFace(b.lat,b.lon);if(!fc)return;const key=bkey(b), r=spotScore(fc.f,fc.lat,fc.lon,C,G,b.reef);r.s0=r.s;
+    const c=b.n?(mc[key]||(gc[key]&&+gc[key].k>0?{k:+gc[key].k,n:+gc[key].n||0,g:1}:null)):null;
+    if(c&&Math.abs(c.k-1)>=0.05){r.s*=c.k;r.lv=r.s<=0.4?'ok':r.s<=0.9?'mid':'hi';r.why.push(`答え合わせで${c.k<1?'おだやか寄り':'荒れ寄り'}に直してる（${c.g?'みんなの':'自分の'}${c.n}回）`)}
+    out.push({...b,f:fc.f,key,...r})});
   return out.sort((a,b)=>a.s-b.s);
 }
 function leePins(g,rank,big){
   const LF=window.L;if(!LF||!rank)return;
   rank.slice().reverse().forEach((b,ri)=>{const i=rank.length-1-ri;
-    const html=i<3?`<div class="bpin p${i+1}"><b>${i+1}</b>${i===0&&b.n?`<span>${esc(b.n)}</span>`:''}</div>`:`<i class="bdot ${b.lv}"></i>`;
+    const html=i<3?`<div class="bpin p${i+1}"><b>${i+1}</b>${i===0&&b.n?`<span>${esc(b.n)}</span>`:''}</div>`:`<i class="bdot ${b.lv}${b.my?' my':''}">${b.my?'★':''}</i>`;
     LF.marker([b.lat,b.lon],{interactive:false,keyboard:false,...(big?{pane:'pin'}:{}),zIndexOffset:i<3?1000-i:0,icon:LF.divIcon({className:'',iconSize:[0,0],html})}).addTo(g)});
 }
 function renderLeeRank(){
@@ -1201,8 +1253,9 @@ function renderLeeRank(){
   const top=R[0];
   $('#leeBest').textContent=top.n||'地図の①の海岸';
   $('#leeTxt').textContent=`いちばん波・風が当たりにくそうな浜（${st.tour[0]}〜${st.tour[1]}時・計算の目安）`;
-  box.innerHTML=`<div class="brk">${R.slice(0,5).map((b,i)=>`<div class="br"><b class="bn n${i+1}">${i+1}</b><span class="bnm">${esc(b.n||'（名前なしの海岸）')}<small>${esc(b.why.join('・'))}</small></span><span class="blv ${b.lv}">${LVN[b.lv]}</span></div>`).join('')}</div>`+
-    (R.length>5?`<div class="small">ほかの浜は地図の点（緑＝おだやかそう・黄＝少し波あり・赤＝当たりやすい）</div>`:'');
+  box.innerHTML=`<div class="brk">${R.slice(0,5).map((b,i)=>`<div class="br"><b class="bn n${i+1}">${i+1}</b><span class="bnm">${b.my?'★ ':''}${esc(b.n||'（名前なしの海岸）')}<small>${esc(b.why.join('・'))}</small></span><span class="blv ${b.lv}">${LVN[b.lv]}</span></div>`).join('')}</div>`+
+    (R.length>5?`<div class="small">ほかの浜は地図の点（緑＝おだやかそう・黄＝少し波あり・赤＝当たりやすい・★＝自分のポイント）</div>`:'')+
+    `<div class="bact"><button class="btn ghost" data-bchk="1">✓ 浜の答え合わせ</button><button class="btn ghost" data-myspot="1">＋ 自分のポイント</button></div>`;
   $('#leeLineB').textContent=top.n||$('#leeBest').textContent;
 }
 // 風裏の海岸＝沖の向きが「風が吹いていく向き」から70度以内（陸から沖へ風が吹く海岸）
@@ -1922,6 +1975,7 @@ function renderWx(dk,H,T){
     <div class="wxbig">${wxSvg(J.telop)}<div><div class="t">${esc(J.telop?J.telop.replace(/後/g,'のち'):'—')}</div><div class="small">${esc(J.weather||'')}</div></div></div>
     <h3 class="wxh" id="wxRain">${I.rain}雨</h3>
     ${st.day===0?`<div class="nc" id="ncBox"><div class="small">雨雲レーダーを読みこみ中…</div></div>`:''}
+    ${L().id==='miyako'?`<button class="ameb" data-ame="1">🔔 雨雲が近づいたらスマホに知らせる<small>設定のしかた</small><i class="chv">›</i></button>`:''}
     <div class="rsh"><b>1時間ごと</b><span class="small">${esc(rainTxt)}（予報モデル・${st.tour[0]}〜${st.tour[1]}時の合計 ${f1(rain)}mm）</span></div>
     ${rainStrip(H)}
     ${J.pops&&J.pops.length?`<div class="popl">気象庁の降水確率（6時間ごと）：${J.pops.map(([h,p])=>`${h}〜${h+6}時 <b>${p}</b>%`).join('　')}</div>`:J.popWeek!=null?`<div class="popl">気象庁の降水確率（1日）：<b>${J.popWeek}</b>%</div>`:''}
@@ -2350,6 +2404,66 @@ function saveCheck(){
   const m=$('#chkMsg');if(m)m.textContent='保存したで';
 }
 
+// ----- 浜の答え合わせ（今日・海から上がってから） -----
+function openBeachCheck(){
+  const dk=dkey(0), C=condOf(tourHours(hours(dk))), R=C.wd==null?null:beachRank(C);
+  if(!R){showSheet('浜の答え合わせ','<p class="small" style="margin-top:0">浜の順番がまだ出てないので、少し待ってからもう一回押してな。</p>');return}
+  const N=R.filter(b=>b.n), all=LS.get('bchk',[]), cur=k=>{const r=all.find(x=>x.date===dk&&x.key===k);return r?r.v:null};
+  showSheet(`浜の答え合わせ　今日（${mdOf(dk)}）`,
+    `<p class="small" style="margin-top:0">今日、海に入った浜だけ押して「保存」。${st.tour[0]}〜${st.tour[1]}時の海の感じで。保存すると、このスマホの浜の順番がすぐ直る（浜ごとのクセを覚えていく）。</p>`+
+    (N.length?N.map(b=>`<div class="bc"><div class="bcn">${b.my?'★ ':''}${esc(b.n)}<small>計算では：${LVN[b.lv]}</small></div><div class="chips" data-bk="${esc(b.key)}">${BV.map((t,v)=>`<button data-bv="${v}" class="${cur(b.key)===v?'on':''}">${t}</button>`).join('')}</div></div>`).join(''):'<p class="small">名前のある浜がない場所。「＋ 自分のポイント」で浜を足したら、答え合わせできる。</p>')+
+    `<div class="rctl"><button class="btn" id="bchkSave">保存</button><span class="small" id="bchkMsg"></span></div>`+
+    `<p class="note">${LS.get('share',true)?'名前なしで集計にも送る。みんなの分はすぐには入れへん：海亀兄弟で集計を見て、確かめてから、みんなの順番に入れる。':'集計に送るのは「設定」で止めてある（このスマホの中だけで使う）。'}</p>`+bchkHist(all));
+}
+function bchkHist(all){
+  if(!all.length)return '';
+  return `<details class="bchd"><summary>これまでの浜の答え合わせ（${all.length}件）</summary>${all.slice().reverse().slice(0,80).map(r=>`<div class="bch"><span>${esc(r.date.slice(5).replace('-','/'))}　${esc(r.n)}：<b>${BV[r.v]}</b></span><button class="pdel" data-delbchk="${esc(r.date+'|'+r.key)}">消す</button></div>`).join('')}</details>`;
+}
+function saveBchk(){
+  const dk=dkey(0), C=condOf(tourHours(hours(dk))), R=(C.wd==null?null:beachRank(C))||[], all=LS.get('bchk',[]), r1=x=>x==null?null:+(+x).toFixed(1);
+  let ch=0;
+  document.querySelectorAll('#shBody .chips[data-bk]').forEach(g=>{const key=g.dataset.bk, on=g.querySelector('button.on'), i=all.findIndex(r=>r.date===dk&&r.key===key);
+    if(!on){if(i>=0){all.splice(i,1);ch++;okuru({k:'chkdel',date:dk,key})}return}
+    const b=R.find(x=>x.key===key), v=+on.dataset.bv;if(!b||(i>=0&&all[i].v===v))return;
+    const rec={date:dk,key,n:b.n,lat:b.lat,lon:b.lon,v,s:+b.s0.toFixed(3),C:{wd:r1(C.wd),ws:r1(C.ws),vd:r1(C.vd),vh:r1(C.vh),sd:r1(C.sd),sh:r1(C.sh)},place:L().id,my:!!b.my};
+    if(i>=0)all[i]=rec;else all.push(rec);ch++;okuru({k:'chk',...rec})});
+  all.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);LS.set('bchk',all);renderLeeRank();drawLeeMini();
+  const m=$('#bchkMsg');if(m)m.textContent=ch?'保存したで。浜の順番に入れた':'変わってない';
+}
+// ----- 自分のポイント -----
+function openMySpot(){
+  const l=L(), mine=mySpots().filter(s=>inArea(s,l));st.spPick=null;st.spMk=null;
+  showSheet('自分のポイントを足す',
+    `<p class="small" style="margin-top:0">写真の地図を広げて、ポイントの浜（海岸）を押して、名前を入れて「足す」。</p>`+
+    `<div class="smapw"><div id="smap"></div></div>`+
+    `<form class="psearch" id="spForm" style="margin-top:10px"><input id="spName" maxlength="20" enterkeyhint="done" placeholder="名前（例：タカラ）" aria-label="ポイントの名前"><button class="btn" type="submit" id="spAdd" disabled>足す</button></form>`+
+    `<div class="small" id="spMsg" style="margin-top:4px">まず地図を押してな。</div>`+
+    (mine.length?`<h3 class="ph">足したポイント（${esc(l.name)}）</h3><div class="plist">${mine.map(s=>`<div class="pl"><span class="pn"><b>★ ${esc(s.n)}</b></span><button class="pdel" data-delspot="${esc(s.id)}">消す</button></div>`).join('')}</div>`:'')+
+    `<p class="note">足したポイントは、このスマホの浜の順番にすぐ入る（浜の向きは近くの海岸の形から計算）。${LS.get('share',true)?'名前なしで集計にも送って、海亀兄弟で確かめて良さそうなら、みんなの地図にも入れる。':''}</p>`);
+  setTimeout(()=>{const m=newSheetMap(l.map,11);if(!m)return;const LF=window.L,g=LF.layerGroup().addTo(m);
+    (st.beaches||[]).forEach(b=>LF.circleMarker([b.lat,b.lon],{radius:4,color:'#fff',weight:1.5,fillColor:'#10324a',fillOpacity:.9,interactive:false}).addTo(g));
+    mine.forEach(s=>LF.marker([s.lat,s.lon],{interactive:false,keyboard:false,icon:LF.divIcon({className:'',iconSize:[0,0],html:'<i class="bdot ok my">★</i>'})}).addTo(g));
+    m.on('click',e=>{const la=e.latlng.lat,lo=e.latlng.lng, fc=st.shore?spotFace(la,lo):null, b=$('#spAdd'), msg=$('#spMsg');
+      if(st.spMk)st.spMk.remove();st.spMk=LF.circleMarker(e.latlng,{radius:9,color:'#fff',weight:3,fillColor:'#d9531e',fillOpacity:1}).addTo(m);
+      if(st.shore&&!fc){st.spPick=null;b.disabled=true;msg.textContent='海岸から遠すぎて、浜の向きが分からへん。海岸の近く（1km以内）を押してな';return}
+      st.spPick=[+la.toFixed(5),+lo.toFixed(5)];b.disabled=false;msg.textContent=fc?`ここにする（海の向き：${dirName(fc.f)}）。名前を入れて「足す」`:'ここにする。名前を入れて「足す」'})},40);
+}
+function addSpot(){
+  const p=st.spPick;if(!p)return;const list=mySpots();
+  const n=($('#spName').value||'').replace(/\s+/g,' ').trim().slice(0,20)||'ポイント'+(list.length+1);
+  const s={id:'s'+Date.now().toString(36),n,lat:p[0],lon:p[1],place:L().id,t:Date.now()};
+  list.push(s);LS.set('spots',list);okuru({k:'spot',id:s.id,n,lat:s.lat,lon:s.lon,place:s.place});
+  renderLeeRank();drawLeeMini();openMySpot();toast(`「${n}」を足したで`,3000);
+}
+// ----- 雨の通知（ntfy） -----
+function openAme(){
+  showSheet('雨雲が近づいたら知らせる',
+    `<p style="margin-top:0">宮古島（平良のあたり・3km以内）に、気象庁の雨雲レーダーで雨雲がかかりそうになったら、スマホに通知が来る（朝6時〜夜7時）。</p>`+
+    `<ol class="steps"><li>iPhone に <b>「ntfy」</b>というアプリを入れる（App Store・無料・登録いらん）</li><li>ntfy を開いて <b>＋</b> を押す</li><li>「Topic」に下の名前を貼って <b>Subscribe</b> を押す（通知を「許可」にする）</li><li>下の「ためしに通知を送る」で届くか確かめる</li></ol>`+
+    `<div class="ameT"><code>${TOPIC_AME}</code><button class="btn ghost" id="ameCopy">コピー</button></div>`+
+    `<div class="rctl"><button class="btn" id="ameTest">ためしに通知を送る</button><span class="small" id="ameMsg"></span></div>`+
+    `<p class="note">雨雲は10分ごとに見てる（GitHub の自動実行）。混んでる時は数分〜十数分おくれることがある。一回知らせたら、雨がやんで30分たつまでは次は知らせへん。この名前を知ってる人は誰でも同じ通知を受け取れる（中身は雨の知らせだけ）。いまは宮古島の雨だけ。</p>`);
+}
 // ===== 設定 =====
 function renderSettings(){
   $('#settings').innerHTML=`<div class="set3" style="margin-top:10px">
@@ -2357,6 +2471,8 @@ function renderSettings(){
     <label for="t0">海に入る時間<input type="number" id="t0" min="5" max="20" value="${st.tour[0]}"></label>
     <label for="t1">何時まで<input type="number" id="t1" min="6" max="21" value="${st.tour[1]}"></label></div>
     ${fszHtml()}
+    <label class="chk"><input type="checkbox" id="shareChk" ${LS.get('share',true)?'checked':''}><span>自分のポイントと浜の答え合わせを、名前なしで集計に送る（海亀兄弟で確かめてから、みんなの地図・順番に入れる）</span></label>
+    <div class="rctl" style="margin-top:0"><button class="btn ghost" data-ame="1">🔔 雨の通知のやり方</button></div>
     <details><summary>答え合わせの記録を別の機械に移す</summary>
     <p class="small">コピーして、移したい先の箱に貼って「読みこむ」。</p>
     <textarea id="logTxt" rows="3" aria-label="答え合わせの記録">${esc(JSON.stringify(LS.get('log',[])))}</textarea>
@@ -2536,7 +2652,7 @@ function menuHtml(){
     g('海',[it('data-sheet="wind"',I.wind,'風','強さ・向き・地図'),it('data-go="sec-lee"',I.pin,'風裏','風が当たらん海岸'),
       it('data-sheet="wave"',I.wave,'波','高さ・向き'),it('data-sheet="swell"',I.swell,'うねり','遠くから来る波'),
       it('data-go="sec-tide"',I.tide,'潮','満ち引き・干潮と満潮'),it('data-go="sec-week"',I.cal,'1週間','7日の天気・風・波・潮')])+
-    g('空',[it('data-go="sec-wx"',I.cloud,'天気','天気・湿度・紫外線'),it('data-go="wxRain"',I.rain,'雨','5分ごと・1時間ごと'),
+    g('空',[it('data-go="sec-wx"',I.cloud,'天気','天気・湿度・紫外線'),it('data-go="wxRain"',I.rain,'雨','5分ごと・1時間ごと'),it('data-ame="1"',I.rain,'雨の通知','雨雲が来たら知らせる'),
       it('data-go="sec-radar" data-rm="rain"',I.rain,'雨雲レーダー','雨雲の動き（地図）'),it('data-go="sec-radar" data-rm="thunder"',I.bolt,'雷','雷の動き（地図）'),
       it('data-go="wxTy"',I.ty,'台風',tl.length?esc(tl[0]):'いまは無し'),it('data-go="wxStar"',I.moon,'月と星','今夜の星・潮回り'),
       it('data-sun="1"',I.sunrise,'日の出・日の入','時間と太陽の向き')])+
@@ -2665,6 +2781,15 @@ document.addEventListener('click',e=>{
   if(b.id==='shCopy'){const v=$('#shTxt').value;navigator.clipboard.writeText(v).then(()=>$('#shMsg').textContent='写した。LINE に貼ってな',()=>{$('#shTxt').select();$('#shMsg').textContent='選んだので、手でコピーしてな'});return}
   if(b.id==='shOther'){navigator.share({text:$('#shTxt').value}).catch(()=>{});return}
   if(b.dataset.moon){openMoon();return}
+  if(b.dataset.bchk){openBeachCheck();return}
+  if(b.dataset.bv!=null&&b.closest('.chips[data-bk]')){const was=b.classList.contains('on');b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(!was)b.classList.add('on');return}
+  if(b.id==='bchkSave'){saveBchk();return}
+  if(b.dataset.delbchk){const [d,k]=b.dataset.delbchk.split(/\|(.*)/s),all=LS.get('bchk',[]),i=all.findIndex(r=>r.date===d&&r.key===k);if(i>=0){all.splice(i,1);LS.set('bchk',all);okuru({k:'chkdel',date:d,key:k})}renderLeeRank();drawLeeMini();openBeachCheck();return}
+  if(b.dataset.myspot){openMySpot();return}
+  if(b.dataset.delspot){const id=b.dataset.delspot,list=mySpots(),s=list.find(x=>x.id===id);LS.set('spots',list.filter(x=>x.id!==id));if(s)okuru({k:'spotdel',id});renderLeeRank();drawLeeMini();openMySpot();if(s)toast(`「${s.n}」を消したで`,3000);return}
+  if(b.dataset.ame){openAme();return}
+  if(b.id==='ameCopy'){navigator.clipboard.writeText(TOPIC_AME).then(()=>$('#ameMsg').textContent='名前をコピーした。ntfy に貼ってな',()=>$('#ameMsg').textContent='コピーできへんかった。手で写してな');return}
+  if(b.id==='ameTest'){const m=$('#ameMsg');m.textContent='送ってる…';fetch(NTFY+TOPIC_AME+'?title='+encodeURIComponent('🔔 ためしの通知（今日の海）')+'&tags=bell',{method:'POST',body:'これが届いたら準備OK。雨雲が近づいたら、こんな感じで知らせるで。'}).then(r=>{m.textContent=r.ok?'送った。iPhone に届いたか見てな':'送れへんかった（'+r.status+'）'},()=>{m.textContent='送れへんかった（電波を確かめてな）'});return}
   if(b.dataset.datepick||b.id==='date'){openDays();return}
   if(b.dataset.gopg){setPage(b.dataset.gopg);return}
   if(b.dataset.opendet){setPage('more');const d=$('#compare')&&$('#compare').closest('details');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),40)}return}
@@ -2706,9 +2831,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='mh'){st.mh=+e.target.value;drawArrows()}if(e.target.id==='shTxt'){const a=$('#shLine');if(a)a.href=lineUrl(e.target.value)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();closeSheet()}});
-document.addEventListener('submit',e=>{if(e.target.id==='pform'){e.preventDefault();placeSearch($('#pq').value);$('#pq').blur()}});
+document.addEventListener('submit',e=>{if(e.target.id==='pform'){e.preventDefault();placeSearch($('#pq').value);$('#pq').blur()}if(e.target.id==='spForm'){e.preventDefault();$('#spName').blur();addSpot()}});
 document.addEventListener('change',e=>{
   if(e.target.id==='t0'||e.target.id==='t1'){st.tour=[+$('#t0').value,+$('#t1').value];LS.set('tour',st.tour);render();}
+  if(e.target.id==='shareChk')LS.set('share',e.target.checked);
 });
 $('#rslider').addEventListener('input',e=>{if(timer){clearInterval(timer);timer=null;$('#play').textContent='▶ 動かす'}show(+e.target.value)});
 // 下に引っぱって閉じる（地図の上では閉じない）
@@ -2721,6 +2847,7 @@ tickClock();
 setInterval(()=>{tickClock();if(st.page==='sora')ncFill();if(st.at&&st.day===0){const dk=dkey(0),H=hours(dk);try{renderNow(dk,H,tourHours(H));if(st.tideSel==null)setScrub(null)}catch(e){}}},30e3);
 setPage('umi',true);
 load().then(radar);
+loadKakutei();setTimeout(flushQ,5000);addEventListener('online',flushQ);
 setInterval(()=>{if(document.visibilityState==='visible'){st.grid=null;load().then(radar)}},15*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.at&&Date.now()-st.at>10*60e3)reload()});
 }

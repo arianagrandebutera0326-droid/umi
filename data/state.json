@@ -1,8 +1,9 @@
 {
  "ame": {
+  "done": false,
   "dry_from": 1797302337,
   "sent_at": 1797230325,
-  "wet": false
+  "wet": true
  },
  "ikiteru": "2026-W51",
  "in_t": 1797332891

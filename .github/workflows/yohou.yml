@@ -1,0 +1,39 @@
+# 今日の海：16日先の地図（long.json）と、場所ごとの予報（pt/ のタイル）をつくる。1時間ごとに見に行って、新しい予報が出てた時だけ作り直す（遅れは最大1時間ちょっと）（Open-Meteo を使わない・2026-12-16）
+# 風・波＝ヨーロッパ ECMWF（CC BY 4.0）、うねり＝アメリカ NOAA。yohou/tsukuru.py
+# 出来た long.json は「yohou」という別の枝に、毎回上書きで置く（履歴をためない＝置き場所がふくらまない）
+name: 予報をつくる
+on:
+  schedule:
+    - cron: '25 * * * *'   # 毎時25分
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: yohou
+jobs:
+  yohou:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q eccodes numpy
+      - name: 前の予報をもらう（同じなら作らない）
+        run: mkdir -p out && curl -sf -o prev.json "https://raw.githubusercontent.com/${{ github.repository }}/yohou/long.json" || true
+      - run: python yohou/tsukuru.py out/long.json prev.json
+      - name: 場所ごとの予報（新しい予報の時だけ）
+        run: |
+          if [ -f out/long.json ]; then python yohou/tile.py out/pt; else echo "新しい予報なし"; fi
+      - name: 予報の枝に置く
+        run: |
+          [ -f out/long.json ] || { echo "新しい予報なし"; exit 0; }
+          cd out
+          git init -q -b yohou
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d pt ] || { echo "場所ごとの予報が無いので置かない"; exit 1; }
+          git add long.json pt
+          git commit -q -m "自動：予報 $(date -u +%Y-%m-%dT%H)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" yohou
